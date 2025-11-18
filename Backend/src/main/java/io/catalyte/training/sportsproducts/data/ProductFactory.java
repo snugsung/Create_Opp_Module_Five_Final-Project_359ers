@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
+
 import org.apache.commons.lang3.RandomStringUtils;
 
 /**
@@ -30,7 +31,7 @@ public class ProductFactory {
       "#f092b0", // pink
       "#b7c0c7"  // light gray
   };
-  private static final String[] demographics = {
+  private static final String[] departments = {
       "Men",
       "Women",
       "Kids"
@@ -89,9 +90,9 @@ public class ProductFactory {
    *
    * @return - a demographic string
    */
-  public static String getDemographic() {
+  public static String getDepartment() {
     Random randomGenerator = new Random();
-    return demographics[randomGenerator.nextInt(demographics.length)];
+    return departments[randomGenerator.nextInt(departments.length)];
   }
 
   /**
@@ -154,27 +155,30 @@ public class ProductFactory {
    */
   public Product createRandomProduct() {
     Product product = new Product();
-    Random rand = new Random();
-    //Random demographic, category, and type
-    product.setDemographic(demographics[rand.nextInt(demographics.length)]);
-    product.setCategory(categories[rand.nextInt(categories.length)]);
-    product.setType(types[rand.nextInt(types.length)]);
 
-    //Product name & description
-    String adjective = adjectives[rand.nextInt(adjectives.length)];
-    String type = product.getType();
-    product.setName(adjective + " " + type);
-    product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase() + " for "
-    + product.getDemographic().toLowerCase() + ".");
+    String department = ProductFactory.getDepartment();
+    product.setDepartment(department);
 
-
-    String demographic = ProductFactory.getDemographic();
     product.setCategory("Running");
     product.setType("Short");
 
-    product.setDemographic(demographic);
+   String adjective = adjectives[new Random().nextInt(adjectives.length)];
+   String type = product.getType();
+   product.setName(adjective + " " + type);
+
+   product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase()
+   + " for " + department.toLowerCase() + ".");
+
+    LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now());
+    product.setReleaseDate(randomDate.toString());
+
+    product.setPrimaryColorCode(colors[new Random().nextInt(colors.length)]);
+    product.setSecondaryColorCode(colors[new Random().nextInt(colors.length)]);
+
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
+
+    product.setActive(true);
 
     return product;
   }
