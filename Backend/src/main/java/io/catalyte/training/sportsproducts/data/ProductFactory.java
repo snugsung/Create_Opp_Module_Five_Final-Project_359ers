@@ -154,6 +154,20 @@ public class ProductFactory {
    */
   public Product createRandomProduct() {
     Product product = new Product();
+    Random rand = new Random();
+    //Random demographic, category, and type
+    product.setDemographic(demographics[rand.nextInt(demographics.length)]);
+    product.setCategory(categories[rand.nextInt(categories.length)]);
+    product.setType(types[rand.nextInt(types.length)]);
+
+    //Product name & description
+    String adjective = adjectives[rand.nextInt(adjectives.length)];
+    String type = product.getType();
+    product.setName(adjective + " " + type);
+    product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase() + " for "
+    + product.getDemographic().toLowerCase() + ".");
+
+
     String demographic = ProductFactory.getDemographic();
     product.setCategory("Running");
     product.setType("Short");
