@@ -10,10 +10,10 @@ function App() {
 
   return (
     <>
-    <Slideshow/>
+    
     <BrowserRouter>
-    
-    
+    <Header />
+    <Slideshow/>
     <CartProvider>
     <Routes>
       <Route exact path="/" element={<ProductPage />} />
