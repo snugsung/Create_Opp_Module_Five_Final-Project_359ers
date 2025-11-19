@@ -3,6 +3,7 @@ import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
 import fetchProducts from "./ProductPageService";
+import NewProducts from "../product-card/NewProducts";
 
 /**
  * @name ProductPage
@@ -24,10 +25,11 @@ const ProductPage = () => {
           {Constants.API_ERROR}
         </p>
       )}
+      <NewProducts products={products} />
       <div className={styles.app}>
         {products.map((product) => (
           <div key={product.id}>
-              <ProductCard product={product} />
+            <ProductCard product={product} />
           </div>
         ))}
       </div>
