@@ -9,8 +9,11 @@ import Slideshow from '../slideshow/Slideshow';
 function App() {
 
   return (
+    <>
+    <Slideshow/>
     <BrowserRouter>
-    <Header />
+    
+    
     <CartProvider>
     <Routes>
       <Route exact path="/" element={<ProductPage />} />
@@ -19,6 +22,7 @@ function App() {
     </Routes>
     </CartProvider>
   </BrowserRouter>
+  </>
   )
 }
 
