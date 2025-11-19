@@ -5,9 +5,11 @@ import CheckoutPage from '../checkout-page/CheckoutPage';
 import ConfirmationPage from '../confirmation-page/ConfirmationPage';
 import Header from '../header/Header';
 import { CartProvider } from '../checkout-page/CartContext';
+import Footer from '../footer/Footer';
 function App() {
 
   return (
+    <>
     <BrowserRouter>
     <Header />
     <CartProvider>
@@ -18,6 +20,8 @@ function App() {
     </Routes>
     </CartProvider>
   </BrowserRouter>
+  <Footer />
+</>
   )
 }
 
