@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { DEPARTMENTS } from '../../utils/constants';
 
 /**
  * @name Header
@@ -11,12 +12,18 @@ const Header = () => {
 
 
 
+  // return (
+  //   <div>
+  //     <NavLink to="/home">Home</NavLink>
+  //     <NavLink to="/checkout">Cart</NavLink>
+  //     {apiError && <span>Api Error</span>}
+  //   </div>
+  // );
   return (
-    <div>
-      <NavLink to="/home">Home</NavLink>
-      <NavLink to="/checkout">Cart</NavLink>
-      {apiError && <span>Api Error</span>}
-    </div>
+    <nav className="navbar navbar-expand-lg bg-body-tertiary" > 
+      <a className="navbar-brand" href="/">359 Sports</a>
+      {DEPARTMENTS.map((department, key) => <div className="container-fluid" key={key}>{department}</div>)}
+    </nav>
   );
 };
 
