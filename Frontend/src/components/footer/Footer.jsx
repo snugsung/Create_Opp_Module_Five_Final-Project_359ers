@@ -1,5 +1,5 @@
 const Footer = () => {
   const year = new Date().getFullYear();
-  return <footer>@ {year} 359sports</footer>;
+  return <footer className="text-center py-3 mt-5">@ {year} 359sports</footer>;
 };
 export default Footer;
