@@ -5,6 +5,7 @@ import CheckoutPage from '../checkout-page/CheckoutPage';
 import ConfirmationPage from '../confirmation-page/ConfirmationPage';
 import Header from '../header/Header';
 import { CartProvider } from '../checkout-page/CartContext';
+import Slideshow from '../slideshow/Slideshow';
 function App() {
 
   return (
