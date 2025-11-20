@@ -16,3 +16,4 @@ export const CATEGORY_IMAGES = {
   Boxing: "/images/mens-boxing2.webp",
   Weightlifting: "/images/weightlifting-mens2.webp",
 };
+export const DEPARTMENTS = ["Men", "Women", "Kids"];
