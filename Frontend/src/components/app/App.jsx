@@ -17,7 +17,9 @@ function App() {
       <Route exact path="/" element={<ProductPage />} />
       <Route exact path="/checkout" element={<CheckoutPage />} />
       <Route exact path="/confirmation" element={<ConfirmationPage />} />
-      {DEPARTMENTS.map((department, key) => <Route key={key} exact path="/departments/:demographic" element={<ProductPage />} />
+      {DEPARTMENTS.map((department, key) => <Route key={key} exact path="/departments/:demographic" element={<ProductPage />} 
+      />
+      
 )}
     </Routes>
     </CartProvider>

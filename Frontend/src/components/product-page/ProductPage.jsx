@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
@@ -12,7 +11,6 @@ import NewProducts from "../product-card/NewProducts";
  * @return component
  */
 const ProductPage = () => {
-  const {demographic} = useParams();
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
   const newestProducts = products
@@ -20,8 +18,8 @@ const ProductPage = () => {
     .slice(0, 5); // take only the first 5
 
   useEffect(() => {
-    fetchProducts(setProducts, setApiError, {demographic: demographic});
-  }, [demographic]);
+    fetchProducts(setProducts, setApiError);
+  }, []);
 
   return (
     <div>
