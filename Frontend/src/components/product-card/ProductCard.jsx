@@ -19,7 +19,7 @@ import { Link } from "react-router-dom";
  * @param {*} props product
  * @return component
  */
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
 
   const onAdd = () => {
@@ -54,6 +54,7 @@ const ProductCard = ({ product }) => {
       />
       <CardMedia
         component="img"
+        style={{ objectFit: "cover", height: "200px", width: "100%" }}
         height="200"
         image={product.image || Constants.PLACEHOLDER_IMAGE}
         title={product.category}
@@ -64,9 +65,11 @@ const ProductCard = ({ product }) => {
           {product.description}
         </Typography>
         <br />
-        <Typography variant="body2" color="textSecondary" component="p">
-          Price: ${product.price}
-        </Typography>
+        {showPrice && (
+          <Typography variant="body2" color="textSecondary" component="p">
+            Price: ${product.price}
+          </Typography>
+        )}
       </CardContent>
       <CardActions disableSpacing>
         <Link
