@@ -1,37 +1,3 @@
-/* .footer-style-1 {
-  text-align: center;
-  padding: 1rem 0;
-  font-family: 'Inter', sans-serif;
-  color: #1E1E1E;
-  font-size: 14px;
-  background-color: #F8F3E3;
-  border-top: 1px solid #E0E0E0;
-}
-
-
-
-.footer-style-2 {
-  text-align: center;
-  padding: 1rem 0;
-  font-family: 'Inter', sans-serif;
-  color: #1E1E1E;
-  font-size: 14px;
-
-  background-color: #F8F3E3;
-
-
-  border-top: 4px solid transparent;
-  background-image: linear-gradient(
-    to right,
-    #8CA3D4,
-    #435C9C,
-    #F8F3E3,
-    #D4A034
-  );
-  background-size: 100% 4px;
-  background-repeat: no-repeat;
-  background-position: top;
-} */
 
 
 .footer-style-3 {
@@ -39,6 +5,25 @@
   padding: 1rem 0;
   font-family: 'Inter', sans-serif;
   color: #FFF8E7;;
+  font-size: 14px;
+
+  background: linear-gradient(
+    to right,
+    #8CA3D4,
+    #435C9C,
+    #F8F3E3,
+    #D4A034
+  );
+
+  border-top: 1px solid #E0E0E0;
+}
+
+
+.footer-style-4 {
+  text-align: center;
+  padding: 1rem 0;
+  font-family: 'Inter', sans-serif;
+  color: #fdfdfc;;
   font-size: 14px;
 
   background: linear-gradient(
