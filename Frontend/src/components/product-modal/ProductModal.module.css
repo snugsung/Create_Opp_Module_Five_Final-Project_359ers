@@ -1,115 +1,146 @@
-/* Full–screen overlay */
+/* Full-screen overlay */
 .overlay {
   position: fixed;
   inset: 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   background-color: rgba(30, 30, 30, 0.45);
   z-index: 1000;
+  padding-top: 4%;
 }
 
-/* Modal box */
+/* Modal container */
 .modal {
   background-color: #ffffff;
   color: #1e1e1e;
-  border-radius: 10px;
-  width: 500px;
-  max-height: 85%;
-  overflow-y: auto;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  width: 540px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e0e0e0;
+
+  /* No scroll per PO request */
+  max-height: 90vh;
+  overflow: hidden;
+
   display: flex;
   flex-direction: column;
-  border: 1px solid #e0e0e0;
-  
 }
 
-/* Header with gradient */
+/* Sticky gradient header */
 .header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   justify-content: flex-end;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1.2rem;
 
-
-  background: linear-gradient(
-    to right,
-    #435C9C,
-    #7B91C3,
-    #F8F3E3,
-    #D4A034
-  );
+  background: linear-gradient(to right, #435c9c, #7b91c3, #f8f3e3, #d4a034);
 
   border-bottom: 1px solid rgba(248, 243, 227, 0.45);
 }
 
-/* Close button */
+/* Close button (X) */
 .closeButton {
   background: transparent;
   border: none;
-  font-size: 1.7rem;
+  font-size: 1.8rem;
   line-height: 1;
   cursor: pointer;
   color: #ffffff;
+  transition: 0.2s ease;
 }
 
 .closeButton:hover {
-  color: #F8F3E3; 
+  color: #f8f3e3;
 }
 
-/* Body */
+/* Body content */
 .body {
-  padding: 1.2rem 1.5rem 1.5rem 1.5rem;
+  padding: 1.5rem 2rem;
 }
 
 .body h2 {
-  margin-top: 0.2rem;
-  margin-bottom: 1rem;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
   color: #1e1e1e;
   border-bottom: 2px solid #8ca3d4;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.35rem;
 }
 
 /* Product image */
 .image {
   width: 100%;
-  border-radius: 6px;
+  border-radius: 8px;
   margin: 1rem 0;
   object-fit: contain;
 }
 
-/* Color name */
-.colorName {
-  margin-left: 0.5rem;
-  text-transform: capitalize;
+/* Swatches row */
+.colorRow {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
 }
 
-/* Swatch base */
-.swatch {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  margin-left: 0.5rem;
-  border: 1px solid #cccccc;
-  vertical-align: middle;
+/* Single swatch rectangle */
+.colorRect {
+  width: 32px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
 }
 
-/* Colors */
-.red { background-color: red; }
-.blue { background-color: blue; }
-.green { background-color: green; }
-.black { background-color: black; }
-.white { background-color: white; }
-.gray { background-color: gray; }
-.yellow { background-color: yellow; }
-.orange { background-color: orange; }
-.purple { background-color: purple; }
-.pink { background-color: pink; }
-.brown { background-color: saddlebrown; }
-.navy { background-color: navy; }
-.teal { background-color: teal; }
-.maroon { background-color: maroon; }
+/* Color variants */
+.red {
+  background-color: red;
+}
+.blue {
+  background-color: blue;
+}
+.green {
+  background-color: green;
+}
+.black {
+  background-color: black;
+}
+.white {
+  background-color: white;
+}
+.gray {
+  background-color: gray;
+}
+.yellow {
+  background-color: yellow;
+}
+.orange {
+  background-color: orange;
+}
+.purple {
+  background-color: purple;
+}
+.pink {
+  background-color: pink;
+}
+.brown {
+  background-color: saddlebrown;
+}
+.navy {
+  background-color: navy;
+}
+.teal {
+  background-color: teal;
+}
+.maroon {
+  background-color: maroon;
+}
+
+/* Price label */
+.price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  color: #1e1e1e;
+}
