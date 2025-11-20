@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ProductModal from "./ProductModal";
 
 const fakeProduct = {
@@ -12,9 +13,16 @@ const fakeProduct = {
 };
 
 const ModalTest = () => {
+  const [showModal, setShowModal] = useState(true);
+
   return (
     <div>
-      <ProductModal product={fakeProduct} onClose={() => console.log("close")} />
+      {showModal && (
+        <ProductModal
+          product={fakeProduct}
+          onClose={() => setShowModal(false)}
+        />
+      )}
     </div>
   );
 };
