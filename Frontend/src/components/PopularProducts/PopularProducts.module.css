@@ -1,0 +1,220 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap');
+
+.section {
+  margin-bottom: 4rem;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #1E1E1E;
+  font-size: 2.5rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  color: #435C9C;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.card {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(30, 30, 30, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: white;
+  position: relative;
+  cursor: pointer;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(30, 30, 30, 0.15);
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 350px; 
+  overflow: hidden;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .productImage {
+  transform: scale(1.05);
+}
+
+.rankingBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.75rem;
+  background: #1E1E1E;
+  color: #F8F3E3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  transition: all 0.3s ease;
+}
+
+.card:hover .rankingBadge {
+  transform: scale(1.1);
+  background: #D4A034;
+  color: #1E1E1E;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(30, 30, 30, 0.9));
+  color: white;
+  padding: 1.5rem 1rem 1rem;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.card:hover .overlay {
+  background: linear-gradient(transparent, rgba(67, 92, 156, 0.95));
+}
+
+.productInfo {
+  margin-bottom: 1rem;
+}
+
+.demographic {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #D4A034;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.productTitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.category {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.viewButton {
+  background: rgba(212, 160, 52, 0.9);
+  color: #1E1E1E;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  transition: all 0.3s ease;
+  width: 100%;
+  backdrop-filter: blur(10px);
+}
+
+.viewButton:hover {
+  background: #D4A034;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 160, 52, 0.4);
+}
+
+@media (max-width: 1200px) {
+  .productsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  
+  .imageContainer {
+    height: 320px;
+  }
+}
+
+@media (max-width: 992px) {
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1.5rem;
+  }
+  
+  .imageContainer {
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem 1rem;
+    margin-bottom: 3rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+    max-width: 500px;
+  }
+  
+  .imageContainer {
+    height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .imageContainer {
+    height: 280px;
+  }
+  
+  .overlay {
+    padding: 1.25rem 0.75rem 0.75rem;
+  }
+  
+  .productTitle {
+    font-size: 1rem;
+  }
+}
