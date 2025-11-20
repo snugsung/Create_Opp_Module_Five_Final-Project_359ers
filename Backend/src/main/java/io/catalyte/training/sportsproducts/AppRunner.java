@@ -1,5 +1,6 @@
 package io.catalyte.training.sportsproducts;
 
+import io.catalyte.training.sportsproducts.domains.product.Product;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -17,6 +18,8 @@ public class AppRunner {
    */
   public static void main(String[] args) {
     SpringApplication.run(AppRunner.class);
+
+
   }
 
   /**

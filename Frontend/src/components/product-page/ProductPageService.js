@@ -1,5 +1,5 @@
-import HttpHelper from '../../utils/HttpHelper';
-import * as Constants from '../../utils/constants';
+import HttpHelper from "../../utils/HttpHelper";
+import * as Constants from "../../utils/constants";
 
 /**
  *
@@ -10,7 +10,7 @@ import * as Constants from '../../utils/constants';
  * @returns sets state for products if 200 response, else sets state for apiError
  */
 export default async function fetchProducts(setProducts, setApiError) {
-  await HttpHelper(Constants.RUNNING_SHORTS_ENDPOINT, 'GET')
+  await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET")
     .then((response) => {
       if (response.ok) {
         return response.json();
