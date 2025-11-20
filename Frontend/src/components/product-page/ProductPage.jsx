@@ -4,6 +4,7 @@ import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
 import fetchProducts from "./ProductPageService";
+import NewProducts from "../product-card/NewProducts";
 
 /**
  * @name ProductPage
@@ -14,6 +15,9 @@ const ProductPage = () => {
   const {demographic} = useParams();
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
+  const newestProducts = products
+    .sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate)) // newest first
+    .slice(0, 5); // take only the first 5
 
   useEffect(() => {
     fetchProducts(setProducts, setApiError, {demographic: demographic});
@@ -26,10 +30,11 @@ const ProductPage = () => {
           {Constants.API_ERROR}
         </p>
       )}
+      <NewProducts products={newestProducts} />
       <div className={styles.app}>
         {products.map((product) => (
           <div key={product.id}>
-              <ProductCard product={product} />
+            <ProductCard product={product} />
           </div>
         ))}
       </div>
