@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Grid, Typography, Box, Alert } from '@mui/material';
-import ProductCard from "../product-card/ProductCard";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
+import styles from './PopularProducts.module.css';
 
 const PopularProducts = () => {
   const [products, setProducts] = useState([]);
@@ -18,7 +17,6 @@ const PopularProducts = () => {
       
       if (response.ok) {
         const allProducts = await response.json();
-     
         const popularProducts = allProducts.slice(0, 4);
         setProducts(popularProducts);
       } else {
@@ -32,38 +30,94 @@ const PopularProducts = () => {
 
   if (apiError) {
     return (
-      <Alert severity="error" sx={{ mb: 3 }}>
+      <div className="alert alert-danger mb-3">
         {Constants.API_ERROR}
-      </Alert>
+      </div>
     );
   }
 
   if (products.length === 0) {
-    return null; 
+    return null;
   }
 
   return (
-    <Box sx={{ mb: 6, p: 3 }}>
-      <Typography 
-        variant="h4" 
-        component="h2" 
-        gutterBottom 
-        sx={{ 
-          fontWeight: 'bold',
-          textAlign: 'center',
-          mb: 4
-        }}
-      >
-        Popular Products
-      </Typography>
-      <Grid container spacing={3} justifyContent="center">
-        {products.map((product) => (
-          <Grid item key={product.id} xs={12} sm={6} md={3}>
-            <ProductCard product={product} />
-          </Grid>
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>
+          What's Hot
+        </h2>
+        <p className={styles.subtitle}>
+          Trending This Week
+        </p>
+      </div>
+
+      <div className={styles.productsGrid}>
+        {products.map((product, index) => (
+          <HotProductCard key={product.id} product={product} index={index} />
         ))}
-      </Grid>
-    </Box>
+      </div>
+    </section>
+  );
+};
+
+const HotProductCard = ({ product, index }) => {
+  const featuredImages = [
+    "/images/womens-running-shoe-featured.webp",  
+    "/images/kids-boxing-gloves-featured.webp",    
+    "/images/mens-ice-skates-featured.webp",      
+    "/images/mens-golf-clubs-featured.webp"      
+  ];
+
+  const featuredTitles = [
+    "AirGlide Women's Pro",
+    "Junior Champ Gloves", 
+    "BladeMaster Ice Skates",
+    "Precision Pro Clubs"
+  ];
+
+  const featuredCategories = [
+    "Running",
+    "Boxing", 
+    "Hockey",
+    "Golf"
+  ];
+
+  const imageUrl = featuredImages[index] || '/images/placeholder.webp';
+  const productTitle = featuredTitles[index] || product.name;
+  const displayCategory = featuredCategories[index] || product.category;
+
+  return (
+    <div className={styles.card}>
+      <div className={styles.imageContainer}>
+        <img
+          src={imageUrl}
+          alt={`${product.demographic} ${displayCategory} - ${productTitle}`}
+          className={styles.productImage}
+        />
+     
+        <span className={styles.rankingBadge}>
+          #{index + 1}
+        </span>
+
+        <div className={styles.overlay}>
+          <div className={styles.productInfo}>
+            <span className={styles.demographic}>
+              {product.demographic}
+            </span>
+            <h3 className={styles.productTitle}>
+              {productTitle}
+            </h3>
+            <span className={styles.category}>
+              {displayCategory}
+            </span>
+          </div>
+          
+          <button className={styles.viewButton}>
+            Shop Now
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 
