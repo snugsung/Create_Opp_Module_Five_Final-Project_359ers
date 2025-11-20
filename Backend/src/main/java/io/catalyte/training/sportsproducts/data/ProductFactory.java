@@ -154,26 +154,29 @@ public class ProductFactory {
           // First 5 products with unique categories
           for (int i = 0; i < uniqueCount; i++) {
               Product product = createRandomProduct();
-              product.setId((long) generateUniqueId());
+              product.setId(generateUniqueId());
 
               String category = shuffledCategories.get(i);
               product.setCategory(category);
               product.setImage(getImageForCategory(category));
 
+              LocalDate randomDate = between(LocalDate.now().minusDays(5), LocalDate.now());
+              product.setReleaseDate(randomDate.toString());
+
               productList.add(product);
           }
 
-          // Remaining products (if any) can have random categories
+            //Remaining products
           for (int i = uniqueCount; i < numberOfProducts; i++) {
               Product product = createRandomProduct();
-              product.setId((long) generateUniqueId());
+              product.setId(generateUniqueId());
 
               String category = categories[new Random().nextInt(categories.length)];
               product.setCategory(category);
               product.setImage(getImageForCategory(category));
 
-              product.setId(generateUniqueId());
-
+              LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now().minusDays(6));
+              product.setReleaseDate(randomDate.toString());
 
               productList.add(product);
           }
