@@ -21,6 +21,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid #e0e0e0;
+  
 }
 
 /* Header with gradient */
@@ -41,7 +42,7 @@
     #D4A034
   );
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(248, 243, 227, 0.45);
 }
 
 /* Close button */

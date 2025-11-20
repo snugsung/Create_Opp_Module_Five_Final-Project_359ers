@@ -1,6 +1,6 @@
-import * as Constants from "../../utils/constants";
+import { useEffect } from "react";import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
-import { useEffect } from "react";
+
 
 /**
  * ProductModal Component
