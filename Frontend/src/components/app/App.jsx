@@ -7,7 +7,6 @@ import Header from '../header/Header';
 import { CartProvider } from '../checkout-page/CartContext';
 
 import { DEPARTMENTS } from '../../utils/constants';
-import ModalTest from "../product-modal/ModalTest";
 
 function App() {
   return (
@@ -18,7 +17,6 @@ function App() {
       <Route exact path="/" element={<ProductPage />} />
       <Route exact path="/checkout" element={<CheckoutPage />} />
       <Route exact path="/confirmation" element={<ConfirmationPage />} />
-       <Route exact path="/test-modal" element={<ModalTest />} />
       {DEPARTMENTS.map((department, key) => <Route key={key} exact path="/departments/:demographic" element={<ProductPage />} 
       />
       

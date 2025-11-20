@@ -21,7 +21,8 @@ import org.springframework.stereotype.Component;
  * database.
  */
 @Component
-public class DemoData implements CommandLineRunner {
+public class
+DemoData implements CommandLineRunner {
 
   private final Logger logger = LogManager.getLogger(DemoData.class);
 
