@@ -3,8 +3,11 @@ package io.catalyte.training.sportsproducts.data;
 import io.catalyte.training.sportsproducts.domains.product.Product;
 import java.time.LocalDate;
 import java.util.ArrayList;
+<<<<<<< HEAD
 import java.util.Arrays;
 import java.util.Collections;
+=======
+>>>>>>> origin/52_product_modal
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
@@ -15,12 +18,15 @@ import org.apache.commons.lang3.RandomStringUtils;
  */
 public class ProductFactory {
 
+<<<<<<< HEAD
   private static long idCounter = 1;
 
   private synchronized long generateUniqueId() {
     return idCounter++;
   }
 
+=======
+>>>>>>> origin/52_product_modal
   private static final String[] colors = {
       "#000000", // white
       "#ffffff", // black
@@ -38,8 +44,12 @@ public class ProductFactory {
       "#f092b0", // pink
       "#b7c0c7"  // light gray
   };
+<<<<<<< HEAD
 
   private static final String[] departments = {
+=======
+  private static final String[] demographics = {
+>>>>>>> origin/52_product_modal
       "Men",
       "Women",
       "Kids"
@@ -101,9 +111,9 @@ public class ProductFactory {
    *
    * @return - a demographic string
    */
-  public static String getDepartment() {
+  public static String getDemographic() {
     Random randomGenerator = new Random();
-    return departments[randomGenerator.nextInt(departments.length)];
+    return demographics[randomGenerator.nextInt(demographics.length)];
   }
 
   /**
@@ -148,6 +158,7 @@ public class ProductFactory {
    * @return - a list of random products
    */
   public List<Product> generateRandomProducts(Integer numberOfProducts) {
+<<<<<<< HEAD
     List<Product> productList = new ArrayList<>();
     List<String> shuffledCategories = new ArrayList<>(Arrays.asList(categories));
     Collections.shuffle(shuffledCategories);
@@ -212,6 +223,16 @@ public class ProductFactory {
       default:
         return "/images/placeholder.webp";
     }
+=======
+
+    List<Product> productList = new ArrayList<>();
+
+    for (int i = 0; i < numberOfProducts; i++) {
+      productList.add(createRandomProduct());
+    }
+
+    return productList;
+>>>>>>> origin/52_product_modal
   }
 
   /**
@@ -221,6 +242,7 @@ public class ProductFactory {
    */
   public Product createRandomProduct() {
     Product product = new Product();
+<<<<<<< HEAD
     Random random = new Random();
 
     String department = ProductFactory.getDepartment();
@@ -241,10 +263,19 @@ public class ProductFactory {
 
     product.setPrimaryColorCode(colors[random.nextInt(colors.length)]);
     product.setSecondaryColorCode(colors[random.nextInt(colors.length)]);
+=======
+    String demographic = ProductFactory.getDemographic();
+    product.setCategory("Running");
+    product.setType("Short");
+>>>>>>> origin/52_product_modal
 
+    product.setDemographic(demographic);
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
+<<<<<<< HEAD
     product.setActive(true);
+=======
+>>>>>>> origin/52_product_modal
 
     Random random = new Random();
     String primaryColor = colors[random.nextInt(colors.length)];
