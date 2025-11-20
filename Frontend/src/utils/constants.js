@@ -4,6 +4,7 @@ export const PLACEHOLDER_IMAGE =
   "https://www.signfix.com.au/wp-content/uploads/2017/09/placeholder-600x400.png";
 export const PURCHASE_ENDPOINT = "/purchases";
 export const PRODUCTS_ENDPOINT = "/products";
+export const DEPARTMENTS = ["Men", "Women", "Kids"];
 export const CATEGORY_IMAGES = {
   Golf: "/images/golf2.webp",
   Soccer: "/images/soccer2.webp",
