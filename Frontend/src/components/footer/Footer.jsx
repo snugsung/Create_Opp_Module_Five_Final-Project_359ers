@@ -1,8 +1,23 @@
+import styles from "./Footer.module.css";
+
+/**
+ * Footer component for the 359sports site.
+ *
+ * Displays a centered copyright line with the current year.
+ *
+ * Features:
+ * - Automatically updates the displayed year.
+ * - Reusable across all pages of the application.
+ *
+ * @component
+ * @returns {JSX.Element} A footer element rendered at the bottom of the page.
+ */
+
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="text-center py-3 mt-5">&copy; {year} 359sports</footer>
+    <footer className={styles["footer-style"]}>&copy; {year} 359sports</footer>
   );
 };
 

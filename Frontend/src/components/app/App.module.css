@@ -38,3 +38,10 @@
     }
   }
   
+
+  .footer-gradient small {
+  background: linear-gradient(90deg, #4b6cb7, #182848, #c3952c);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
