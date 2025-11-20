@@ -19,17 +19,21 @@ import { useEffect } from "react";
 
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
-
+  /**
+   * Locks page scroll while the modal is open.
+   *
+   * When the component mounts, scrolling on the main page is disabled.
+   * When the component unmounts (modal closes), scrolling is restored.
+   */
   useEffect(() => {
-  // Disable main page scroll when modal opens
-  document.body.style.overflow = "hidden";
+    // Disable main page scroll when modal opens
+    document.body.style.overflow = "hidden";
 
-  return () => {
-    // Re-enable scroll when modal closes
-    document.body.style.overflow = "auto";
-  };
-}, []);
-
+    return () => {
+      // Re-enable scroll when modal closes
+      document.body.style.overflow = "auto";
+    };
+  }, []);
 
   // Prefer the backend hex codes, fall back to any name fields if present
   const primaryColorValue =
@@ -37,8 +41,7 @@ const ProductModal = ({ product, onClose }) => {
   const secondaryColorValue =
     product?.secondaryColorCode ?? product?.secondaryColor ?? "";
 
-  const normalizeColor = (raw) =>
-    raw?.toString().trim().toLowerCase() || "";
+  const normalizeColor = (raw) => raw?.toString().trim().toLowerCase() || "";
 
   /**
    * Maps a raw color to a CSS class for the swatch.
@@ -184,11 +187,7 @@ const ProductModal = ({ product, onClose }) => {
           <h2>{product?.name}</h2>
 
           {/* Product image */}
-          <img
-            src={imageSrc}
-            alt={product?.name}
-            className={styles.image}
-          />
+          <img src={imageSrc} alt={product?.name} className={styles.image} />
 
           {/* Description */}
           <p>
