@@ -2,9 +2,12 @@ package io.catalyte.training.sportsproducts.data;
 
 import io.catalyte.training.sportsproducts.domains.product.Product;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
-
 import org.apache.commons.lang3.RandomStringUtils;
 
 /**
@@ -12,15 +15,13 @@ import org.apache.commons.lang3.RandomStringUtils;
  */
 public class ProductFactory {
 
-    private static long idCounter = 1;
+  private static long idCounter = 1;
 
-    private synchronized long generateUniqueId() {
-        return idCounter++;
-    }
+  private synchronized long generateUniqueId() {
+    return idCounter++;
+  }
 
-
-
-    private static final String[] colors = {
+  private static final String[] colors = {
       "#000000", // white
       "#ffffff", // black
       "#39add1", // light blue
@@ -37,11 +38,13 @@ public class ProductFactory {
       "#f092b0", // pink
       "#b7c0c7"  // light gray
   };
+
   private static final String[] departments = {
       "Men",
       "Women",
       "Kids"
   };
+
   private static final String[] categories = {
       "Golf",
       "Soccer",
@@ -54,6 +57,7 @@ public class ProductFactory {
       "Boxing",
       "Weightlifting"
   };
+
   private static final String[] adjectives = {
       "Lightweight",
       "Slim",
@@ -69,6 +73,7 @@ public class ProductFactory {
       "Wicking",
       "Heavy Duty"
   };
+
   private static final String[] types = {
       "Pant",
       "Short",
@@ -136,7 +141,6 @@ public class ProductFactory {
     return LocalDate.ofEpochDay(randomDay);
   }
 
-
   /**
    * Generates a number of random products based on input.
    *
@@ -144,73 +148,71 @@ public class ProductFactory {
    * @return - a list of random products
    */
   public List<Product> generateRandomProducts(Integer numberOfProducts) {
-       List<Product> productList = new ArrayList<>();
-          List<String> shuffledCategories = new ArrayList<>(Arrays.asList(categories));
-          Collections.shuffle(shuffledCategories);
+    List<Product> productList = new ArrayList<>();
+    List<String> shuffledCategories = new ArrayList<>(Arrays.asList(categories));
+    Collections.shuffle(shuffledCategories);
 
+    int uniqueCount = Math.min(5, shuffledCategories.size());
 
-      int uniqueCount = Math.min(5, shuffledCategories.size());
+    // First 5 products with unique categories
+    for (int i = 0; i < uniqueCount && i < numberOfProducts; i++) {
+      Product product = createRandomProduct();
+      product.setId(generateUniqueId());
 
-          // First 5 products with unique categories
-          for (int i = 0; i < uniqueCount; i++) {
-              Product product = createRandomProduct();
-              product.setId(generateUniqueId());
+      String category = shuffledCategories.get(i);
+      product.setCategory(category);
+      product.setImage(getImageForCategory(category));
 
-              String category = shuffledCategories.get(i);
-              product.setCategory(category);
-              product.setImage(getImageForCategory(category));
+      LocalDate randomDate = between(LocalDate.now().minusDays(5), LocalDate.now());
+      product.setReleaseDate(randomDate.toString());
 
-              LocalDate randomDate = between(LocalDate.now().minusDays(5), LocalDate.now());
-              product.setReleaseDate(randomDate.toString());
+      productList.add(product);
+    }
 
-              productList.add(product);
-          }
+    // Remaining products
+    for (int i = uniqueCount; i < numberOfProducts; i++) {
+      Product product = createRandomProduct();
+      product.setId(generateUniqueId());
 
-            //Remaining products
-          for (int i = uniqueCount; i < numberOfProducts; i++) {
-              Product product = createRandomProduct();
-              product.setId(generateUniqueId());
+      String category = categories[new Random().nextInt(categories.length)];
+      product.setCategory(category);
+      product.setImage(getImageForCategory(category));
 
-              String category = categories[new Random().nextInt(categories.length)];
-              product.setCategory(category);
-              product.setImage(getImageForCategory(category));
+      LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now().minusDays(6));
+      product.setReleaseDate(randomDate.toString());
 
-              LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now().minusDays(6));
-              product.setReleaseDate(randomDate.toString());
+      productList.add(product);
+    }
 
-              productList.add(product);
-          }
+    return productList;
+  }
 
-          return productList;
-      }
-
-      private String getImageForCategory (String category){
-          switch (category) {
-              case "Golf":
-                  return "/images/golf2.webp";
-              case "Soccer":
-                  return "/images/soccer2.webp";
-              case "Basketball":
-                  return "/images/basketball2.webp";
-              case "Hockey":
-                  return "/images/hockey2.webp";
-              case "Football":
-                  return "/images/football2.webp";
-              case "Running":
-                  return "/images/running2.webp";
-              case "Baseball":
-                  return "/images/baseball2.webp";
-              case "Skateboarding":
-                  return "/images/skateboarding2.webp";
-              case "Boxing":
-                  return "/images/boxing-mens2.webp";
-              case "Weightlifting":
-                  return "/images/weightlifting-mens2.webp";
-              default:
-                  return "/images/placeholder.webp";
-          }
-      }
-
+  private String getImageForCategory(String category) {
+    switch (category) {
+      case "Golf":
+        return "/images/golf2.webp";
+      case "Soccer":
+        return "/images/soccer2.webp";
+      case "Basketball":
+        return "/images/basketball2.webp";
+      case "Hockey":
+        return "/images/hockey2.webp";
+      case "Football":
+        return "/images/football2.webp";
+      case "Running":
+        return "/images/running2.webp";
+      case "Baseball":
+        return "/images/baseball2.webp";
+      case "Skateboarding":
+        return "/images/skateboarding2.webp";
+      case "Boxing":
+        return "/images/boxing-mens2.webp";
+      case "Weightlifting":
+        return "/images/weightlifting-mens2.webp";
+      default:
+        return "/images/placeholder.webp";
+    }
+  }
 
   /**
    * Uses random generators to build a product.
@@ -227,12 +229,12 @@ public class ProductFactory {
     String type = types[random.nextInt(types.length)];
     product.setType(type);
 
-   String adjective = adjectives[random.nextInt(adjectives.length)];
-   product.setName(adjective + " " + type);
+    String adjective = adjectives[random.nextInt(adjectives.length)];
+    product.setName(adjective + " " + type);
 
-
-    product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase()
-   + " for " + department.toLowerCase() + ".");
+    product.setDescription(
+        " A " + adjective.toLowerCase() + " " + type.toLowerCase()
+            + " for " + department.toLowerCase() + ".");
 
     LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now());
     product.setReleaseDate(randomDate.toString());
@@ -242,12 +244,8 @@ public class ProductFactory {
 
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
-
-
-
     product.setActive(true);
 
     return product;
   }
-
 }
