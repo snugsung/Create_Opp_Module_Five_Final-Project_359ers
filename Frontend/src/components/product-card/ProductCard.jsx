@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useState } from "react";
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -17,25 +16,6 @@ import { useCartDispatch } from "../checkout-page/CartContext";
 import { Link } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
-=======
-import { useState } from 'react';
-import Card from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
-import CardMedia from '@mui/material/CardMedia';
-import CardContent from '@mui/material/CardContent';
-import CardActions from '@mui/material/CardActions';
-import Avatar from '@mui/material/Avatar';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
-import ShareIcon from '@mui/icons-material/Share';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import Button from '@mui/material/Button';
-import * as Constants from '../../utils/constants';
-import { useCartDispatch } from '../checkout-page/CartContext';
-import ProductModal from '../product-modal/ProductModal';
->>>>>>> origin/52_product_modal
 
 /**
  * @name ProductCard
@@ -43,16 +23,11 @@ import ProductModal from '../product-modal/ProductModal';
  * @param {*} props product
  * @return component
  */
-<<<<<<< HEAD
 const ProductCard = ({ product, showPrice = true }) => {
-=======
-const ProductCard = ({ product }) => {
->>>>>>> origin/52_product_modal
   const dispatch = useCartDispatch();
   const [showModal, setShowModal] = useState(false);
 
   const onAdd = () => {
-<<<<<<< HEAD
     dispatch({
       type: "add",
       product: {
@@ -69,23 +44,6 @@ const ProductCard = ({ product }) => {
     if (event) {
       event.preventDefault();
     }
-=======
-    dispatch(
-      {
-        type: 'add',
-        product: {
-          id: product.id,
-          title: product.name,
-          price: product.price,
-          description: product.description,
-          quantity: 1
-        }
-      }
-    );
-  };
-
-  const handleView = () => {
->>>>>>> origin/52_product_modal
     setShowModal(true);
   };
 
@@ -131,7 +89,6 @@ const ProductCard = ({ product }) => {
         </CardContent>
 
         <CardActions className="new-products-footer" disableSpacing>
-          {/* View link opens modal */}
           <Link to="#" className="view-link" onClick={handleView}>
             View
           </Link>
