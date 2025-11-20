@@ -3,6 +3,7 @@ import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
 import fetchProducts from "./ProductPageService";
+import PopularProducts from "../PopularProducts/PopularProducts";
 
 /**
  * @name ProductPage
