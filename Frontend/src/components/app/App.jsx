@@ -9,7 +9,6 @@ import { CartProvider } from '../checkout-page/CartContext';
 import { DEPARTMENTS } from '../../utils/constants';
 
 function App() {
-
   return (
     <BrowserRouter>
     <Header />
@@ -26,4 +25,4 @@ function App() {
   )
 }
 
-export default App
+export default App;
