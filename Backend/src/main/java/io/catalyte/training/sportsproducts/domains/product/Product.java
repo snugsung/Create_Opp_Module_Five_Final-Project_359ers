@@ -25,6 +25,8 @@ public class Product {
 
   private String type;
 
+  private String image;
+
   private String releaseDate;
 
   private String primaryColorCode;
@@ -41,7 +43,7 @@ public class Product {
   }
 
   public Product(String name, String description,
-      String demographic, String category,
+      String department, String category,
       String type, String releaseDate) {
     this.name = name;
     this.description = description;
@@ -79,7 +81,7 @@ public class Product {
     return department;
   }
 
-  public void setDepartment(String demographic) {
+  public void setDepartment(String department) {
     this.department = department;
   }
 
@@ -220,7 +222,7 @@ public class Product {
         "id=" + id +
         ", name='" + name + '\'' +
         ", description='" + description + '\'' +
-        ", demographic='" + department + '\'' +
+        ", department='" + department + '\'' +
         ", category='" + category + '\'' +
         ", type='" + type + '\'' +
         ", releaseDate='" + releaseDate + '\'' +
@@ -229,6 +231,15 @@ public class Product {
         ", styleNumber='" + styleNumber + '\'' +
         ", globalProductCode='" + globalProductCode + '\'' +
         ", active='" + active + '\'' +
+        ", image='" + image + '\'' +
         '}';
+  }
+
+  public String getImage() {
+    return image;
+  }
+
+  public void setImage(String image) {
+    this.image = image;
   }
 }

@@ -2,9 +2,7 @@ package io.catalyte.training.sportsproducts.data;
 
 import io.catalyte.training.sportsproducts.domains.product.Product;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.apache.commons.lang3.RandomStringUtils;
@@ -14,7 +12,15 @@ import org.apache.commons.lang3.RandomStringUtils;
  */
 public class ProductFactory {
 
-  private static final String[] colors = {
+    private static long idCounter = 1;
+
+    private synchronized long generateUniqueId() {
+        return idCounter++;
+    }
+
+
+
+    private static final String[] colors = {
       "#000000", // white
       "#ffffff", // black
       "#39add1", // light blue
@@ -138,15 +144,70 @@ public class ProductFactory {
    * @return - a list of random products
    */
   public List<Product> generateRandomProducts(Integer numberOfProducts) {
+       List<Product> productList = new ArrayList<>();
+          List<String> shuffledCategories = new ArrayList<>(Arrays.asList(categories));
+          Collections.shuffle(shuffledCategories);
 
-    List<Product> productList = new ArrayList<>();
 
-    for (int i = 0; i < numberOfProducts; i++) {
-      productList.add(createRandomProduct());
-    }
+      int uniqueCount = Math.min(5, shuffledCategories.size());
 
-    return productList;
-  }
+          // First 5 products with unique categories
+          for (int i = 0; i < uniqueCount; i++) {
+              Product product = createRandomProduct();
+              product.setId((long) generateUniqueId());
+
+              String category = shuffledCategories.get(i);
+              product.setCategory(category);
+              product.setImage(getImageForCategory(category));
+
+              productList.add(product);
+          }
+
+          // Remaining products (if any) can have random categories
+          for (int i = uniqueCount; i < numberOfProducts; i++) {
+              Product product = createRandomProduct();
+              product.setId((long) generateUniqueId());
+
+              String category = categories[new Random().nextInt(categories.length)];
+              product.setCategory(category);
+              product.setImage(getImageForCategory(category));
+
+              product.setId(generateUniqueId());
+
+
+              productList.add(product);
+          }
+
+          return productList;
+      }
+
+      private String getImageForCategory (String category){
+          switch (category) {
+              case "Golf":
+                  return "/images/golf2.webp";
+              case "Soccer":
+                  return "/images/soccer2.webp";
+              case "Basketball":
+                  return "/images/basketball2.webp";
+              case "Hockey":
+                  return "/images/hockey2.webp";
+              case "Football":
+                  return "/images/football2.webp";
+              case "Running":
+                  return "/images/running2.webp";
+              case "Baseball":
+                  return "/images/baseball2.webp";
+              case "Skateboarding":
+                  return "/images/skateboarding2.webp";
+              case "Boxing":
+                  return "/images/boxing-mens2.webp";
+              case "Weightlifting":
+                  return "/images/weightlifting-mens2.webp";
+              default:
+                  return "/images/placeholder.webp";
+          }
+      }
+
 
   /**
    * Uses random generators to build a product.
@@ -155,28 +216,31 @@ public class ProductFactory {
    */
   public Product createRandomProduct() {
     Product product = new Product();
+    Random random = new Random();
 
     String department = ProductFactory.getDepartment();
     product.setDepartment(department);
 
-    product.setCategory("Running");
-    product.setType("Short");
+    String type = types[random.nextInt(types.length)];
+    product.setType(type);
 
-   String adjective = adjectives[new Random().nextInt(adjectives.length)];
-   String type = product.getType();
+   String adjective = adjectives[random.nextInt(adjectives.length)];
    product.setName(adjective + " " + type);
 
-   product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase()
+
+    product.setDescription(" A " + adjective.toLowerCase() + " " + type.toLowerCase()
    + " for " + department.toLowerCase() + ".");
 
     LocalDate randomDate = between(LocalDate.now().minusDays(60), LocalDate.now());
     product.setReleaseDate(randomDate.toString());
 
-    product.setPrimaryColorCode(colors[new Random().nextInt(colors.length)]);
-    product.setSecondaryColorCode(colors[new Random().nextInt(colors.length)]);
+    product.setPrimaryColorCode(colors[random.nextInt(colors.length)]);
+    product.setSecondaryColorCode(colors[random.nextInt(colors.length)]);
 
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
+
+
 
     product.setActive(true);
 
