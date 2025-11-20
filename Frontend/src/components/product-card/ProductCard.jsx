@@ -52,7 +52,13 @@ const ProductCard = ({ product }) => {
         title={product.name}
         subheader={`${product.department} ${product.category} ${product.type}`}
       />
-      <CardMedia image={Constants.PLACEHOLDER_IMAGE} title="placeholder" />
+      <CardMedia
+        component="img"
+        height="200"
+        image={product.image || Constants.PLACEHOLDER_IMAGE}
+        title={product.category}
+      />
+
       <CardContent>
         <Typography variant="body2" color="textSecondary" component="p">
           {product.description}
