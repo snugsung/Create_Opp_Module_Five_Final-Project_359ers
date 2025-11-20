@@ -215,7 +215,7 @@ public class ProductFactory {
   /**
    * Uses random generators to build a product.
    *
-   * @return - a randomly generated product
+   * @return - a randomly generated product.
    */
   public Product createRandomProduct() {
     Product product = new Product();
