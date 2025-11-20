@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
@@ -11,13 +10,12 @@ import fetchProducts from "./ProductPageService";
  * @return component
  */
 const ProductPage = () => {
-  const {demographic} = useParams();
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
 
   useEffect(() => {
-    fetchProducts(setProducts, setApiError, {demographic: demographic});
-  }, [demographic]);
+    fetchProducts(setProducts, setApiError);
+  }, []);
 
   return (
     <div>
@@ -29,7 +27,7 @@ const ProductPage = () => {
       <div className={styles.app}>
         {products.map((product) => (
           <div key={product.id}>
-              <ProductCard product={product} />
+            <ProductCard product={product} />
           </div>
         ))}
       </div>

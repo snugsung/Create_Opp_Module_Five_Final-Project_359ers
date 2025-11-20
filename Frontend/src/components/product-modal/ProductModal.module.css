@@ -1,0 +1,122 @@
+/* Full–screen dark overlay behind the modal */
+.overlay {
+  position: fixed;
+  inset: 0; /* top, right, bottom, left = 0 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Modal content box */
+.modal {
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Header row with X button */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem 0 1rem;
+}
+
+/* Close (X) button */
+.closeButton {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Body content */
+.body {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* Product image */
+.image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Text label next to color swatch */
+.colorName {
+  margin-left: 0.5rem;
+}
+
+/* Base color swatch shape */
+.swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-left: 0.5rem;
+  border: 1px solid #cccccc;
+  vertical-align: middle;
+}
+
+/* Color variants */
+.red {
+  background-color: red;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.green {
+  background-color: green;
+}
+
+.black {
+  background-color: black;
+}
+
+.white {
+  background-color: white;
+}
+
+.gray {
+  background-color: gray;
+}
+
+.yellow {
+  background-color: yellow;
+}
+
+.orange {
+  background-color: orange;
+}
+
+.purple {
+  background-color: purple;
+}
+
+.pink {
+  background-color: pink;
+}
+
+.brown {
+  background-color: saddlebrown;
+}
+
+.navy {
+  background-color: navy;
+}
+
+.teal {
+  background-color: teal;
+}
+
+.maroon {
+  background-color: maroon;
+}
