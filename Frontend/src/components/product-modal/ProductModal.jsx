@@ -1,7 +1,5 @@
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
-import { useEffect } from "react";
-
 
 /**
  * ProductModal Component
@@ -21,15 +19,7 @@ import { useEffect } from "react";
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
 
-  useEffect(() => {
-  document.body.style.overflow = "hidden";
-  return () => {
-    document.body.style.overflow = "auto";
-  };
-}, []);
-
-
-  // Backend hex codes, fall back to any name fields if present
+  // Prefer the backend hex codes, fall back to any name fields if present
   const primaryColorValue =
     product?.primaryColorCode ?? product?.primaryColor ?? "";
   const secondaryColorValue =
@@ -38,6 +28,9 @@ const ProductModal = ({ product, onClose }) => {
   const normalizeColor = (raw) =>
     raw?.toString().trim().toLowerCase() || "";
 
+  /**
+   * Maps a raw color to a CSS class for the swatch.
+   */
   const getColorClass = (rawColor) => {
     const value = normalizeColor(rawColor);
 
@@ -73,7 +66,7 @@ const ProductModal = ({ product, onClose }) => {
         break;
     }
 
-    // Fallback for named colors 
+    // Fallback for named colors
     if (value.includes("red")) return `${styles.swatch} ${styles.red}`;
     if (value.includes("blue")) return `${styles.swatch} ${styles.blue}`;
     if (value.includes("green")) return `${styles.swatch} ${styles.green}`;
@@ -91,6 +84,64 @@ const ProductModal = ({ product, onClose }) => {
     if (value.includes("maroon")) return `${styles.swatch} ${styles.maroon}`;
 
     return styles.swatch;
+  };
+
+  /**
+   * Maps a raw color to a user-friendly label string
+   */
+  const getColorLabel = (rawColor) => {
+    const value = normalizeColor(rawColor);
+
+    if (!value) return "N/A";
+
+    // Hex codes first
+    switch (value) {
+      case "#000000":
+        return "Black";
+      case "#ffffff":
+        return "White";
+      case "#39add1":
+      case "#3079ab":
+        return "Blue";
+      case "#c25975":
+      case "#838cc7":
+      case "#7d669e":
+      case "#f092b0":
+        return "Purple";
+      case "#e15258":
+        return "Red";
+      case "#f9845b":
+        return "Orange";
+      case "#53bbb4":
+      case "#51b46d":
+        return "Green";
+      case "#e0ab18":
+        return "Yellow";
+      case "#637a91":
+      case "#b7c0c7":
+        return "Gray";
+      default:
+        break;
+    }
+
+    // Fallback for named colors
+    if (value.includes("red")) return "Red";
+    if (value.includes("blue")) return "Blue";
+    if (value.includes("green")) return "Green";
+    if (value.includes("black")) return "Black";
+    if (value.includes("white")) return "White";
+    if (value.includes("grey") || value.includes("gray")) return "Gray";
+    if (value.includes("yellow")) return "Yellow";
+    if (value.includes("orange")) return "Orange";
+    if (value.includes("purple")) return "Purple";
+    if (value.includes("pink")) return "Pink";
+    if (value.includes("brown")) return "Brown";
+    if (value.includes("navy")) return "Navy";
+    if (value.includes("teal")) return "Teal";
+    if (value.includes("maroon")) return "Maroon";
+
+    // If not recognized, show the raw value
+    return rawColor;
   };
 
   return (
@@ -142,7 +193,7 @@ const ProductModal = ({ product, onClose }) => {
             <strong>Primary Color:</strong>
             <span className={getColorClass(primaryColorValue)} />
             <span className={styles.colorName}>
-              {primaryColorValue || "N/A"}
+              {getColorLabel(primaryColorValue)}
             </span>
           </p>
 
@@ -151,7 +202,7 @@ const ProductModal = ({ product, onClose }) => {
             <strong>Secondary Color:</strong>
             <span className={getColorClass(secondaryColorValue)} />
             <span className={styles.colorName}>
-              {secondaryColorValue || "N/A"}
+              {getColorLabel(secondaryColorValue)}
             </span>
           </p>
 
