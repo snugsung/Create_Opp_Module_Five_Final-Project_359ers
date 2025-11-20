@@ -11,12 +11,12 @@ import fetchProducts from "./ProductPageService";
  * @return component
  */
 const ProductPage = () => {
-  const {demographic} = useParams();
+  const { demographic } = useParams();
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
 
   useEffect(() => {
-    fetchProducts(setProducts, setApiError, {demographic: demographic});
+    fetchProducts(setProducts, setApiError, { demographic: demographic });
   }, [demographic]);
 
   return (
@@ -26,10 +26,13 @@ const ProductPage = () => {
           {Constants.API_ERROR}
         </p>
       )}
+      {demographic && (
+        <h1 className="m-2 fs-4">Search results</h1>
+      )}
       <div className={styles.app}>
         {products.map((product) => (
           <div key={product.id}>
-              <ProductCard product={product} />
+            <ProductCard product={product} />
           </div>
         ))}
       </div>
