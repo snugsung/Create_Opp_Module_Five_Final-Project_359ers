@@ -14,9 +14,9 @@
 }
 
 .new-products-card .MuiCardHeader-root {
-  height: 100px;
-  min-height: 100px;
-  overflow: hidden;
+  height: auto;
+  min-height: 120px;
+  overflow: visible;
 }
 
 .new-products-card .product-card-img {
@@ -30,6 +30,9 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+}
+.new-products-card .MuiCardHeader-content {
+  white-space: normal; /* allow text to wrap */
 }
 .new-products-card .MuiCardHeader-action .MuiIconButton-root svg {
   color: #435C9C;
