@@ -17,9 +17,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles["footer-style-4"]}>
-      &copy; {year} 359sports
-    </footer>
+    <footer className={styles["footer-style"]}>&copy; {year} 359sports</footer>
   );
 };
 
