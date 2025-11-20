@@ -5,25 +5,26 @@ import CheckoutPage from '../checkout-page/CheckoutPage';
 import ConfirmationPage from '../confirmation-page/ConfirmationPage';
 import Header from '../header/Header';
 import { CartProvider } from '../checkout-page/CartContext';
-import Slideshow from '../slideshow/Slideshow';
-function App() {
 
+import { DEPARTMENTS } from '../../utils/constants';
+
+function App() {
   return (
-    <>
-    
     <BrowserRouter>
     <Header />
-    <Slideshow/>
     <CartProvider>
     <Routes>
       <Route exact path="/" element={<ProductPage />} />
       <Route exact path="/checkout" element={<CheckoutPage />} />
       <Route exact path="/confirmation" element={<ConfirmationPage />} />
+      {DEPARTMENTS.map((department, key) => <Route key={key} exact path="/departments/:demographic" element={<ProductPage />} 
+      />
+      
+)}
     </Routes>
     </CartProvider>
   </BrowserRouter>
-  </>
   )
 }
 
-export default App
+export default App;

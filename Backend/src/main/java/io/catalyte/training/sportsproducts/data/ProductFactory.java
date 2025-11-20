@@ -162,6 +162,12 @@ public class ProductFactory {
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
 
+    Random random = new Random();
+    String primaryColor = colors[random.nextInt(colors.length)];
+    String secondaryColor = colors[random.nextInt(colors.length)];
+    product.setPrimaryColorCode(primaryColor);
+    product.setSecondaryColorCode(secondaryColor);
+
     return product;
   }
 
