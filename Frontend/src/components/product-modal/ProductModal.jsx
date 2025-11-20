@@ -1,5 +1,6 @@
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
+import { useEffect } from "react";
 
 /**
  * ProductModal Component
@@ -18,6 +19,17 @@ import styles from "./ProductModal.module.css";
 
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
+
+  useEffect(() => {
+  // Disable main page scroll when modal opens
+  document.body.style.overflow = "hidden";
+
+  return () => {
+    // Re-enable scroll when modal closes
+    document.body.style.overflow = "auto";
+  };
+}, []);
+
 
   // Prefer the backend hex codes, fall back to any name fields if present
   const primaryColorValue =
