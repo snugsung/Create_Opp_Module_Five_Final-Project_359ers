@@ -27,7 +27,7 @@ const ProductPage = () => {
         </p>
       )}
       {demographic && (
-        <h1 className="m-2 fs-4">Search results</h1>
+        <h1 className="ms-5 mt-2 fs-4">Search results</h1>
       )}
       <div className={styles.app}>
         {products.map((product) => (
