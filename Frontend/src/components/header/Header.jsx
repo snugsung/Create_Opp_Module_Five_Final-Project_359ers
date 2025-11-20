@@ -10,10 +10,16 @@ import { DEPARTMENTS } from '../../utils/constants';
 const Header = () => {
   const [apiError] = useState(false);
   return (
-    <nav className="navbar navbar-expand-lg bg-body-tertiary" > 
-      <a className="navbar-brand p-2" href="/">359 Sports</a>
-      {DEPARTMENTS.map((department, key) => <div className="container-fluid" key={key}><NavLink to={`/departments/${department}`}>{department}</NavLink></div>)}
-      {apiError && <span>Api Error</span>}
+    <nav className="navbar navbar-expand-lg bg-body-tertiary" >
+      <div className="container-fluid">
+        <a className="navbar-brand p-1 fs-2" href="/"><img src="/public/359sports_logo.svg" width="72" height="72" className="p-1"></img>359sports</a>
+        <ul className="navbar-nav position-absolute start-50 translate-middle-x mb-2
+  mb-lg-0" >
+          {DEPARTMENTS.map((department, key) =>
+            <li key={key} className="nav-item"><NavLink className="nav-link fs-3" to={`/departments/${department}`}>{department}</NavLink></li>)}
+        </ul>
+        {apiError && <span>Api Error</span>}
+      </div>
     </nav>
   );
 };
