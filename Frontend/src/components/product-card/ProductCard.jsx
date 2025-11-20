@@ -13,6 +13,7 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
 import { Link } from "react-router-dom";
+import "./ProductCard.css";
 /**
  * @name ProductCard
  * @description displays single product card component
@@ -37,10 +38,10 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   return (
     // <ThemeProvider theme={theme}>
-    <Card style={{ height: "100%" }}>
+    <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
       <CardHeader
         avatar={
-          <Avatar aria-label="demographics">
+          <Avatar aria-label="departments">
             {product.department.charAt(0)}
           </Avatar>
         }
@@ -54,13 +55,12 @@ const ProductCard = ({ product, showPrice = true }) => {
       />
       <CardMedia
         component="img"
-        style={{ objectFit: "cover", height: "200px", width: "100%" }}
-        height="200"
-        image={product.image || Constants.PLACEHOLDER_IMAGE}
-        title={product.category}
+        src={product.image || Constants.PLACEHOLDER_IMAGE}
+        alt={product.category}
+        className="product-card-img"
       />
 
-      <CardContent>
+      <CardContent style={{ flexGrow: 1 }}>
         <Typography variant="body2" color="textSecondary" component="p">
           {product.description}
         </Typography>
@@ -71,22 +71,27 @@ const ProductCard = ({ product, showPrice = true }) => {
           </Typography>
         )}
       </CardContent>
-      <CardActions disableSpacing>
+      <CardActions className="new-products-footer" disableSpacing>
         <Link
           variant="body2"
           color="primary"
           href="#"
+          className="view-link"
           onClick={(e) => e.preventDefault()}
         >
           View
         </Link>
-        <IconButton aria-label="add to favorites">
+        <IconButton aria-label="add to favorites" className="favorite-icon">
           <FavoriteIcon />
         </IconButton>
-        <IconButton aria-label="share">
+        <IconButton aria-label="share" className="share-icon">
           <ShareIcon />
         </IconButton>
-        <IconButton aria-label="add to shopping cart" onClick={onAdd}>
+        <IconButton
+          aria-label="add to shopping cart"
+          className="cart-icon"
+          onClick={onAdd}
+        >
           <AddShoppingCartIcon />
         </IconButton>
       </CardActions>

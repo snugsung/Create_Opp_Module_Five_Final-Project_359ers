@@ -14,5 +14,5 @@ export const CATEGORY_IMAGES = {
   Baseball: "/images/baseball2.webp",
   Skateboarding: "/images/skateboarding2.webp",
   Boxing: "/images/mens-boxing2.webp",
-  Weightlifting: "/images/mens-weightlifting2.webp",
+  Weightlifting: "/images/weightlifting-mens2.webp",
 };

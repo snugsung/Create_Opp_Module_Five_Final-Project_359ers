@@ -35,9 +35,11 @@ const NewProducts = ({ products }) => {
           {topProducts.map((product) => (
             <div
               key={`${product.id}-${product.category}`}
-              className="col-lg-2 col-md-3 col-sm-6 mb-4"
+              className="col-lg-2 col-md-3 col-sm-6 mb-4 d-flex"
             >
-              <ProductCard product={product} showPrice={false} />
+              <div className="new-products-card flex-grow-1">
+                <ProductCard product={product} showPrice={false} />
+              </div>
             </div>
           ))}
         </div>
