@@ -18,6 +18,7 @@ public class ProductServiceImpl implements ProductService {
 
   private final Logger logger = LogManager.getLogger(ProductServiceImpl.class);
 
+
   ProductRepository productRepository;
 
   @Autowired
@@ -62,5 +63,16 @@ public class ProductServiceImpl implements ProductService {
       logger.info("Get by id failed, it does not exist in the database: " + id);
       throw new ResourceNotFound("Get by id failed, it does not exist in the database: " + id);
     }
+  }
+
+  @Override
+  public Product createProduct(Product product) {
+    try {
+      return productRepository.save(product);
+      } catch (DataAccessException e) {
+      logger.error(e.getMessage());
+      throw new ServerError(e.getMessage());
+    }
+
   }
 }
