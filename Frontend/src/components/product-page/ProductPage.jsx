@@ -23,10 +23,10 @@ const ProductPage = () => {
   // Filter on the client by department/demographic
   const visibleProducts = demographic
     ? products.filter((product) => {
-        const dept =
-          (product.department || product.demographic || "").toLowerCase();
-        return dept === demographic.toLowerCase();
-      })
+      const dept =
+        (product.department || product.demographic || "").toLowerCase();
+      return dept === demographic.toLowerCase();
+    })
     : products;
 
   return (
@@ -43,8 +43,8 @@ const ProductPage = () => {
 
       <div className={styles.app}>
         {visibleProducts.map((product) => (
-          <div key={product.id}>
-            <ProductCard product={product} />
+          <div key={product.id} className={styles.cardWrapper}>
+            <ProductCard product={product} showPrice={true} />
           </div>
         ))}
       </div>
