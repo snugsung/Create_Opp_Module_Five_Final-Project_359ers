@@ -8,7 +8,7 @@
 
 .controlPrev:hover,
 .controlNext:hover {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: #8CA3D4;
 }
 
 .iconOverride {
@@ -18,16 +18,23 @@
 }
 
 .carouselImg {
-  height: 300px;
-  object-fit: contain;
+  height: 500px;
+  object-fit: cover;
   width: 100%;
   object-position: center;
-  background: #f8f3e3;
+  background: #ffffff;
 }
 
 .captionText {
-  color: #1e1e1e;
+  color: #000000;
   font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+}
+
+.captionText2 {
+  color:#ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
 }
 
 .captionTop {
