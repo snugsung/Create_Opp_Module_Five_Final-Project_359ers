@@ -1,0 +1,38 @@
+.controlPrev,
+.controlNext {
+  width: 55px;           
+  height: 100%;          
+  background-color: rgba(0, 0, 0, 0.3); 
+  transition: background-color 0.3s ease;
+}
+
+.controlPrev:hover,
+.controlNext:hover {
+  background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.iconOverride {
+  filter: invert(1); 
+  width: 2rem;
+  height: 2rem;
+}
+
+.carouselImg {
+  height: 300px;
+  object-fit: contain;
+  width: 100%;
+  object-position: center;
+  background: #F8F3E3;
+}
+
+
+
+.captionText {
+  color: #1E1E1E;
+  font-family: "Montserrat", sans-serif;
+}
+
+.captionTop {
+  top: 20px;
+  bottom: auto;
+}
