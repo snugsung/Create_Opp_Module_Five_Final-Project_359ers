@@ -1,4 +1,4 @@
-import "./App.module.css";
+import styles from "./App.module.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ProductPage from "../product-page/ProductPage";
 import CheckoutPage from "../checkout-page/CheckoutPage";
@@ -7,39 +7,44 @@ import Header from "../header/Header";
 import { CartProvider } from "../checkout-page/CartContext";
 import { DEPARTMENTS } from "../../utils/constants";
 import Footer from "../footer/Footer";
-import PopularProducts from "../PopularProducts/PopularProducts";
+import NewProducts from "../new-products/NewProducts";
+import PopularProducts from "../popular-products/PopularProducts";
 
 function App() {
   return (
     <BrowserRouter>
-      <Header />
-      <CartProvider>
-        <Routes>
-          <Route
-            exact
-            path="/"
-            element={
-              <>
-                <PopularProducts />
-                <ProductPage />
-              </>
-            }
-          />
+      <div className={styles.appRoot}>
+        <Header />
+        <CartProvider>
+          <main className={styles.mainContent}>
+            <Routes>
+              <Route
+                exact
+                path="/"
+                element={
+                  <>
+                    <NewProducts />
+                    <PopularProducts />
+                  </>
+                }
+              />
 
-          <Route exact path="/checkout" element={<CheckoutPage />} />
-          <Route exact path="/confirmation" element={<ConfirmationPage />} />
+              <Route exact path="/checkout" element={<CheckoutPage />} />
+              <Route exact path="/confirmation" element={<ConfirmationPage />} />
 
-          {DEPARTMENTS.map((department, key) => (
-            <Route
-              key={key}
-              exact
-              path="/departments/:demographic"
-              element={<ProductPage />}
-            />
-          ))}
-        </Routes>
-        <Footer />
-      </CartProvider>
+              {DEPARTMENTS.map((department, key) => (
+                <Route
+                  key={key}
+                  exact
+                  path="/departments/:demographic"
+                  element={<ProductPage />}
+                />
+              ))}
+            </Routes>
+          </main>
+          <Footer />
+        </CartProvider>
+      </div>
     </BrowserRouter>
   );
 }

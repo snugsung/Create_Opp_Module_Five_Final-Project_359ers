@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap');
+
+/* Layout and spacing for the New Products section */
+.section {
+  margin-bottom: 4rem;
+  padding: 2rem 1rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Heading area above the product grid */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #1E1E1E;
+  font-size: 2.5rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+/* Grid layout for product cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Outer styling for each card tile */
+.cardWrapper {
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(30, 30, 30, 0.08);
+  background: #ffffff;
+}
+
+/* Make the inner MUI Card fill the wrapper */
+.cardWrapper :global(.MuiCard-root) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+}
+
+/* Layout for avatar, title, subtitle, and triple dots */
+.cardWrapper :global(.MuiCardHeader-root) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0.75rem 0.75rem 0.25rem;
+  column-gap: 0.5rem;
+  min-height: 60px;
+  margin-bottom: 0.75rem;
+}
+
+/* Center the header text in its column */
+.cardWrapper :global(.MuiCardHeader-content) {
+  text-align: center;
+}
+
+/* Ensure header text spans full width of its column */
+.cardWrapper :global(.MuiCardHeader-title),
+.cardWrapper :global(.MuiCardHeader-subheader) {
+  width: 100%;
+}
+
+/* Align the triple-dot action icon on the right */
+.cardWrapper :global(.MuiCardHeader-action) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Container for the product image */
+.cardWrapper :global(.MuiCardMedia-root) {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Ensure image scales without distortion */
+.cardWrapper :global(.MuiCardMedia-root img),
+.cardWrapper :global(.product-card-img) {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Layout for the description text area */
+.cardWrapper :global(.MuiCardContent-root) {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding-bottom: 0.75rem;
+}
+
+/* Limit description to a few lines for uniform height */
+.cardWrapper :global(.MuiCardContent-root p) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  line-clamp: 3;         
+  -webkit-line-clamp: 3;  
+  -webkit-box-orient: vertical;
+}
+/* Center the action icons at the bottom of the card */
+.cardWrapper :global(.MuiCardActions-root) {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Styling for API error text */
+.error {
+  color: red;
+  margin: 1rem;
+}

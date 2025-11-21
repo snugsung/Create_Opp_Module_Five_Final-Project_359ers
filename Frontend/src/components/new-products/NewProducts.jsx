@@ -1,0 +1,96 @@
+import { useEffect, useState } from "react";
+import ProductCard from "../product-card/ProductCard";
+import * as Constants from "../../utils/constants";
+import HttpHelper from "../../utils/HttpHelper";
+import styles from "./NewProducts.module.css";
+
+const NewProducts = () => {
+  // Component state
+  const [products, setProducts] = useState([]);
+  const [apiError, setApiError] = useState(false);
+
+  // Data fetching on mount
+  useEffect(() => {
+    const fetchNewProducts = async () => {
+      try {
+        const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
+
+        if (!response.ok) {
+          throw new Error(Constants.API_ERROR);
+        }
+
+        const allProducts = await response.json();
+
+        // Sort newest first
+        const sortedProducts = [...allProducts].sort(
+          (a, b) => new Date(b.releaseDate) - new Date(a.releaseDate)
+        );
+
+        // Select up to 5 products ensuring unique categories first
+        const topProducts = [];
+        const categoriesAdded = new Set();
+
+        for (const product of sortedProducts) {
+          if (!categoriesAdded.has(product.category)) {
+            topProducts.push(product);
+            categoriesAdded.add(product.category);
+          }
+          if (topProducts.length === 5) break;
+        }
+
+        // Fill remaining spots if fewer than 5
+        if (topProducts.length < 5) {
+          for (const product of sortedProducts) {
+            if (!topProducts.includes(product)) {
+              topProducts.push(product);
+            }
+            if (topProducts.length === 5) break;
+          }
+        }
+
+        setProducts(topProducts);
+      } catch (error) {
+        console.error("Error fetching new products:", error);
+        setApiError(true);
+      }
+    };
+
+    fetchNewProducts();
+  }, []);
+
+  // Error display
+  if (apiError) {
+    return (
+      <div className={styles.error}>
+        {Constants.API_ERROR}
+      </div>
+    );
+  }
+
+  // Hide section if no products
+  if (products.length === 0) {
+    return null;
+  }
+
+  // Render UI
+  return (
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>New Products</h2>
+      </div>
+
+      <div className={styles.grid}>
+        {products.map((product) => (
+          <div
+            key={`${product.id}-${product.category}`}
+            className={styles.cardWrapper}
+          >
+            <ProductCard product={product} showPrice={false} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default NewProducts;
