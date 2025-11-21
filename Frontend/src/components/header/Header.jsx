@@ -12,7 +12,7 @@ const Header = () => {
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary" >
       <div className="container-fluid">
-        <a className="navbar-brand p-1 fs-2" href="/"><img src="/public/359sports_logo.svg" width="72" height="72" className="p-1"></img>359sports</a>
+        <a className="navbar-brand p-1 fs-2" href="/"><img src="/359sports_logo.svg" width="72" height="72" className="p-1"></img>359sports</a>
         <ul className="navbar-nav position-absolute start-50 translate-middle-x mb-2
   mb-lg-0" >
           {DEPARTMENTS.map((department, key) =>
