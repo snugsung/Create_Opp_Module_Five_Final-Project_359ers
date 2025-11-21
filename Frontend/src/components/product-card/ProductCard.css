@@ -1,0 +1,70 @@
+/* Container for all new product cards */
+.new-products-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.new-products-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;          
+  min-height: 400px;     
+}
+
+.new-products-card .MuiCardHeader-root {
+  max-height: 70px;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.new-products-card .product-card-img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+  
+}
+
+.new-products-card .MuiCardContent-root {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.new-products-card .MuiCardHeader-content {
+  white-space: normal; /* allow text to wrap */
+}
+.new-products-card .MuiCardHeader-action .MuiIconButton-root svg {
+  color: #435C9C;
+}
+/* Description text stays aligned across cards */
+.new-products-card .MuiCardContent-root p {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;        
+  -webkit-box-orient: vertical;
+}
+
+.new-products-card .MuiCardActions-root {
+  margin-top: auto;
+  display: flex;
+  justify-content: center; 
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.new-products-footer a.view-link {
+  color: #435C9C;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.new-products-footer .favorite-icon svg {
+  color: #d4a034;
+}
+.new-products-footer .share-icon svg{
+  color: #1e1e1e;
+}
+.new-products-footer .cart-icon svg{
+  color: #435C9C;
+}

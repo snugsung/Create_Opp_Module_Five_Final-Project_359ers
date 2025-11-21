@@ -19,11 +19,13 @@ public class Product {
 
   private String description;
 
-  private String demographic;
+  private String department;
 
   private String category;
 
   private String type;
+
+  private String image;
 
   private String releaseDate;
 
@@ -41,11 +43,11 @@ public class Product {
   }
 
   public Product(String name, String description,
-      String demographic, String category,
+      String department, String category,
       String type, String releaseDate) {
     this.name = name;
     this.description = description;
-    this.demographic = demographic;
+    this.department = department;
     this.category = category;
     this.type = type;
     this.releaseDate = releaseDate;
@@ -75,12 +77,12 @@ public class Product {
     this.description = description;
   }
 
-  public String getDemographic() {
-    return demographic;
+  public String getDepartment() {
+    return department;
   }
 
-  public void setDemographic(String demographic) {
-    this.demographic = demographic;
+  public void setDepartment(String department) {
+    this.department = department;
   }
 
   public String getCategory() {
@@ -165,8 +167,8 @@ public class Product {
         : product.description != null) {
       return false;
     }
-    if (demographic != null ? !demographic.equals(product.demographic)
-        : product.demographic != null) {
+    if (department != null ? !department.equals(product.department)
+        : product.department != null) {
       return false;
     }
     if (category != null ? !category.equals(product.category) : product.category != null) {
@@ -202,7 +204,7 @@ public class Product {
   public int hashCode() {
     int result = name != null ? name.hashCode() : 0;
     result = 31 * result + (description != null ? description.hashCode() : 0);
-    result = 31 * result + (demographic != null ? demographic.hashCode() : 0);
+    result = 31 * result + (department != null ? department.hashCode() : 0);
     result = 31 * result + (category != null ? category.hashCode() : 0);
     result = 31 * result + (type != null ? type.hashCode() : 0);
     result = 31 * result + (releaseDate != null ? releaseDate.hashCode() : 0);
@@ -220,7 +222,7 @@ public class Product {
         "id=" + id +
         ", name='" + name + '\'' +
         ", description='" + description + '\'' +
-        ", demographic='" + demographic + '\'' +
+        ", department='" + department + '\'' +
         ", category='" + category + '\'' +
         ", type='" + type + '\'' +
         ", releaseDate='" + releaseDate + '\'' +
@@ -229,6 +231,15 @@ public class Product {
         ", styleNumber='" + styleNumber + '\'' +
         ", globalProductCode='" + globalProductCode + '\'' +
         ", active='" + active + '\'' +
+        ", image='" + image + '\'' +
         '}';
+  }
+
+  public String getImage() {
+    return image;
+  }
+
+  public void setImage(String image) {
+    this.image = image;
   }
 }
