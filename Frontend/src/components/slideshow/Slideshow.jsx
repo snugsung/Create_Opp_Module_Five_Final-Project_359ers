@@ -16,7 +16,6 @@ const Slideshow = () => {
           aria-current="true"
           aria-label="Slide 1"
         ></button>
-
         <button
           type="button"
           data-bs-target="#slideshow"
@@ -36,13 +35,13 @@ const Slideshow = () => {
         {/* Slide 1 */}
         <div className="carousel-item active" data-bs-interval="3000">
           <img
-            src="/images/baseball2.webp"
+            src="/images/wsbj.webp"
             className={`d-block w-100 ${styles.carouselImg}`}
             alt="Baseball"
           />
           <div className="carousel-caption d-none d-md-block">
-            <h2 className={styles.captionText}>
-              Sale on bats! Up to 40% off!!
+            <h2 className={styles.captionText2}>
+              NEW WORLD SERIES CHAMPION HATS
             </h2>
           </div>
         </div>
@@ -50,26 +49,24 @@ const Slideshow = () => {
         {/* Slide 2 */}
         <div className="carousel-item" data-bs-interval="3000">
           <img
-            src="/images/hockey2.webp"
+            src="/images/bte.webp"
             className={`d-block w-100 ${styles.carouselImg}`}
-            alt="Hockey"
+            alt="football"
           />
-          <div
-            className={`carousel-caption d-none d-md-block ${styles.captionTop}`}
-          >
-            <h2 className={styles.captionText}>Popular Hockey Sticks!</h2>
+          <div className="carousel-caption d-none d-md-block">
+            <h2 className={styles.captionText2}>CHECK OUT OUR TRAINING EQUIPMENT!</h2>
           </div>
         </div>
 
         {/* Slide 3 */}
         <div className="carousel-item" data-bs-interval="3000">
           <img
-            src="/images/boxing-womens2.webp"
+            src="/images/taf.webp"
             className={`d-block w-100 ${styles.carouselImg}`}
             alt="Boxing"
           />
           <div className="carousel-caption d-none d-md-block">
-            <h2 className={styles.captionText}>New Boxing Gloves!!</h2>
+            <h2 className={styles.captionText}>RUNNING SHOE SALE! UP TO 40% OFF!!</h2>
           </div>
         </div>
       </div>
