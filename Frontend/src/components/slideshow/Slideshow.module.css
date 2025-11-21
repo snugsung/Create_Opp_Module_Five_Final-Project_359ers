@@ -1,18 +1,18 @@
 .controlPrev,
 .controlNext {
-  width: 55px;           
-  height: 100%;          
-  background-color: rgba(0, 0, 0, 0.3); 
+  width: 55px;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
   transition: background-color 0.3s ease;
 }
 
 .controlPrev:hover,
 .controlNext:hover {
-  background-color: rgba(0, 0, 0, 0.5); 
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
 .iconOverride {
-  filter: invert(1); 
+  filter: invert(1);
   width: 2rem;
   height: 2rem;
 }
@@ -22,13 +22,11 @@
   object-fit: contain;
   width: 100%;
   object-position: center;
-  background: #F8F3E3;
+  background: #f8f3e3;
 }
 
-
-
 .captionText {
-  color: #1E1E1E;
+  color: #1e1e1e;
   font-family: "Montserrat", sans-serif;
 }
 

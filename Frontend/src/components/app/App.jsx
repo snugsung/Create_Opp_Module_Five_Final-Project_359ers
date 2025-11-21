@@ -9,6 +9,7 @@ import { DEPARTMENTS } from "../../utils/constants";
 import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
+import Slideshow from "../slideshow/Slideshow";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
                 path="/"
                 element={
                   <>
+                    <Slideshow />
                     <NewProducts />
                     <PopularProducts />
                   </>
