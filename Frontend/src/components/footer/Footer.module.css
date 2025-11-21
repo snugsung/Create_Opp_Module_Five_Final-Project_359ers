@@ -1,13 +1,10 @@
-/* Footer gradient theme for 359sports */
-
+/* Footer container */
 .footer-style {
   text-align: center;
-  padding: 1rem 0;
+  padding: 1.75rem 0;
   font-family: "Inter", sans-serif;
   color: #fff8e7;
   font-size: 14px;
-
   background: linear-gradient(to right, #8ca3d4, #435c9c, #f8f3e3, #d4a034);
-
   border-top: 1px solid #e0e0e0;
 }
