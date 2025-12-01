@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
+import AddToCartButton from "../add-to-cart/AddToCartButton";
 
 /**
  * ProductModal Component
@@ -13,6 +14,12 @@ import styles from "./ProductModal.module.css";
  */
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
+
+  // temporary until 49 is done
+  const handleAdd = (id) => {
+  console.log("Add to cart:", id);
+};
+
 
   // Disable body scroll while the modal is open
   useEffect(() => {
@@ -202,6 +209,8 @@ const ProductModal = ({ product, onClose }) => {
 
           {/* Product price */}
           <p className={styles.price}>${product?.price}</p>
+          <AddToCartButton onClick={() => handleAdd(product.id)} />
+
         </div>
       </div>
     </div>
