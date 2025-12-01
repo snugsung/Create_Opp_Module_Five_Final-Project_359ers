@@ -162,3 +162,12 @@
 @media (max-height: 900px) {
   .modal { transform: scale(0.97); transform-origin: top center; }
 }
+
+.addButtonWrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1rem;
+  width: 100%;
+}

@@ -8,7 +8,7 @@ import AddToCartButton from "../add-to-cart/AddToCartButton";
  *
  * Displays product details in a modal window.
  * Closes on X button or clicking outside the modal.
- * 
+ *
  * @param {Object} product - product data
  * @param {Function} onClose - closes the modal
  */
@@ -17,9 +17,8 @@ const ProductModal = ({ product, onClose }) => {
 
   // temporary until 49 is done
   const handleAdd = (id) => {
-  console.log("Add to cart:", id);
-};
-
+    console.log("Add to cart:", id);
+  };
 
   // Disable body scroll while the modal is open
   useEffect(() => {
@@ -36,8 +35,7 @@ const ProductModal = ({ product, onClose }) => {
     product?.secondaryColorCode ?? product?.secondaryColor ?? "";
 
   // Normalizes color value to a lowercase string for comparison
-  const normalizeColor = (raw) =>
-    raw?.toString().trim().toLowerCase() || "";
+  const normalizeColor = (raw) => raw?.toString().trim().toLowerCase() || "";
 
   // Returns the CSS class for a color swatch rectangle
   const getColorClass = (rawColor) => {
@@ -150,10 +148,7 @@ const ProductModal = ({ product, onClose }) => {
     // Full-screen overlay that darkens the background and closes on click
     <div className={styles.overlay} onClick={onClose}>
       {/* Modal content; click inside should not close the modal */}
-      <div
-        className={styles.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         {/* Gradient header bar with close button */}
         <div className={styles.header}>
           <button
@@ -179,11 +174,7 @@ const ProductModal = ({ product, onClose }) => {
           </p>
 
           {/* Product image */}
-          <img
-            src={imageSrc}
-            alt={product?.name}
-            className={styles.image}
-          />
+          <img src={imageSrc} alt={product?.name} className={styles.image} />
 
           {/* Product description */}
           <p className={styles.description}>{product?.description}</p>
@@ -208,9 +199,11 @@ const ProductModal = ({ product, onClose }) => {
           </div>
 
           {/* Product price */}
-          <p className={styles.price}>${product?.price}</p>
-          <AddToCartButton onClick={() => handleAdd(product.id)} />
+          <p className={styles.price}>${product?.price ?? "29.99"}</p>
 
+          <div className={styles.addButtonWrapper}>
+            <AddToCartButton onClick={() => handleAdd(product.id)} />
+          </div>
         </div>
       </div>
     </div>
