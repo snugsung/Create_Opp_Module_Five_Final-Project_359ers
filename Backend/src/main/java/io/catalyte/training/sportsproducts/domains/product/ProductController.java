@@ -6,6 +6,9 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +32,19 @@ public class ProductController {
     return new ResponseEntity<>(productService.getProducts(product), HttpStatus.OK);
   }
 
+  @GetMapping("/paged")
+  public ResponseEntity<Page<Product>> getProductsPaged(
+      Product product,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size
+  ) {
+    logger.info("Request received for getProductsPaged: page=" + page + ", size=" + size);
+    Pageable pageable = PageRequest.of(page, size);
+    Page<Product> products = productService.getProducts(product, pageable);
+
+    return new ResponseEntity<>(products, HttpStatus.OK);
+  }
+
   @GetMapping(value = "/{id}/")
   @ResponseStatus(value = HttpStatus.OK)
   public ResponseEntity<Product> getProductById(@PathVariable Long id) {
@@ -41,7 +57,7 @@ public class ProductController {
   public ResponseEntity<Product> createProduct(@RequestBody Product product) {
     Product savedProduct = productService.createProduct(product);
     logger.info("Request received for createProduct: " + product);
-    return new ResponseEntity<>(savedProduct,HttpStatus.CREATED);
-  }
 
+    return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
+  }
 }
