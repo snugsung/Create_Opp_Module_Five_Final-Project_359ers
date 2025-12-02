@@ -93,7 +93,7 @@ const ProductLandingPage = () => {
     
     return rawColor;
   };
-  
+
   const colorOptions = product ? [
     { 
       code: product.primaryColorCode || '#000000', 
@@ -106,5 +106,58 @@ const ProductLandingPage = () => {
       label: "Secondary Color"
     }
   ].filter(color => color.code) : [];
+
+   const getPrice = () => {
+    return product?.price || 79.99;
+  };
+
+  const handleAddToCart = () => {
+    if (!product) return;
+    
+    dispatch({
+      type: 'add',
+      product: {
+        id: product.id,
+        title: product.name,
+        price: getPrice(),
+        description: product.description,
+        quantity: 1,
+      },
+    });
+    
+    alert('Product added to cart!');
+  };
+    const toggleFavorite = () => {
+    setIsFavorite(!isFavorite);
+  };
+
+  const toggleWishlist = () => {
+    setIsWishlisted(!isWishlisted);
+  };
+
+  const handleBackClick = () => {
+    navigate(-1); 
+  };
+
+   if (loading) {
+    return (
+      <div className={styles.loadingContainer}>
+        <div className={styles.loadingSpinner}></div>
+        <p>Loading product details...</p>
+      </div>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <div className={styles.errorContainer}>
+        <h2>Product Not Found</h2>
+        <p>{error || "The product you're looking for doesn't exist."}</p>
+        <button onClick={() => navigate('/')} className={styles.backButton}>
+          Return to Home
+        </button>
+      </div>
+    );
+  }
 
 }
