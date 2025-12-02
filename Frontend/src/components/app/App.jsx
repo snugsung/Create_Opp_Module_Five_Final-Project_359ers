@@ -10,17 +10,18 @@ import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
+import SearchResultsPage from "../search/SearchResultsPage";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className={styles.appRoot}>
-        <Header />
+      <div className={styles.App}>
         <CartProvider>
-          <main className={styles.mainContent}>
+          <Header />
+          <main>
             <Routes>
+              {/* Home page – slideshow + featured product sections */}
               <Route
-                exact
                 path="/"
                 element={
                   <>
@@ -31,14 +32,18 @@ function App() {
                 }
               />
 
-              <Route exact path="/checkout" element={<CheckoutPage />} />
-              <Route exact path="/confirmation" element={<ConfirmationPage />} />
+              {/* Checkout & confirmation */}
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/confirmation" element={<ConfirmationPage />} />
 
-              {DEPARTMENTS.map((department, key) => (
+              {/* Search results page */}
+              <Route path="/search" element={<SearchResultsPage />} />
+
+              {/* Department product pages */}
+              {DEPARTMENTS.map((department) => (
                 <Route
-                  key={key}
-                  exact
-                  path="/departments/:demographic"
+                  key={department}
+                  path={`/departments/${department}`}
                   element={<ProductPage />}
                 />
               ))}
