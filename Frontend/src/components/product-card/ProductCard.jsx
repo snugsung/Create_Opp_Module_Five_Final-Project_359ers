@@ -13,8 +13,10 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
+import { useWishlist } from "../wishlist/WishlistContext";
 import { Link } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
+import { useNavigate } from "react-router-dom";
 import "./ProductCard.css";
 
 /**
@@ -26,6 +28,20 @@ import "./ProductCard.css";
 const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
   const [showModal, setShowModal] = useState(false);
+
+  const navigate = useNavigate();
+  const { addToWishlist } = useWishlist();
+  const handleFavorite = () => {
+    addToWishlist({
+      id: product.id,
+      title: product.name,
+      price: product.price,
+      image: product.image,
+      description: product.description,
+      quantity: 1,
+    });
+    navigate("/wishlist");
+  };
 
   const onAdd = () => {
     dispatch({
@@ -53,7 +69,9 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   return (
     <>
-      <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+      <Card
+        style={{ height: "100%", display: "flex", flexDirection: "column" }}
+      >
         <CardHeader
           avatar={
             <Avatar aria-label="departments">
@@ -93,7 +111,11 @@ const ProductCard = ({ product, showPrice = true }) => {
             View
           </Link>
 
-          <IconButton aria-label="add to favorites" className="favorite-icon">
+          <IconButton
+            aria-label="add to favorites"
+            className="favorite-icon"
+            onClick={handleFavorite}
+          >
             <FavoriteIcon />
           </IconButton>
           <IconButton aria-label="share" className="share-icon">

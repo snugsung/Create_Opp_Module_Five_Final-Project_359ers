@@ -1,0 +1,49 @@
+
+.CartHeader {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Message when wishlist is empty */
+.EmptyMessage {
+  font-size: 1.2rem;
+  color: #555;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Table product images */
+.CartImage {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* Buttons */
+.AddButton,
+.RemoveButton {
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+}
+
+.AddButton {
+  background-color: #435C9C; /* Darkest blue */
+}
+
+.AddButton:hover {
+  background-color: #2b3a6d;
+}
+
+.RemoveButton {
+  background-color: #8CA3D4; /* Secondary color */
+}
+
+.RemoveButton:hover {
+  background-color: #5f79b1;
+}

@@ -1,0 +1,64 @@
+import { useWishlist } from "./WishlistContext";
+import styles from "./Wishlist.module.css";
+import { useCartDispatch } from "../checkout-page/CartContext";
+
+const Wishlist = () => {
+  const { wishlist, removeFromWishlist } = useWishlist();
+  const dispatch = useCartDispatch();
+
+  return (
+    <div className="container">
+      <h2 className={styles.CartHeader}>My Wishlist</h2>
+      <br />
+      {wishlist.items.length === 0 ? (
+        <p className={styles.EmptyMessage}>
+          Add products to your Wishlist to get started!
+        </p>
+      ) : (
+        <table className="table table-striped table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {wishlist.items.map((item) => (
+              <tr key={item.id}>
+                <td>
+                  <div>{item.title}</div>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className={styles.CartImage}
+                  />
+                </td>
+                <td>${item.price?.toFixed(2)}</td>
+                <td>
+                  <button
+                    className={styles.AddButton}
+                    onClick={() => {
+                      dispatch({ type: "add", product: item });
+                      removeFromWishlist(item.id);
+                    }}
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    className={styles.RemoveButton}
+                    onClick={() => removeFromWishlist(item.id)}
+                  >
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+};
+
+export default Wishlist;
