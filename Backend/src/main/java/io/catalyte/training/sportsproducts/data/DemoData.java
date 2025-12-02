@@ -38,6 +38,9 @@ DemoData implements CommandLineRunner {
   @Autowired
   private Environment env;
 
+  @Autowired
+  private org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder bCryptPasswordEncoder;
+
   ProductFactory productFactory = new ProductFactory();
 
   public static final int DEFAULT_NUMBER_OF_PRODUCTS = 500;
@@ -96,7 +99,9 @@ DemoData implements CommandLineRunner {
     Purchase purchase4 = new Purchase();
     billingAddress.setEmail("blah");
 
-    User user = new User("amir@amir.com", "Customer", "Amir", "Sharapov");
+    // Create test user with BCrypt-hashed password
+    String hashedPassword = bCryptPasswordEncoder.encode("password");
+    User user = new User("amir@amir.com", hashedPassword, "EMAIL", "Customer", "Amir", "Sharapov");
     userRepository.save(user);
 
     purchase4.setBillingAddress(billingAddress);
