@@ -13,8 +13,8 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
-import { Link } from "react-router-dom";
-import ProductModal from "../product-modal/ProductModal";
+import { Link } from "react-router-dom"; 
+import ProductModal from "../product-modal/ProductModal"; 
 import "./ProductCard.css";
 
 /**
@@ -33,7 +33,7 @@ const ProductCard = ({ product, showPrice = true }) => {
       product: {
         id: product.id,
         title: product.name,
-        price: product.price,
+        price: product.price || 79.99, // Add fallback price
         description: product.description,
         quantity: 1,
       },
@@ -43,6 +43,7 @@ const ProductCard = ({ product, showPrice = true }) => {
   const handleView = (event) => {
     if (event) {
       event.preventDefault();
+      event.stopPropagation();
     }
     setShowModal(true);
   };
@@ -83,15 +84,26 @@ const ProductCard = ({ product, showPrice = true }) => {
           <br />
           {showPrice && (
             <Typography variant="body2" color="textSecondary" component="p">
-              Price: ${product.price}
+              {/* Add fallback price */}
+              Price: ${product.price || 79.99}
             </Typography>
           )}
         </CardContent>
 
         <CardActions className="new-products-footer" disableSpacing>
-          <Link to="#" className="view-link" onClick={handleView}>
-            View
-          </Link>
+          {/* UPDATED: Two ways to view - modal (quick view) and landing page (full view) */}
+          <div className="view-options">
+            <button className="view-button-quick" onClick={handleView}>
+              Quick View
+            </button>
+            <Link 
+              to={`/product/${product.id}`} 
+              className="view-button-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              View Details
+            </Link>
+          </div>
 
           <IconButton aria-label="add to favorites" className="favorite-icon">
             <FavoriteIcon />
@@ -109,6 +121,7 @@ const ProductCard = ({ product, showPrice = true }) => {
         </CardActions>
       </Card>
 
+      {/* Modal for quick view */}
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
       )}

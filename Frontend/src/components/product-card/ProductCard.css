@@ -68,3 +68,44 @@
 .new-products-footer .cart-icon svg{
   color: #435C9C;
 }
+
+/* Add these styles to your existing ProductCard.css file */
+
+.view-options {
+  display: flex;
+  gap: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.view-button-quick,
+.view-button-full {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.view-button-quick {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.view-button-quick:hover {
+  background-color: #e0e0e0;
+}
+
+.view-button-full {
+  background-color: #435C9C;
+  color: white;
+  display: inline-block;
+}
+
+.view-button-full:hover {
+  background-color: #3b57a8;
+  color: white;
+  text-decoration: none;
+}

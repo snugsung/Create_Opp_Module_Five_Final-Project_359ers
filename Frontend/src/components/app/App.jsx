@@ -10,6 +10,7 @@ import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
+import ProductLandingPage from "../ProductLandingPage/ProductLandingPage";
 
 function App() {
   return (
@@ -33,6 +34,9 @@ function App() {
 
               <Route exact path="/checkout" element={<CheckoutPage />} />
               <Route exact path="/confirmation" element={<ConfirmationPage />} />
+              
+              {/* NEW: Product landing page route */}
+              <Route exact path="/product/:id" element={<ProductLandingPage />} />
 
               {DEPARTMENTS.map((department, key) => (
                 <Route
