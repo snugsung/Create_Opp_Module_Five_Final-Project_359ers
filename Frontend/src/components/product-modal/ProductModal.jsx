@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Toast from "../elements/Toast";
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
 import AddToCartButton from "../add-to-cart/AddToCartButton";
@@ -15,10 +16,13 @@ import AddToCartButton from "../add-to-cart/AddToCartButton";
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
 
-  // temporary until 49 is done
-  const handleAdd = (id) => {
-    console.log("Add to cart:", id);
-  };
+// temporary until 49 is done
+const handleAdd = (id) => {
+  console.log("Add to cart:", id);
+  setShowToast(true); // show toast
+};
+
+
 
   // Disable body scroll while the modal is open
   useEffect(() => {
@@ -143,8 +147,10 @@ const ProductModal = ({ product, onClose }) => {
 
     return rawColor;
   };
+const [showToast, setShowToast] = useState(false);
 
   return (
+    <>
     // Full-screen overlay that darkens the background and closes on click
     <div className={styles.overlay} onClick={onClose}>
       {/* Modal content; click inside should not close the modal */}
@@ -203,11 +209,21 @@ const ProductModal = ({ product, onClose }) => {
 
           <div className={styles.addButtonWrapper}>
             <AddToCartButton onClick={() => handleAdd(product.id)} />
-          </div>
+               {/* Toast notification */}
+    <Toast 
+      show={showToast} 
+      message="Added to cart!" 
+      onClose={() => setShowToast(false)} 
+    />
         </div>
       </div>
     </div>
+    </div>
+
+   
+    </>
   );
 };
+
 
 export default ProductModal;
