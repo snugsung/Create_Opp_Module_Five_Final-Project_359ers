@@ -1,0 +1,11 @@
+.EmptyMessage {
+  font-size: 1.5rem;        /* large text */
+  font-weight: 600;         /* semi-bold */
+  color: #333;              /* dark for visibility */
+  margin-top: 20px;
+  text-align: center;
+  padding: 20px;
+  background: #f8f9fa;      /* light grey Bootstrap background */
+  border: 2px dashed #6c757d;  /* subtle dashed border */
+  border-radius: 10px;
+}

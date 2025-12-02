@@ -10,6 +10,7 @@ import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
+import ViewShoppingCart from "../cart/ViewShoppingCart";
 
 function App() {
   return (
@@ -31,8 +32,13 @@ function App() {
                 }
               />
 
+              <Route exact path="/cart" element={<ViewShoppingCart />} />
               <Route exact path="/checkout" element={<CheckoutPage />} />
-              <Route exact path="/confirmation" element={<ConfirmationPage />} />
+              <Route
+                exact
+                path="/confirmation"
+                element={<ConfirmationPage />}
+              />
 
               {DEPARTMENTS.map((department, key) => (
                 <Route

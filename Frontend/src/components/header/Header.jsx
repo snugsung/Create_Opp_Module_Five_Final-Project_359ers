@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { DEPARTMENTS } from '../../utils/constants';
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { DEPARTMENTS } from "../../utils/constants";
 
 /**
  * @name Header
@@ -10,14 +10,37 @@ import { DEPARTMENTS } from '../../utils/constants';
 const Header = () => {
   const [apiError] = useState(false);
   return (
-    <nav className="navbar navbar-expand-lg bg-body-tertiary" >
+    <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
-        <a className="navbar-brand p-1 fs-2" href="/"><img src="/359sports_logo.svg" width="72" height="72" className="p-1"></img>359sports</a>
-        <ul className="navbar-nav position-absolute start-50 translate-middle-x mb-2
-  mb-lg-0" >
-          {DEPARTMENTS.map((department, key) =>
-            <li key={key} className="nav-item"><NavLink className="nav-link fs-3" to={`/departments/${department}`}>{department}</NavLink></li>)}
+        <a className="navbar-brand p-1 fs-2" href="/">
+          <img
+            src="/359sports_logo.svg"
+            width="72"
+            height="72"
+            className="p-1"
+          ></img>
+          359sports
+        </a>
+        <ul
+          className="navbar-nav position-absolute start-50 translate-middle-x mb-2
+  mb-lg-0"
+        >
+          {DEPARTMENTS.map((department, key) => (
+            <li key={key} className="nav-item">
+              <NavLink
+                className="nav-link fs-3"
+                to={`/departments/${department}`}
+              >
+                {department}
+              </NavLink>
+            </li>
+          ))}
         </ul>
+        <div className="ms-auto">
+          <NavLink to="/cart" className="btn btn-primary ms-3 px-4 py-2">
+            Cart
+          </NavLink>
+        </div>
         {apiError && <span>Api Error</span>}
       </div>
     </nav>

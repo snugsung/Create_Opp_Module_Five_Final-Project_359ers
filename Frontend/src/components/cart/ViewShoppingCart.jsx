@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Container, Button, Table, Image } from "react-bootstrap";
 import styles from "./ViewShoppingCart.module.css";
 
 const ViewShoppingCart = () => {
@@ -41,13 +40,15 @@ const ViewShoppingCart = () => {
   };
 
   return (
-    <Container className="mt-4">
+    <div className="container">
       <h2 className={styles.CartHeader}>My Shopping Cart</h2>
 
       {cartItems.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <p className={styles.EmptyMessage}>
+          Nothing to see here. Add products to your cart to get started!
+        </p>
       ) : (
-        <Table striped bordered hover responsive>
+        <table striped bordered hover responsive>
           <thead>
             <tr>
               <th>Product</th>
@@ -62,7 +63,7 @@ const ViewShoppingCart = () => {
             {cartItems.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <Image src={item.image} alt={item.name} rounded />
+                  <img src={item.image} alt={item.name} rounded />
                 </td>
                 <td>
                   <input
@@ -77,7 +78,12 @@ const ViewShoppingCart = () => {
                 <td>${item.price.toFixed(2)}</td>
                 <td>${getItemTotal(item).toFixed(2)}</td>
                 <td>
-                  <Button onClick={() => removeItem(item.id)}>Remove</Button>
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => removeItem(item.id)}
+                  >
+                    Remove
+                  </button>
                 </td>
               </tr>
             ))}
@@ -90,9 +96,9 @@ const ViewShoppingCart = () => {
               </td>
             </tr>
           </tbody>
-        </Table>
+        </table>
       )}
-    </Container>
+    </div>
   );
 };
 
