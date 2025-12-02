@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { DEPARTMENTS } from "../../utils/constants";
+import cartStyles from "./CartButton.module.css";
 
 /**
  * @name Header
@@ -37,7 +38,7 @@ const Header = () => {
           ))}
         </ul>
         <div className="ms-auto">
-          <NavLink to="/cart" className="btn btn-primary ms-3 px-4 py-2">
+          <NavLink to="/cart" className={cartStyles.button}>
             Cart
           </NavLink>
         </div>

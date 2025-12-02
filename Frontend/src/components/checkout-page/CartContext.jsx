@@ -8,18 +8,20 @@ export function CartProvider({ children }) {
   const initialProducts = {
     products: [
       {
-        id: null,
+        id: 1,
         title: "Sport Shoes",
         price: 49.99,
         description: "Sporty shoes for sporty people",
         quantity: 2,
+        image: "/images/running2.webp",
       },
       {
-        id: null,
+        id: 2,
         title: "Sport Shorts",
         price: 39.99,
         description: "Sporty shorts for sporty people",
         quantity: 5,
+        image: "/images/football2.webp",
       },
     ],
     setProducts: () => {},
@@ -63,6 +65,15 @@ function cartReducer(state, action) {
         products: [...state.products, action.product],
       };
     }
+    case "updateQty":
+      return {
+        ...state,
+        products: state.products.map((product) =>
+          product.title === action.product
+            ? { ...product, quantity: action.quantity }
+            : product
+        ),
+      };
     default: {
       throw new Error(`Unhandled action type: ${action.type}`);
     }

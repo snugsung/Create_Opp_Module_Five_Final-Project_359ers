@@ -16,8 +16,8 @@ function App() {
   return (
     <BrowserRouter>
       <div className={styles.appRoot}>
-        <Header />
         <CartProvider>
+          <Header />
           <main className={styles.mainContent}>
             <Routes>
               <Route

@@ -1,5 +1,5 @@
 import styles from "./ViewShoppingCart.module.css";
-import { useCartDispatch } from "../checkout-page/CartContext";
+import { useCartDispatch, useCart } from "../checkout-page/CartContext";
 
 const ViewShoppingCart = () => {
   const { products: cartItems } = useCart();
@@ -12,14 +12,15 @@ const ViewShoppingCart = () => {
     dispatch({ type: "delete", product: item });
   };
 
-  const updateCartQty = (id, newQty) => {
+  const updateCartQty = (title, newQty) => {
     if (newQty < 1) return;
+    dispatch({ type: "updateQty", product: title, quantity: newQty });
   };
 
   return (
     <div className="container">
-      <h2 className={styles.CartHeader}>My Shopping Cart</h2>
-
+      <h2 className={styles.CartHeader}>Shopping Cart</h2>
+      <br></br>
       {cartItems.length === 0 ? (
         <p className={styles.EmptyMessage}>
           Nothing to see here. Add products to your cart to get started!
@@ -29,7 +30,6 @@ const ViewShoppingCart = () => {
           <thead>
             <tr>
               <th>Product</th>
-              <th>Image</th>
               <th>Quantity</th>
               <th>Price</th>
               <th>Total</th>
@@ -40,23 +40,31 @@ const ViewShoppingCart = () => {
             {cartItems.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <img src={item.image} alt={item.name} className="rounded" />
+                  <div>
+                    <div>{item.title}</div>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className={styles.CartImage}
+                    />
+                  </div>
                 </td>
                 <td>
                   <input
                     type="number"
                     value={item.quantity}
                     min="1"
-                    onChange={(e) =>
-                      updateCartQty(item.id, parseInt(e.target.value))
-                    }
+                    onChange={(e) => {
+                      const qty = parseInt(e.target.value, 10);
+                      if (!isNaN(qty)) updateCartQty(item.title, qty);
+                    }}
                   />
                 </td>
                 <td>${item.price.toFixed(2)}</td>
                 <td>${getItemTotal(item).toFixed(2)}</td>
                 <td>
                   <button
-                    className="btn btn-primary"
+                    className={styles.RemoveButton}
                     onClick={() => removeItem(item)}
                   >
                     Remove

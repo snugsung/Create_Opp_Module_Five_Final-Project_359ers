@@ -9,3 +9,22 @@
   border: 2px dashed #6c757d;  /* subtle dashed border */
   border-radius: 10px;
 }
+.CartImage {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.RemoveButton {
+  background-color: #435C9C; 
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.RemoveButton:hover {
+  background-color: #2f4070; 
+}
