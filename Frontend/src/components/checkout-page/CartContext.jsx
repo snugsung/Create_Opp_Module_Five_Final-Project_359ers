@@ -9,27 +9,27 @@ export function CartProvider({ children }) {
     products: [
       {
         id: null,
-        title: 'Sport Shoes',
+        title: "Sport Shoes",
         price: 49.99,
-        description: 'Sporty shoes for sporty people',
-        quantity: 2
+        description: "Sporty shoes for sporty people",
+        quantity: 2,
       },
       {
         id: null,
-        title: 'Sport Shorts',
+        title: "Sport Shorts",
         price: 39.99,
-        description: 'Sporty shorts for sporty people',
-        quantity: 5
-      }
+        description: "Sporty shorts for sporty people",
+        quantity: 5,
+      },
     ],
-    setProducts: () => { }
+    setProducts: () => {},
   };
   const [state, dispatch] = useReducer(cartReducer, initialProducts);
 
   return (
     <CartContext.Provider value={state}>
       <CartDispatchContext.Provider value={dispatch}>
-      {children}
+        {children}
       </CartDispatchContext.Provider>
     </CartContext.Provider>
   );
@@ -38,7 +38,7 @@ export function CartProvider({ children }) {
 export function useCart() {
   const context = useContext(CartContext);
   if (context === undefined) {
-    throw new Error('useCartDispatch must be used within a CartProvider');
+    throw new Error("useCartDispatch must be used within a CartProvider");
   }
   return context;
 }
@@ -49,16 +49,18 @@ export function useCartDispatch() {
 
 function cartReducer(state, action) {
   switch (action.type) {
-    case 'delete': {
+    case "delete": {
       return {
         ...state,
-        products: state.products.filter((product) => product.title !== action.product.title)
+        products: state.products.filter(
+          (product) => product.title !== action.product.title
+        ),
       };
     }
-    case 'add': {
+    case "add": {
       return {
         ...state,
-        products: [...state.products, action.product]
+        products: [...state.products, action.product],
       };
     }
     default: {
@@ -66,4 +68,3 @@ function cartReducer(state, action) {
     }
   }
 }
-

@@ -1,42 +1,19 @@
-import { useState } from "react";
 import styles from "./ViewShoppingCart.module.css";
+import { useCartDispatch } from "../checkout-page/CartContext";
 
 const ViewShoppingCart = () => {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Lightweight Shoe",
-      category: "Running",
-      department: "Men",
-      price: 49.99,
-      quantity: 2,
-      image: "/images/running2.webp",
-    },
-    {
-      id: 2,
-      name: "Shock Absorbing Glove",
-      category: "Boxing",
-      department: "Women",
-      price: 19.99,
-      quantity: 1,
-      image: "/images/boxing-mens2.webp",
-    },
-  ]);
+  const { products: cartItems } = useCart();
+  const dispatch = useCartDispatch();
 
   const getItemTotal = (item) => item.price * item.quantity;
   const getCartTotal = () =>
     cartItems.reduce((sum, item) => sum + getItemTotal(item), 0);
-  const removeItem = (id) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
+  const removeItem = (item) => {
+    dispatch({ type: "delete", product: item });
   };
 
   const updateCartQty = (id, newQty) => {
     if (newQty < 1) return;
-    setCartItems(
-      cartItems.map((item) =>
-        item.id === id ? { ...item, quantity: newQty } : item
-      )
-    );
   };
 
   return (
@@ -48,7 +25,7 @@ const ViewShoppingCart = () => {
           Nothing to see here. Add products to your cart to get started!
         </p>
       ) : (
-        <table striped bordered hover responsive>
+        <table className="table table-striped table-bordered table-hover">
           <thead>
             <tr>
               <th>Product</th>
@@ -63,7 +40,7 @@ const ViewShoppingCart = () => {
             {cartItems.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <img src={item.image} alt={item.name} rounded />
+                  <img src={item.image} alt={item.name} className="rounded" />
                 </td>
                 <td>
                   <input
@@ -80,7 +57,7 @@ const ViewShoppingCart = () => {
                 <td>
                   <button
                     className="btn btn-primary"
-                    onClick={() => removeItem(item.id)}
+                    onClick={() => removeItem(item)}
                   >
                     Remove
                   </button>
