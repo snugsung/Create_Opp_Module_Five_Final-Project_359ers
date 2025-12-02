@@ -6,3 +6,13 @@
 .cartIcon {
   margin-top: 1rem;
 }
+
+.cartIcon:hover {
+  background-color: #FFF6DB !important; 
+}
+
+.cartIcon:hover svg {
+  color: #5A6FB6; 
+  transform: scale(1.1);
+  transition: 0.2s ease;
+}

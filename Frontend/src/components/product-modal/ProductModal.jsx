@@ -151,7 +151,7 @@ const [showToast, setShowToast] = useState(false);
 
   return (
     <>
-    // Full-screen overlay that darkens the background and closes on click
+    {/* Full-screen overlay that darkens the background and closes on click */}
     <div className={styles.overlay} onClick={onClose}>
       {/* Modal content; click inside should not close the modal */}
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
