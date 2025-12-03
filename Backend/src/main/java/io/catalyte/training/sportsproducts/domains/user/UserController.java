@@ -26,17 +26,13 @@ public class UserController {
   // METHODS
 
   /**
-   * Controller method for logging the user in
+   * Controller method for registering a new user (no authentication required)
    *
-   * @param user        User to login
-   * @param bearerToken String value in the Authorization property of the header
+   * @param user User to create
    * @return User
    */
   @PostMapping()
-  public ResponseEntity<User> createUser(
-      @RequestBody User user,
-      @RequestHeader("Authorization") String bearerToken
-  ) {
+  public ResponseEntity<User> createUser(@RequestBody User user) {
     logger.info("Request received for createUser");
     return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
   }
