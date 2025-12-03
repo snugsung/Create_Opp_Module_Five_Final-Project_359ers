@@ -11,9 +11,9 @@ const Wishlist = () => {
       <h2 className={styles.CartHeader}>My Wishlist</h2>
       <br />
       {wishlist.items.length === 0 ? (
-        <p className={styles.EmptyMessage}>
+        <strong className={styles.EmptyMessage}>
           Add products to your Wishlist to get started!
-        </p>
+        </strong>
       ) : (
         <table className="table table-striped table-bordered table-hover">
           <thead>
