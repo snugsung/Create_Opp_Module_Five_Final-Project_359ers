@@ -2,13 +2,26 @@
   background: linear-gradient(90deg, #8CA3D4, #435C9C); /* match your navbar gradient */
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 0.85rem 2rem;
   border-radius: 0.25rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 0.5rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
 }
 
-.button:hover {
-  opacity: 0.85;
+.cartIcon {
+  color: #1A2A6C; 
+  font-size: 1.8rem;
+  text-decoration: none; 
+  margin-right: 1rem;
+  margin-left: 1rem;
 }
+
+.cartIcon:hover {
+  opacity: 0.85; 
+}
+

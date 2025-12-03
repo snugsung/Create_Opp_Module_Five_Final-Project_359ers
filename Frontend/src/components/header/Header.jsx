@@ -43,7 +43,19 @@ const Header = () => {
         <div className="ms-auto">
           <NavLink to="/cart" className={cartStyles.button}>
             Cart
+        <div className="ms-auto d-flex align-items-center">
+          <NavLink
+            to="/Wishlist"
+            className={cartStyles.cartIcon}
+            style={{ marginLeft: "1rem" }}
+          >
+            <i className="bi bi-heart"></i>
           </NavLink>
+          <div className="ms-auto">
+            <NavLink to="/cart" className={cartStyles.cartIcon}>
+              <i className="bi bi-cart3"></i>
+            </NavLink>
+          </div>
         </div>
         {apiError && <span>Api Error</span>}
       </div>

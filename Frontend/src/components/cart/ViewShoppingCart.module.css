@@ -1,30 +1,63 @@
-.EmptyMessage {
-  font-size: 1.5rem;        /* large text */
-  font-weight: 600;         /* semi-bold */
-  color: #333;              /* dark for visibility */
-  margin-top: 20px;
-  text-align: center;
-  padding: 20px;
-  background: #f8f9fa;      /* light grey Bootstrap background */
-  border: 2px dashed #6c757d;  /* subtle dashed border */
-  border-radius: 10px;
+.CartTable tbody tr {
+  height: auto;
+  vertical-align: top; 
 }
+.CartTable tbody td {
+  padding: 0.25rem 0.5rem; 
+  vertical-align: top;      
+}
+.CartTable tbody td,
+.CartTable thead th {
+  padding: 1.5rem 0.5rem; 
+  vertical-align: middle; 
+}
+
+
+input[type="number"] {
+  width: 40px; 
+  padding: 0.25rem; 
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+
 .CartImage {
   width: 80px;
-  height: 80px;
+  height: auto;
+  max-height: 120px;
   object-fit: cover;
   border-radius: 5px;
 }
-.RemoveButton {
-  background-color: #435C9C; 
+.RemoveButton,
+.AddButton {
+  background-color: #1A2A6C; /* darkest blue in your scheme */
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.8rem;
   border-radius: 0.25rem;
-  font-weight: 600;
   cursor: pointer;
+  font-size: 0.9rem;
 }
 
-.RemoveButton:hover {
-  background-color: #2f4070; 
+.RemoveButton:hover,
+.AddButton:hover {
+  opacity: 0.85;
 }
+.EmptyMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #435C9C; 
+}
+
+.EmptyMessage img {
+  max-width: 200px; 
+  margin-bottom: 1rem;
+  background-color: transparent;
+}
+
+
