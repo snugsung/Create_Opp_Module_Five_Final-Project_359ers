@@ -13,8 +13,8 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
-import { Link } from "react-router-dom"; 
-import ProductModal from "../product-modal/ProductModal"; 
+import { Link } from "react-router-dom";
+import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
 /**
@@ -27,20 +27,23 @@ const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
   const [showModal, setShowModal] = useState(false);
 
-  const onAdd = () => {
+  const onAdd = (event) => {
+    if (event) {
+      event.stopPropagation();
+    }
     dispatch({
       type: "add",
       product: {
         id: product.id,
         title: product.name,
-        price: product.price || 79.99, // Add fallback price
+        price: product.price || 79.99,
         description: product.description,
         quantity: 1,
       },
     });
   };
 
-  const handleView = (event) => {
+  const handleQuickView = (event) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -54,74 +57,84 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   return (
     <>
-      <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <CardHeader
-          avatar={
-            <Avatar aria-label="departments">
-              {product.department.charAt(0)}
-            </Avatar>
-          }
-          action={
-            <IconButton aria-label="settings">
-              <MoreVertIcon />
-            </IconButton>
-          }
-          title={product.name}
-          subheader={`${product.department} ${product.category} ${product.type}`}
-        />
+      <div className="new-products-card">
+        <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+          <CardHeader
+            avatar={
+              <Avatar aria-label="departments">
+                {product.department.charAt(0)}
+              </Avatar>
+            }
+            action={
+              <IconButton aria-label="settings">
+                <MoreVertIcon />
+              </IconButton>
+            }
+            title={product.name}
+            subheader={`${product.department} ${product.category} ${product.type}`}
+          />
 
-        <CardMedia
-          component="img"
-          src={product.image || Constants.PLACEHOLDER_IMAGE}
-          alt={product.category}
-          className="product-card-img"
-        />
+          {/* Clickable image that navigates to landing page */}
+          <Link 
+            to={`/product/${product.id}`} 
+            className="product-image-link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <CardMedia
+              component="img"
+              src={product.image || Constants.PLACEHOLDER_IMAGE}
+              alt={product.category}
+              className="product-card-img clickable"
+            />
+          </Link>
 
-        <CardContent style={{ flexGrow: 1 }}>
-          <Typography variant="body2" color="textSecondary" component="p">
-            {product.description}
-          </Typography>
-          <br />
-          {showPrice && (
+          <CardContent>
             <Typography variant="body2" color="textSecondary" component="p">
-              {/* Add fallback price */}
-              Price: ${product.price || 79.99}
+              {product.description}
             </Typography>
-          )}
-        </CardContent>
+            <br />
+            {showPrice && (
+              <Typography variant="body2" color="textSecondary" component="p">
+                Price: ${product.price || 79.99}
+              </Typography>
+            )}
+          </CardContent>
 
-        <CardActions className="new-products-footer" disableSpacing>
-          {/* UPDATED: Two ways to view - modal (quick view) and landing page (full view) */}
-          <div className="view-options">
-            <button className="view-button-quick" onClick={handleView}>
-              Quick View
-            </button>
+          <CardActions className="new-products-footer" disableSpacing>
             <Link 
               to={`/product/${product.id}`} 
-              className="view-button-full"
+              className="view-link"
               onClick={(e) => e.stopPropagation()}
             >
               View Details
             </Link>
-          </div>
 
-          <IconButton aria-label="add to favorites" className="favorite-icon">
-            <FavoriteIcon />
-          </IconButton>
-          <IconButton aria-label="share" className="share-icon">
-            <ShareIcon />
-          </IconButton>
-          <IconButton
-            aria-label="add to shopping cart"
-            className="cart-icon"
-            onClick={onAdd}
-          >
-            <AddShoppingCartIcon />
-          </IconButton>
-        </CardActions>
-      </Card>
+            <IconButton 
+              aria-label="add to favorites" 
+              className="favorite-icon"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <FavoriteIcon />
+            </IconButton>
+            <IconButton 
+              aria-label="share" 
+              className="share-icon"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ShareIcon />
+            </IconButton>
+            <IconButton
+              aria-label="add to shopping cart"
+              className="cart-icon"
+              onClick={onAdd}
+            >
+              <AddShoppingCartIcon />
+            </IconButton>
+          </CardActions>
+        </Card>
+      </div>
 
-      {/* Modal for quick view */}
+      {/* Modal for quick view - optional */}
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
       )}

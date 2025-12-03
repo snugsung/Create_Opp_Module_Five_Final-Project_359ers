@@ -1,3 +1,5 @@
+/* ProductCard.css */
+
 /* Container for all new product cards */
 .new-products-container {
   display: flex;
@@ -6,106 +8,231 @@
   gap: 20px;
 }
 
+/* Card wrapper */
 .new-products-card {
   display: flex;
   flex-direction: column;
   height: 100%;          
-  min-height: 400px;     
+  min-height: 400px;
+  width: 100%;
+  max-width: 280px;
 }
 
+/* MUI Card styling */
+.new-products-card .MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.new-products-card .MuiCard-root:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Card header */
 .new-products-card .MuiCardHeader-root {
   max-height: 70px;
   min-height: 120px;
   overflow: hidden;
+  padding: 16px 16px 8px;
 }
 
-.new-products-card .product-card-img {
+.new-products-card .MuiCardHeader-content {
+  white-space: normal; /* allow text to wrap */
+}
+
+.new-products-card .MuiCardHeader-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1E1E1E;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.new-products-card .MuiCardHeader-subheader {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.2;
+}
+
+.new-products-card .MuiCardHeader-action .MuiIconButton-root svg {
+  color: #435C9C;
+}
+
+.new-products-card .MuiAvatar-root {
+  background-color: #435C9C;
+  font-weight: 600;
+}
+
+/* Product image */
+.product-image-link {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.product-card-img {
   height: 180px;
   object-fit: cover;
   width: 100%;
-  
+  transition: transform 0.3s ease;
 }
 
+.product-card-img.clickable {
+  cursor: pointer;
+}
+
+.product-card-img.clickable:hover {
+  transform: scale(1.05);
+}
+
+/* Card content */
 .new-products-card .MuiCardContent-root {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  padding: 12px 16px 8px;
 }
-.new-products-card .MuiCardHeader-content {
-  white-space: normal; /* allow text to wrap */
-}
-.new-products-card .MuiCardHeader-action .MuiIconButton-root svg {
-  color: #435C9C;
-}
+
 /* Description text stays aligned across cards */
 .new-products-card .MuiCardContent-root p {
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 3;        
   -webkit-box-orient: vertical;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #555;
 }
 
+/* Price styling */
+.new-products-card .MuiCardContent-root p:last-child {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #435C9C;
+  font-size: 1rem;
+}
+
+/* Card actions */
 .new-products-card .MuiCardActions-root {
   margin-top: auto;
   display: flex;
   justify-content: center; 
   gap: 10px;
-  padding-bottom: 12px;
+  padding: 8px 16px 16px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
 }
 
+/* View link */
 .new-products-footer a.view-link {
   color: #435C9C;
   text-decoration: none;
   font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.new-products-footer a.view-link:hover {
+  background-color: rgba(67, 92, 156, 0.1);
+}
+
+/* Icon buttons */
+.new-products-footer .MuiIconButton-root {
+  padding: 8px;
+  transition: all 0.2s ease;
+}
+
+.new-products-footer .MuiIconButton-root:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  transform: scale(1.1);
 }
 
 .new-products-footer .favorite-icon svg {
   color: #d4a034;
 }
-.new-products-footer .share-icon svg{
+
+.new-products-footer .favorite-icon:hover svg {
+  color: #ff9800;
+}
+
+.new-products-footer .share-icon svg {
   color: #1e1e1e;
 }
-.new-products-footer .cart-icon svg{
+
+.new-products-footer .share-icon:hover svg {
   color: #435C9C;
 }
 
-/* Add these styles to your existing ProductCard.css file */
-
-.view-options {
-  display: flex;
-  gap: 0.5rem;
-  margin-right: 0.5rem;
+.new-products-footer .cart-icon svg {
+  color: #435C9C;
 }
 
-.view-button-quick,
-.view-button-full {
-  padding: 0.4rem 0.8rem;
+.new-products-footer .cart-icon:hover svg {
+  color: #3b57a8;
+}
+
+/* Quick view button - if you keep it */
+.quick-view-button {
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  padding: 6px 12px;
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 500;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  border: none;
   cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: auto;
 }
 
-.view-button-quick {
-  background-color: #f0f0f0;
-  color: #333;
-}
-
-.view-button-quick:hover {
-  background-color: #e0e0e0;
-}
-
-.view-button-full {
-  background-color: #435C9C;
+.quick-view-button:hover {
+  background: #435C9C;
   color: white;
-  display: inline-block;
 }
 
-.view-button-full:hover {
-  background-color: #3b57a8;
-  color: white;
-  text-decoration: none;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .new-products-card {
+    max-width: 100%;
+    min-height: 380px;
+  }
+  
+  .new-products-card .MuiCardHeader-root {
+    min-height: 100px;
+  }
+  
+  .product-card-img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-products-card {
+    min-height: 360px;
+  }
+  
+  .new-products-card .MuiCardHeader-root {
+    min-height: 90px;
+    padding: 12px 12px 6px;
+  }
+  
+  .product-card-img {
+    height: 140px;
+  }
+  
+  .new-products-card .MuiCardActions-root {
+    gap: 6px;
+    padding: 6px 12px 12px;
+  }
 }
