@@ -148,6 +148,10 @@
 
 /* Styles for the main Previous/Next pagination buttons */
 .pageButton {
+  display: inline-flex;           
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;                
   border: none;
   border-radius: 999px;
   padding: 0.5rem 1.25rem;
