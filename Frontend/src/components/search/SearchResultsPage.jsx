@@ -5,9 +5,14 @@ import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import styles from "../product-page/ProductPage.module.css";
 
+const PRODUCTS_PER_PAGE = 20;
+const PAGE_WINDOW_SIZE = 5;
+const MIN_SEARCH_LENGTH = 3;
+
 /**
  * @name SearchResultsPage
- * @description Fetches all products and filters them by a search term
+ * @description Fetches all products, filters by search term,
+ *              and displays matching products with pagination.
  * @return component
  */
 const SearchResultsPage = () => {
@@ -18,87 +23,195 @@ const SearchResultsPage = () => {
 
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch all products once when the search term changes
+  const tooShortTerm =
+    searchTerm.length > 0 && searchTerm.length < MIN_SEARCH_LENGTH;
+
+  // Reset page when the search term changes
   useEffect(() => {
-    if (!searchTerm) {
+    setCurrentPage(1);
+  }, [searchTerm]);
+
+  // Fetch products only when searchTerm is valid (>= 3 letters)
+  useEffect(() => {
+    if (!searchTerm || tooShortTerm) {
       setProducts([]);
       return;
     }
 
     HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET")
       .then((response) => {
-        if (response.ok) {
-          return response.json();
-        }
+        if (response.ok) return response.json();
         throw new Error(Constants.API_ERROR);
       })
-      .then((data) => {
-        setProducts(data);
-      })
-      .catch(() => {
-        setApiError(true);
-      });
-  }, [searchTerm]);
+      .then(setProducts)
+      .catch(() => setApiError(true));
+  }, [searchTerm, tooShortTerm]);
 
   const normalizedTerm = searchTerm.toLowerCase();
 
-  // Filter products by name, description, category, or type (partial, case-insensitive)
+  // Filter by name, description, category, type
   const filteredProducts = useMemo(() => {
-    if (!normalizedTerm) {
-      return [];
-    }
+    if (!normalizedTerm || tooShortTerm) return [];
 
     return products.filter((product) => {
       const fields = [
         product.name,
         product.description,
         product.category,
-        product.type,
+        product.type
       ];
 
       return fields.some(
-        (value) =>
-          typeof value === "string" &&
-          value.toLowerCase().includes(normalizedTerm)
+        (val) =>
+          typeof val === "string" && val.toLowerCase().includes(normalizedTerm)
       );
     });
-  }, [products, normalizedTerm]);
+  }, [products, normalizedTerm, tooShortTerm]);
 
-  const hasNoResults =
-    !apiError && searchTerm && filteredProducts.length === 0;
+  const totalElements = filteredProducts.length;
+  const totalPages =
+    totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
+
+  const startIndex =
+    totalElements === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
+
+  const endIndex =
+    totalElements === 0
+      ? 0
+      : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
+
+  const pagedProducts =
+    totalElements === 0 ? [] : filteredProducts.slice(startIndex - 1, endIndex);
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+  };
+
+  // Calculate page window (1–5, 6–10, etc.)
+  const windowIndex = Math.floor((currentPage - 1) / PAGE_WINDOW_SIZE);
+  let startPage = windowIndex * PAGE_WINDOW_SIZE + 1;
+  let endPage = Math.min(startPage + PAGE_WINDOW_SIZE - 1, totalPages);
+
+  const pageNumbers = [];
+  for (let i = startPage; i <= endPage; i++) {
+    pageNumbers.push(i);
+  }
+
+  const handleWindowJump = (dir) => {
+    if (dir === "back") {
+      const newPage = Math.max(1, startPage - 1);
+      handlePageChange(newPage);
+    } else {
+      const newPage = Math.min(totalPages, endPage + 1);
+      handlePageChange(newPage);
+    }
+  };
+
+  const noMatches =
+    !apiError && !tooShortTerm && searchTerm && totalElements === 0;
 
   return (
     <div className={styles.page}>
       <div className={styles.content}>
-        {apiError && (
-          <p className={styles.errMsg} data-testid="errMsg">
-            {Constants.API_ERROR}
-          </p>
-        )}
+        {apiError && <p className={styles.errMsg}>{Constants.API_ERROR}</p>}
 
         <h1 className="ms-5 mt-2 fs-4">Search results</h1>
 
-        {searchTerm && (
-          <p className="ms-5 text-muted">
-            Results for &quot;{searchTerm}&quot;
+        {/* Minimum character requirement message for manual URL navigation  */}
+        {tooShortTerm && (
+          <p className="ms-5 mt-3 text-muted">
+            Please enter at least 3 letters to search. We’ll help you find the
+            right gear.
           </p>
         )}
 
-        {hasNoResults && (
-          <p className="ms-5 mt-3">
-            No products matched &quot;{searchTerm}&quot;.
+        {/* Results summary */}
+        {!tooShortTerm && totalElements > 0 && (
+          <p className={`${styles.summary} ms-5`}>
+            Showing {startIndex}-{endIndex} of {totalElements} products
           </p>
         )}
 
+        {/* No matches message */}
+        {noMatches && (
+          <>
+            <p className="ms-5 mt-3">
+              Nothing found for &quot;{searchTerm}&quot;.
+            </p>
+            <p className="ms-5">Give it another shot!</p>
+          </>
+        )}
+
+        {/* Product grid */}
         <div className={styles.app}>
-          {filteredProducts.map((product) => (
-            <div key={product.id} className={styles.cardWrapper}>
-              <ProductCard product={product} showPrice={true} />
+          {pagedProducts.map((prod) => (
+            <div key={prod.id} className={styles.cardWrapper}>
+              <ProductCard product={prod} showPrice={true} />
             </div>
           ))}
         </div>
       </div>
+
+      {/* Pagination */}
+      {!tooShortTerm && totalElements > PRODUCTS_PER_PAGE && (
+        <nav className={styles.pagination}>
+          <button
+            className={styles.pageButton}
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          {startPage > 1 && (
+            <button
+              className={styles.pageNumberButton}
+              onClick={() => handleWindowJump("back")}
+            >
+              &laquo;
+            </button>
+          )}
+
+          <ul className={styles.pageNumberList}>
+            {pageNumbers.map((page) => (
+              <li key={page}>
+                <button
+                  className={`${styles.pageNumberButton} ${
+                    page === currentPage ? styles.activePage : ""
+                  }`}
+                  onClick={() => handlePageChange(page)}
+                >
+                  {page}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {endPage < totalPages && (
+            <button
+              className={styles.pageNumberButton}
+              onClick={() => handleWindowJump("forward")}
+            >
+              &raquo;
+            </button>
+          )}
+
+          <button
+            className={styles.pageButton}
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+
+          <span className={styles.pageInfo}>
+            Page {currentPage} of {totalPages}
+          </span>
+        </nav>
+      )}
     </div>
   );
 };
