@@ -30,6 +30,8 @@ const ProductCard = ({ product, showPrice = true }) => {
   const [showModal, setShowModal] = useState(false);
 
   const navigate = useNavigate();
+  console.log("Adding to wishlist:", product);
+
   const { addToWishlist } = useWishlist();
   const handleFavorite = () => {
     addToWishlist({
