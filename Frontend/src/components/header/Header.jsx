@@ -39,7 +39,7 @@ const Header = () => {
         </ul>
         <div className="ms-auto">
           <NavLink to="/cart" className={cartStyles.button}>
-            Cart
+            <i className="bi bi-cart3"></i>
           </NavLink>
         </div>
         {apiError && <span>Api Error</span>}

@@ -22,11 +22,18 @@ const ViewShoppingCart = () => {
       <h2 className={styles.CartHeader}>Shopping Cart</h2>
       <br></br>
       {cartItems.length === 0 ? (
-        <p className={styles.EmptyMessage}>
-          Nothing to see here. Add products to your cart to get started!
-        </p>
+        <div className={styles.EmptyMessage}>
+          <img
+            src="/images/empty-cart-img-removebg-preview.png"
+            alt="Empty Cart"
+            className={styles.EmptyCartImg}
+          />
+          <strong>Add products to your cart to get started!</strong>
+        </div>
       ) : (
-        <table className="table table-striped table-bordered table-hover">
+        <table
+          className={`table table-striped table-bordered table-hover ${styles.CartTable}`}
+        >
           <thead>
             <tr>
               <th>Product</th>
