@@ -24,11 +24,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
   @Override
   protected void configure(HttpSecurity security) throws Exception {
     security
+        .cors()
+        .and()
         .addFilterBefore(new AuthFilter(), UsernamePasswordAuthenticationFilter.class)
         .csrf().disable()
         .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         .and()
         .authorizeRequests()
+        .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
         .antMatchers(HttpMethod.POST, "/login", "/login/google", "/users").permitAll()
         .antMatchers(HttpMethod.GET, "/products/**", "/users/**").permitAll()
         .antMatchers(HttpMethod.PUT, "/users/**").authenticated()
