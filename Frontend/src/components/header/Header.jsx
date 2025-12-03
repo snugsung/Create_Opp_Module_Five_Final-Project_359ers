@@ -10,22 +10,23 @@ import cartStyles from "./CartButton.module.css";
  */
 const Header = () => {
   const [apiError] = useState(false);
+
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
+        {/* Logo */}
         <a className="navbar-brand p-1 fs-2" href="/">
           <img
             src="/359sports_logo.svg"
             width="72"
             height="72"
             className="p-1"
-          ></img>
+          />
           359sports
         </a>
-        <ul
-          className="navbar-nav position-absolute start-50 translate-middle-x mb-2
-  mb-lg-0"
-        >
+
+        {/* Department Links */}
+        <ul className="navbar-nav position-absolute start-50 translate-middle-x mb-2 mb-lg-0">
           {DEPARTMENTS.map((department, key) => (
             <li key={key} className="nav-item">
               <NavLink
@@ -37,26 +38,24 @@ const Header = () => {
             </li>
           ))}
         </ul>
-        <NavLink to="/wishlist">
-          <i className="bi bi-heart"></i>
-        </NavLink>
-        <div className="ms-auto">
-          <NavLink to="/cart" className={cartStyles.button}>
-            Cart
+
+        {/* Right Side Icons */}
         <div className="ms-auto d-flex align-items-center">
+          {/* Wishlist */}
           <NavLink
-            to="/Wishlist"
+            to="/wishlist"
             className={cartStyles.cartIcon}
-            style={{ marginLeft: "1rem" }}
+            style={{ marginRight: "1rem" }}
           >
             <i className="bi bi-heart"></i>
           </NavLink>
-          <div className="ms-auto">
-            <NavLink to="/cart" className={cartStyles.cartIcon}>
-              <i className="bi bi-cart3"></i>
-            </NavLink>
-          </div>
+
+          {/* Cart */}
+          <NavLink to="/cart" className={cartStyles.cartIcon}>
+            <i className="bi bi-cart3"></i>
+          </NavLink>
         </div>
+
         {apiError && <span>Api Error</span>}
       </div>
     </nav>
