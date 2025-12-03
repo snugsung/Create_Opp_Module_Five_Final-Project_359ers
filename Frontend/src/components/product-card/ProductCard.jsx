@@ -16,7 +16,6 @@ import { useCartDispatch } from "../checkout-page/CartContext";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { Link } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
-import { useNavigate } from "react-router-dom";
 import "./ProductCard.css";
 
 /**
@@ -28,9 +27,6 @@ import "./ProductCard.css";
 const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
   const [showModal, setShowModal] = useState(false);
-
-  const navigate = useNavigate();
-  console.log("Adding to wishlist:", product);
 
   const { addToWishlist } = useWishlist();
   const handleFavorite = () => {

@@ -37,6 +37,9 @@ const Header = () => {
             </li>
           ))}
         </ul>
+        <NavLink to="/wishlist">
+          <i className="bi bi-heart"></i>
+        </NavLink>
         <div className="ms-auto">
           <NavLink to="/cart" className={cartStyles.button}>
             Cart
