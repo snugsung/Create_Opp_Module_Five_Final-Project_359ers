@@ -217,22 +217,3 @@
   }
 }
 
-@media (max-width: 480px) {
-  .new-products-card {
-    min-height: 360px;
-  }
-  
-  .new-products-card .MuiCardHeader-root {
-    min-height: 90px;
-    padding: 12px 12px 6px;
-  }
-  
-  .product-card-img {
-    height: 140px;
-  }
-  
-  .new-products-card .MuiCardActions-root {
-    gap: 6px;
-    padding: 6px 12px 12px;
-  }
-}
