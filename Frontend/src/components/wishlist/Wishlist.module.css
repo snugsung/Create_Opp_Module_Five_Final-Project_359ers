@@ -33,7 +33,7 @@
 }
 
 .AddButton {
-  background-color: #435C9C; /* Darkest blue */
+  background-color: #435C9C; 
 }
 
 .AddButton:hover {
@@ -41,9 +41,37 @@
 }
 
 .RemoveButton {
-  background-color: #8CA3D4; /* Secondary color */
+  background-color: #8CA3D4; 
 }
 
 .RemoveButton:hover {
   background-color: #5f79b1;
+}
+.EmptyList {
+  display: flex;              
+  flex-direction: column;     
+  align-items: center;        
+  justify-content: center;    
+  margin-top: 3rem;           
+  text-align: center;         
+}
+.EmptyState {
+  text-align: center;       
+  display: flex;            
+  flex-direction: column;   
+  align-items: center;      
+  justify-content: center;  
+  margin-top: 3rem;         
+}
+
+.EmptyImage {
+  width: 200px;             
+  height: auto;
+  margin-bottom: 1rem;      
+}
+
+.EmptyMessage {
+  font-weight: bold;         
+  font-size: 1.2rem;         
+  color: #333;               
 }
