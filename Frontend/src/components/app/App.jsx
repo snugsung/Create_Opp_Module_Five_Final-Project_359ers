@@ -19,39 +19,41 @@ function App() {
   return (
     <BrowserRouter>
       <div className={styles.appRoot}>
-        <CartProvider>
-          <Header />
-          <main className={styles.mainContent}>
-            <Routes>
-              {/* Home page – slideshow + featured product sections */}
-              <Route
-                path="/"
-                element={
-                  <>
-                    <Slideshow />
-                    <NewProducts />
-                    <PopularProducts />
-                  </>
-                }
-              />
-              <Route exact path="/product/:id" element={<ProductLandingPage />} />
-              <Route exact path="/cart" element={<ViewShoppingCart />} />
-              <Route exact path="/checkout" element={<CheckoutPage />} />
-              <Route
-                exact
-                path="/confirmation"
-                element={<ConfirmationPage />}
-              />
+        <WishlistProvider>
+          <CartProvider>
+            <Header />
+            <main className={styles.mainContent}>
+              <Routes>
+                {/* Home page – slideshow + featured product sections */}
+                <Route
+                  path="/"
+                  element={
+                    <>
+                      <Slideshow />
+                      <NewProducts />
+                      <PopularProducts />
+                    </>
+                  }
+                />
+                <Route exact path="/product/:id" element={<ProductLandingPage />} />
+                <Route exact path="/cart" element={<ViewShoppingCart />} />
+                <Route exact path="/checkout" element={<CheckoutPage />} />
+                <Route
+                  exact
+                  path="/confirmation"
+                  element={<ConfirmationPage />}
+                />
 
-              {/* Search results page */}
-              <Route path="/search" element={<SearchResultsPage />} />
+                {/* Search results page */}
+                <Route path="/search" element={<SearchResultsPage />} />
 
-              {/* Department product pages */}
-              <Route path="/departments/:demographic" element={<ProductPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </CartProvider>
+                {/* Department product pages */}
+                <Route path="/departments/:demographic" element={<ProductPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </CartProvider>
+        </WishlistProvider>
       </div>
     </BrowserRouter>
   );

@@ -160,11 +160,6 @@ const ProductCard = ({ product, showPrice = true }) => {
 
               className="favorite-icon"
               onClick={handleFavorite}
-
-              onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
-              }}
             >
               <FavoriteIcon />
             </IconButton>
