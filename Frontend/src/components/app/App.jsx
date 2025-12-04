@@ -10,6 +10,7 @@ import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
+import { useCart } from "../context/CartContext";
 
 function App() {
   return (
