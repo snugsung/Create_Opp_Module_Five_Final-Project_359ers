@@ -38,7 +38,6 @@ const ProductCard = ({ product, showPrice = true }) => {
       description: product.description,
       quantity: 1,
     });
-    navigate("/wishlist");
   };
 
   const onAdd = () => {

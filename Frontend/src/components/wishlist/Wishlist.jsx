@@ -31,15 +31,18 @@ const Wishlist = () => {
             </tr>
           </thead>
           <tbody>
-            {wishlist.items.map((item) => (
+            {wishlist.items.map((item) => {
+              console.log(item);
               <tr key={item.id}>
                 <td>
-                  <div>{item.title}</div>
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className={styles.CartImage}
-                  />
+                  <div className={StyleSheetList.ProductColumn}>
+                    <div>{item.title}</div>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className={styles.CartImage}
+                    />
+                  </div>
                 </td>
                 <td>${item.price?.toFixed(2)}</td>
                 <td>
@@ -59,8 +62,8 @@ const Wishlist = () => {
                     Remove
                   </button>
                 </td>
-              </tr>
-            ))}
+              </tr>;
+            })}
           </tbody>
         </table>
       )}
