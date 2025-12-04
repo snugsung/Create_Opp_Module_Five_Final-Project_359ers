@@ -32,7 +32,7 @@ function App() {
                   </>
                 }
               />
-
+              <Route exact path="/product/:id" element={<ProductLandingPage />} />
               <Route exact path="/cart" element={<ViewShoppingCart />} />
               <Route exact path="/checkout" element={<CheckoutPage />} />
               <Route
