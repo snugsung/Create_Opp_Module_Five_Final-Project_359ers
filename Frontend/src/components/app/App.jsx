@@ -12,6 +12,8 @@ import Slideshow from "../slideshow/Slideshow";
 import ProductLandingPage from "../ProductLandingPage/ProductLandingPage";
 import SearchResultsPage from "../search/SearchResultsPage";
 import ViewShoppingCart from "../cart/ViewShoppingCart";
+import { WishlistProvider } from "../wishlist/WishlistContext";
+import Wishlist from "../wishlist/Wishlist";
 
 function App() {
   return (

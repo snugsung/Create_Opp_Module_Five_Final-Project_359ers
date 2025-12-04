@@ -13,6 +13,7 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
+import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
@@ -21,6 +22,18 @@ const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+
+  const { addToWishlist } = useWishlist();
+  const handleFavorite = () => {
+    addToWishlist({
+      id: product.id,
+      title: product.name,
+      price: product.price,
+      image: product.image,
+      description: product.description,
+      quantity: 1,
+    });
+  };
 
   const getDepartmentLetter = (department) => {
     return department?.charAt(0)?.toUpperCase() || 'U';
@@ -72,14 +85,16 @@ const ProductCard = ({ product, showPrice = true }) => {
   return (
     <>
       <div className="new-products-card">
-        <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-          <div 
-            className="clickable-header" 
+        <Card
+          style={{ height: "100%", display: "flex", flexDirection: "column" }}
+        >
+          <div
+            className="clickable-header"
             onClick={handleHeaderClick}
           >
             <CardHeader
               avatar={
-                <Avatar 
+                <Avatar
                   aria-label="departments"
                   data-department={departmentLetter}
                   sx={{
@@ -102,8 +117,8 @@ const ProductCard = ({ product, showPrice = true }) => {
             />
           </div>
 
-          <div 
-            className="product-image-link" 
+          <div
+            className="product-image-link"
             onClick={handleImageClick}
           >
             <CardMedia
@@ -114,8 +129,8 @@ const ProductCard = ({ product, showPrice = true }) => {
             />
           </div>
 
-          <div 
-            className="clickable-content" 
+          <div
+            className="clickable-content"
             onClick={handleContentClick}
           >
             <CardContent>
@@ -132,16 +147,20 @@ const ProductCard = ({ product, showPrice = true }) => {
           </div>
 
           <CardActions className="new-products-footer" disableSpacing>
-            <button 
-              className="quick-view-button" 
+            <button
+              className="quick-view-button"
               onClick={handleQuickView}
             >
               Quick View
             </button>
 
-            <IconButton 
-              aria-label="add to favorites" 
+            <IconButton
+
+              aria-label="add to favorites"
+
               className="favorite-icon"
+              onClick={handleFavorite}
+
               onClick={(e) => {
                 e.stopPropagation();
                 e.preventDefault();
@@ -149,8 +168,8 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <FavoriteIcon />
             </IconButton>
-            <IconButton 
-              aria-label="share" 
+            <IconButton
+              aria-label="share"
               className="share-icon"
               onClick={(e) => {
                 e.stopPropagation();

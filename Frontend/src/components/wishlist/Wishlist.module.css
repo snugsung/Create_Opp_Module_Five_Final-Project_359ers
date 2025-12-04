@@ -1,0 +1,83 @@
+
+.CartHeader {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+
+/* Table product images */
+.CartImage {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* Buttons */
+.AddButton,
+.RemoveButton {
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+}
+.ProductColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+table {
+  width: 100%;
+}
+
+/* Make table uniform */
+table th,
+table td {
+  vertical-align: middle !important;
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+
+
+.AddButton {
+  background-color: #435C9C; 
+}
+
+.AddButton:hover {
+  background-color: #2b3a6d;
+}
+
+.RemoveButton {
+  background-color: #8CA3D4; 
+}
+
+.RemoveButton:hover {
+  background-color: #5f79b1;
+}
+.EmptyList {
+  display: flex;              
+  flex-direction: column;     
+  align-items: center;        
+  justify-content: center;    
+  margin-top: 3rem;           
+  text-align: center;         
+}
+
+.EmptyImage {
+  width: 200px;             
+  height: auto;
+  margin-bottom: 1rem;      
+}
+
+.EmptyMessage {
+  font-weight: bold;         
+  font-size: 1.2rem;         
+  color: #333;               
+}
