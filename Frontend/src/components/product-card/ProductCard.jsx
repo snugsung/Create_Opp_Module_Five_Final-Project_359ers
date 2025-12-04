@@ -13,21 +13,15 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
-/**
- * @name ProductCard
- * @description displays single product card component
- * @param {*} props product
- * @return component
- */
 const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
-  // Get department letter
   const getDepartmentLetter = (department) => {
     return department?.charAt(0)?.toUpperCase() || 'U';
   };
@@ -51,6 +45,18 @@ const ProductCard = ({ product, showPrice = true }) => {
     });
   };
 
+  const handleHeaderClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  const handleImageClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  const handleContentClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
   const handleQuickView = (event) => {
     if (event) {
       event.preventDefault();
@@ -67,17 +73,21 @@ const ProductCard = ({ product, showPrice = true }) => {
     <>
       <div className="new-products-card">
         <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-          {/* Clickable header */}
-          <Link 
-            to={`/product/${product.id}`} 
-            className="clickable-header"
-            onClick={(e) => e.stopPropagation()}
+          <div 
+            className="clickable-header" 
+            onClick={handleHeaderClick}
           >
             <CardHeader
               avatar={
                 <Avatar 
                   aria-label="departments"
                   data-department={departmentLetter}
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    fontSize: '1rem',
+                    fontWeight: 'bold'
+                  }}
                 >
                   {departmentLetter}
                 </Avatar>
@@ -90,27 +100,23 @@ const ProductCard = ({ product, showPrice = true }) => {
               title={product.name}
               subheader={`${product.department} ${product.category} ${product.type}`}
             />
-          </Link>
+          </div>
 
-          {/* Clickable image */}
-          <Link 
-            to={`/product/${product.id}`} 
-            className="product-image-link"
-            onClick={(e) => e.stopPropagation()}
+          <div 
+            className="product-image-link" 
+            onClick={handleImageClick}
           >
             <CardMedia
               component="img"
               src={product.image || Constants.PLACEHOLDER_IMAGE}
               alt={product.category}
-              className="product-card-img clickable"
+              className="product-card-img"
             />
-          </Link>
+          </div>
 
-          {/* Clickable description/content */}
-          <Link 
-            to={`/product/${product.id}`} 
-            className="clickable-content"
-            onClick={(e) => e.stopPropagation()}
+          <div 
+            className="clickable-content" 
+            onClick={handleContentClick}
           >
             <CardContent>
               <Typography variant="body2" color="textSecondary" component="p">
@@ -123,10 +129,9 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </Typography>
               )}
             </CardContent>
-          </Link>
+          </div>
 
           <CardActions className="new-products-footer" disableSpacing>
-            {/* Quick View button for modal */}
             <button 
               className="quick-view-button" 
               onClick={handleQuickView}
@@ -165,7 +170,6 @@ const ProductCard = ({ product, showPrice = true }) => {
         </Card>
       </div>
 
-      {/* Modal for quick view */}
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
       )}

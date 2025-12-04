@@ -35,7 +35,6 @@ function App() {
               <Route exact path="/checkout" element={<CheckoutPage />} />
               <Route exact path="/confirmation" element={<ConfirmationPage />} />
               
-              {/* NEW: Product landing page route */}
               <Route exact path="/product/:id" element={<ProductLandingPage />} />
 
               {DEPARTMENTS.map((department, key) => (
