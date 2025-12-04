@@ -31,8 +31,7 @@ const Wishlist = () => {
             </tr>
           </thead>
           <tbody>
-            {wishlist.items.map((item) => {
-              console.log(item);
+            {wishlist.items.map((item) => (
               <tr key={item.id}>
                 <td>
                   <div className={StyleSheetList.ProductColumn}>
@@ -62,8 +61,8 @@ const Wishlist = () => {
                     Remove
                   </button>
                 </td>
-              </tr>;
-            })}
+              </tr>
+            ))}
           </tbody>
         </table>
       )}
