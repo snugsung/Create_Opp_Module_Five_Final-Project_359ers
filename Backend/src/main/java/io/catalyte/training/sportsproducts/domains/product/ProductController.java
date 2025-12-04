@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * The ProductController exposes endpoints for product related actions.
  */
+
 @RestController
 @RequestMapping(value = PRODUCTS_PATH)
 public class ProductController {
