@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { DEPARTMENTS } from "../../utils/constants";
 import UserEmail from "./UserEmail";
 import SearchIcon from "./SearchIcon";
@@ -15,6 +15,7 @@ import { getSessionTokenContent, clearSessionToken } from '../../utils/sessionSt
  * @return component
  */
 const Header = () => {
+  const navigate = useNavigate();
   const [apiError] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -43,6 +44,7 @@ const Header = () => {
       const decoded = JSON.parse(tokenContent);
       setIsLoggedIn(true);
       setUserEmail(decoded.sub);
+      navigate('/');
     }
   };
 
