@@ -136,15 +136,18 @@ body {
 /* Search dropdown only on the right side */
 .headerSearchOverlayRight {
   position: absolute;
-  top: 100%;      /* directly below the icon row */
+  top: 100%;
+  /* directly below the icon row */
   right: 0;
   margin-top: 0.5rem;
   background-color: #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
-  width: 420px;    /* right-side panel, not full width */
-  max-width: 90vw; /* behave on smaller screens */
+  width: 420px;
+  /* right-side panel, not full width */
+  max-width: 90vw;
+  /* behave on smaller screens */
   z-index: 1050;
 }
 
