@@ -10,6 +10,7 @@ import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
 import SearchResultsPage from "../search/SearchResultsPage";
+import ViewShoppingCart from "../cart/ViewShoppingCart";
 
 function App() {
   return (
@@ -31,9 +32,13 @@ function App() {
                 }
               />
 
-              {/* Checkout & confirmation */}
-              <Route path="/checkout" element={<CheckoutPage />} />
-              <Route path="/confirmation" element={<ConfirmationPage />} />
+              <Route exact path="/cart" element={<ViewShoppingCart />} />
+              <Route exact path="/checkout" element={<CheckoutPage />} />
+              <Route
+                exact
+                path="/confirmation"
+                element={<ConfirmationPage />}
+              />
 
               {/* Search results page */}
               <Route path="/search" element={<SearchResultsPage />} />
