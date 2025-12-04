@@ -13,36 +13,54 @@ import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
 import { useCartDispatch } from "../checkout-page/CartContext";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
-/**
- * @name ProductCard
- * @description displays single product card component
- * @param {*} props product
- * @return component
- */
 const ProductCard = ({ product, showPrice = true }) => {
   const dispatch = useCartDispatch();
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
-  const onAdd = () => {
+  const getDepartmentLetter = (department) => {
+    return department?.charAt(0)?.toUpperCase() || 'U';
+  };
+
+  const departmentLetter = getDepartmentLetter(product.department);
+
+  const onAdd = (event) => {
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
     dispatch({
       type: "add",
       product: {
         id: product.id,
         title: product.name,
-        price: product.price,
+        price: product.price || 79.99,
         description: product.description,
         quantity: 1,
       },
     });
   };
 
-  const handleView = (event) => {
+  const handleHeaderClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  const handleImageClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  const handleContentClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  const handleQuickView = (event) => {
     if (event) {
       event.preventDefault();
+      event.stopPropagation();
     }
     setShowModal(true);
   };
@@ -53,61 +71,104 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   return (
     <>
-      <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-        <CardHeader
-          avatar={
-            <Avatar aria-label="departments">
-              {product.department.charAt(0)}
-            </Avatar>
-          }
-          action={
-            <IconButton aria-label="settings">
-              <MoreVertIcon />
-            </IconButton>
-          }
-          title={product.name}
-          subheader={`${product.department} ${product.category} ${product.type}`}
-        />
-
-        <CardMedia
-          component="img"
-          src={product.image || Constants.PLACEHOLDER_IMAGE}
-          alt={product.category}
-          className="product-card-img"
-        />
-
-        <CardContent style={{ flexGrow: 1 }}>
-          <Typography variant="body2" color="textSecondary" component="p">
-            {product.description}
-          </Typography>
-          <br />
-          {showPrice && (
-            <Typography variant="body2" color="textSecondary" component="p">
-              Price: ${product.price}
-            </Typography>
-          )}
-        </CardContent>
-
-        <CardActions className="new-products-footer" disableSpacing>
-          <Link to="#" className="view-link" onClick={handleView}>
-            View
-          </Link>
-
-          <IconButton aria-label="add to favorites" className="favorite-icon">
-            <FavoriteIcon />
-          </IconButton>
-          <IconButton aria-label="share" className="share-icon">
-            <ShareIcon />
-          </IconButton>
-          <IconButton
-            aria-label="add to shopping cart"
-            className="cart-icon"
-            onClick={onAdd}
+      <div className="new-products-card">
+        <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+          <div 
+            className="clickable-header" 
+            onClick={handleHeaderClick}
           >
-            <AddShoppingCartIcon />
-          </IconButton>
-        </CardActions>
-      </Card>
+            <CardHeader
+              avatar={
+                <Avatar 
+                  aria-label="departments"
+                  data-department={departmentLetter}
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    fontSize: '1rem',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  {departmentLetter}
+                </Avatar>
+              }
+              action={
+                <IconButton aria-label="settings">
+                  <MoreVertIcon />
+                </IconButton>
+              }
+              title={product.name}
+              subheader={`${product.department} ${product.category} ${product.type}`}
+            />
+          </div>
+
+          <div 
+            className="product-image-link" 
+            onClick={handleImageClick}
+          >
+            <CardMedia
+              component="img"
+              src={product.image || Constants.PLACEHOLDER_IMAGE}
+              alt={product.category}
+              className="product-card-img"
+            />
+          </div>
+
+          <div 
+            className="clickable-content" 
+            onClick={handleContentClick}
+          >
+            <CardContent>
+              <Typography variant="body2" color="textSecondary" component="p">
+                {product.description}
+              </Typography>
+              <br />
+              {showPrice && (
+                <Typography variant="body2" color="textSecondary" component="p">
+                  Price: ${product.price || 79.99}
+                </Typography>
+              )}
+            </CardContent>
+          </div>
+
+          <CardActions className="new-products-footer" disableSpacing>
+            <button 
+              className="quick-view-button" 
+              onClick={handleQuickView}
+            >
+              Quick View
+            </button>
+
+            <IconButton 
+              aria-label="add to favorites" 
+              className="favorite-icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+              }}
+            >
+              <FavoriteIcon />
+            </IconButton>
+            <IconButton 
+              aria-label="share" 
+              className="share-icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+              }}
+            >
+              <ShareIcon />
+            </IconButton>
+            <IconButton
+              aria-label="add to shopping cart"
+              className="cart-icon"
+              onClick={onAdd}
+            >
+              <AddShoppingCartIcon />
+            </IconButton>
+          </CardActions>
+        </Card>
+      </div>
 
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />

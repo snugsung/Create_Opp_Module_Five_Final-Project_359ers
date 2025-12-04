@@ -9,6 +9,7 @@ import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";
 import Slideshow from "../slideshow/Slideshow";
+import ProductLandingPage from "../ProductLandingPage/ProductLandingPage";
 import SearchResultsPage from "../search/SearchResultsPage";
 import ViewShoppingCart from "../cart/ViewShoppingCart";
 
