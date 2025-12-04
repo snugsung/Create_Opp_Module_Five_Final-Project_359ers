@@ -1,6 +1,4 @@
-/* ProductCard.css */
-
-/* Container for all new product cards */
+/* Your existing CSS - KEEP AS IS */
 .new-products-container {
   display: flex;
   flex-wrap: wrap;
@@ -8,7 +6,6 @@
   gap: 20px;
 }
 
-/* Card wrapper */
 .new-products-card {
   display: flex;
   flex-direction: column;
@@ -18,7 +15,6 @@
   max-width: 280px;
 }
 
-/* MUI Card styling */
 .new-products-card .MuiCard-root {
   display: flex;
   flex-direction: column;
@@ -35,7 +31,6 @@
   transform: translateY(-4px);
 }
 
-/* Card header */
 .new-products-card .MuiCardHeader-root {
   max-height: 70px;
   min-height: 120px;
@@ -44,7 +39,7 @@
 }
 
 .new-products-card .MuiCardHeader-content {
-  white-space: normal; /* allow text to wrap */
+  white-space: normal; 
 }
 
 .new-products-card .MuiCardHeader-title {
@@ -70,7 +65,6 @@
   font-weight: 600;
 }
 
-/* Product image */
 .product-image-link {
   display: block;
   text-decoration: none;
@@ -93,7 +87,6 @@
   transform: scale(1.05);
 }
 
-/* Card content */
 .new-products-card .MuiCardContent-root {
   display: flex;
   flex-direction: column;
@@ -101,7 +94,6 @@
   padding: 12px 16px 8px;
 }
 
-/* Description text stays aligned across cards */
 .new-products-card .MuiCardContent-root p {
   overflow: hidden;
   display: -webkit-box;
@@ -113,7 +105,6 @@
   color: #555;
 }
 
-/* Price styling */
 .new-products-card .MuiCardContent-root p:last-child {
   margin-top: 8px;
   font-weight: 600;
@@ -121,7 +112,6 @@
   font-size: 1rem;
 }
 
-/* Card actions */
 .new-products-card .MuiCardActions-root {
   margin-top: auto;
   display: flex;
@@ -132,7 +122,6 @@
   background: #fafafa;
 }
 
-/* View link */
 .new-products-footer a.view-link {
   color: #435C9C;
   text-decoration: none;
@@ -147,7 +136,6 @@
   background-color: rgba(67, 92, 156, 0.1);
 }
 
-/* Icon buttons */
 .new-products-footer .MuiIconButton-root {
   padding: 8px;
   transition: all 0.2s ease;
@@ -182,7 +170,6 @@
   color: #3b57a8;
 }
 
-/* Quick view button - if you keep it */
 .quick-view-button {
   background: #f0f0f0;
   color: #333;
@@ -201,19 +188,21 @@
   color: white;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .new-products-card {
-    max-width: 100%;
-    min-height: 380px;
-  }
-  
-  .new-products-card .MuiCardHeader-root {
-    min-height: 100px;
-  }
-  
-  .product-card-img {
-    height: 160px;
-  }
+/* NEW: Department avatar color overrides - ADD THESE RULES */
+.new-products-card .MuiAvatar-root[data-department="W"] {
+  background-color: #D4A034 !important;
 }
+
+.new-products-card .MuiAvatar-root[data-department="K"] {
+  background-color: #6E7F58 !important;
+}
+
+.new-products-card .MuiAvatar-root[data-department="M"] {
+  background-color: #435C9C !important;
+}
+
+.new-products-card .MuiAvatar-root[data-department="U"] {
+  background-color: #666666 !important;
+}
+
 
