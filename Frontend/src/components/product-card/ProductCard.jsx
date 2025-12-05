@@ -38,6 +38,7 @@ const ProductCard = ({ product, showPrice = true }) => {
       description: product.description,
       quantity: 1,
     });
+    console.log("Added to wishlist:", product);
   };
 
   const onAdd = () => {
