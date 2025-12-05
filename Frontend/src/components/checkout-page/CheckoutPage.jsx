@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useCart } from './CartContext';
+import { useCart } from "../../context/CartContext";
 import styles from './CheckoutPage.module.css';
 import ReviewOrderWidget from './ReviewOrderWidget';
 import DeliveryAddress from './forms/DeliveryAddress';
@@ -15,7 +15,7 @@ import makePurchase from './CheckoutService';
 const CheckoutPage = () => {
   const navigate = useNavigate();
 
-const {products} = useCart();
+const {cartItems} = useCart();
 
   const [billingData, setBillingData] = useState({});
 
@@ -35,7 +35,11 @@ const {products} = useCart();
   };
 
   const handlePay = () => {
-    const productData = products.map(({ id, quantity }) => ({ id, quantity }));
+    const productData = cartItems.map(item => ({
+  id: item.productId ?? item.id,
+  quantity: item.quantity
+}));
+
     const deliveryAddress = {
       firstName: deliveryData.firstName,
       lastName: deliveryData.lastName,

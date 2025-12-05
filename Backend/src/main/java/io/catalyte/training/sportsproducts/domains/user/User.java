@@ -1,5 +1,6 @@
 package io.catalyte.training.sportsproducts.domains.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
 
 /**
@@ -13,22 +14,32 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
   String email;
+
+  @JsonIgnore
+  @Column(nullable = true)
+  String password;
+
+  String authType;
   String role;
   String firstName;
   String lastName;
 
   public User() {}
 
-  public User(Long id, String email, String role, String firstName, String lastName) {
+  public User(Long id, String email, String password, String authType, String role, String firstName, String lastName) {
     this.id = id;
     this.email = email;
+    this.password = password;
+    this.authType = authType;
     this.role = role;
     this.firstName = firstName;
     this.lastName = lastName;
   }
 
-  public User(String email, String role, String firstName, String lastName) {
+  public User(String email, String password, String authType, String role, String firstName, String lastName) {
     this.email = email;
+    this.password = password;
+    this.authType = authType;
     this.role = role;
     this.firstName = firstName;
     this.lastName = lastName;
@@ -48,6 +59,22 @@ public class User {
 
   public void setEmail(String email) {
     this.email = email;
+  }
+
+  public String getPassword() {
+    return password;
+  }
+
+  public void setPassword(String password) {
+    this.password = password;
+  }
+
+  public String getAuthType() {
+    return authType;
+  }
+
+  public void setAuthType(String authType) {
+    this.authType = authType;
   }
 
   public String getRole() {
@@ -79,6 +106,7 @@ public class User {
     return "User{" +
         "id=" + id +
         ", email='" + email + '\'' +
+        ", authType='" + authType + '\'' +
         ", role='" + role + '\'' +
         ", firstName='" + firstName + '\'' +
         ", lastName='" + lastName + '\'' +
