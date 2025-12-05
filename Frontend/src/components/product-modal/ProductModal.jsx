@@ -1,18 +1,35 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Toast from "../elements/Toast";
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
+import AddToCartButton from "../add-to-cart/AddToCartButton";
+import { useCart } from "../../context/CartContext";
 
 /**
  * ProductModal Component
  *
  * Displays product details in a modal window.
  * Closes on X button or clicking outside the modal.
- * 
+ *
  * @param {Object} product - product data
  * @param {Function} onClose - closes the modal
  */
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
+
+  const { addToCart } = useCart();
+
+  /**
+   * Adds selected product to the user's shopping cart.
+   * Calls backend API to store the item, then shows confirmation toast.
+   *
+   * @param {number|string} id - Product ID to add to cart
+   */
+  const handleAdd = (product) => {
+  addToCart(product.id, 1);
+  setShowToast(true);
+};
+
 
   // Disable body scroll while the modal is open
   useEffect(() => {
@@ -29,8 +46,7 @@ const ProductModal = ({ product, onClose }) => {
     product?.secondaryColorCode ?? product?.secondaryColor ?? "";
 
   // Normalizes color value to a lowercase string for comparison
-  const normalizeColor = (raw) =>
-    raw?.toString().trim().toLowerCase() || "";
+  const normalizeColor = (raw) => raw?.toString().trim().toLowerCase() || "";
 
   // Returns the CSS class for a color swatch rectangle
   const getColorClass = (rawColor) => {
@@ -138,73 +154,81 @@ const ProductModal = ({ product, onClose }) => {
 
     return rawColor;
   };
+  const [showToast, setShowToast] = useState(false);
 
   return (
-    // Full-screen overlay that darkens the background and closes on click
-    <div className={styles.overlay} onClick={onClose}>
-      {/* Modal content; click inside should not close the modal */}
-      <div
-        className={styles.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Gradient header bar with close button */}
-        <div className={styles.header}>
-          <button
-            className={styles.closeButton}
-            onClick={onClose}
-            aria-label="Close"
-          >
-            &times;
-          </button>
-        </div>
-
-        {/* Main modal body with product details */}
-        <div className={styles.body}>
-          {/* Department (Men / Women / Kids) */}
-          <p className={styles.department}>{product?.department}</p>
-
-          {/* Product name */}
-          <h2 className={styles.name}>{product?.name}</h2>
-
-          {/* Category and type on a single line */}
-          <p className={styles.categoryType}>
-            {product?.category} · {product?.type}
-          </p>
-
-          {/* Product image */}
-          <img
-            src={imageSrc}
-            alt={product?.name}
-            className={styles.image}
-          />
-
-          {/* Product description */}
-          <p className={styles.description}>{product?.description}</p>
-
-          {/* Color swatches section */}
-          <div className={styles.colorsSection}>
-            <p className={styles.colorsLabel}>Available in</p>
-            <div className={styles.colorRow}>
-              <div className={styles.colorItem}>
-                <span className={getColorClass(primaryColorValue)} />
-                <span className={styles.colorName}>
-                  {getColorLabel(primaryColorValue)}
-                </span>
-              </div>
-              <div className={styles.colorItem}>
-                <span className={getColorClass(secondaryColorValue)} />
-                <span className={styles.colorName}>
-                  {getColorLabel(secondaryColorValue)}
-                </span>
-              </div>
-            </div>
+    <>
+      {/* Full-screen overlay that darkens the background and closes on click */}
+      <div className={styles.overlay} onClick={onClose}>
+        {/* Modal content; click inside should not close the modal */}
+        <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+          {/* Gradient header bar with close button */}
+          <div className={styles.header}>
+            <button
+              className={styles.closeButton}
+              onClick={onClose}
+              aria-label="Close"
+            >
+              &times;
+            </button>
           </div>
 
-          {/* Product price */}
-          <p className={styles.price}>${product?.price}</p>
+          {/* Main modal body with product details */}
+          <div className={styles.body}>
+            {/* Department (Men / Women / Kids) */}
+            <p className={styles.department}>{product?.department}</p>
+
+            {/* Product name */}
+            <h2 className={styles.name}>{product?.name}</h2>
+
+            {/* Category and type on a single line */}
+            <p className={styles.categoryType}>
+              {product?.category} · {product?.type}
+            </p>
+
+            {/* Product image */}
+            <img src={imageSrc} alt={product?.name} className={styles.image} />
+
+            {/* Product description */}
+            <p className={styles.description}>{product?.description}</p>
+
+            {/* Color swatches section */}
+            <div className={styles.colorsSection}>
+              <p className={styles.colorsLabel}>Available in</p>
+              <div className={styles.colorRow}>
+                <div className={styles.colorItem}>
+                  <span className={getColorClass(primaryColorValue)} />
+                  <span className={styles.colorName}>
+                    {getColorLabel(primaryColorValue)}
+                  </span>
+                </div>
+                <div className={styles.colorItem}>
+                  <span className={getColorClass(secondaryColorValue)} />
+                  <span className={styles.colorName}>
+                    {getColorLabel(secondaryColorValue)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Product price */}
+            <p className={styles.price}>
+              {product?.price ? `$${product.price}` : "$79.99"}
+            </p>
+
+            <div className={styles.addButtonWrapper}>
+              <AddToCartButton onClick={() => handleAdd(product)} />
+              {/* Toast notification */}
+              <Toast
+                show={showToast}
+                message="Added to cart!"
+                onClose={() => setShowToast(false)}
+              />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

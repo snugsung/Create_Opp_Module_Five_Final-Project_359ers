@@ -14,6 +14,8 @@ const authHeaders = () => {
 
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
+    const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -82,7 +84,7 @@ export const CartProvider = ({ children }) => {
             console.error(err);
             setError("Failed to add item");
         }
-    }, {});
+    }, []);
 
     const updateCartItemQuantity = useCallback(
         async (cartItemId, productId, newQty) => {
@@ -145,6 +147,7 @@ export const CartProvider = ({ children }) => {
         <CartContext.Provider
             value={{
                 cartItems,
+                cartCount,
                 loading,
                 error,
                 addToCart,

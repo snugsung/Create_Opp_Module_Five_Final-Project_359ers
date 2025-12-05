@@ -103,6 +103,7 @@
   -webkit-line-clamp: 3;  
   -webkit-box-orient: vertical;
 }
+
 /* Center the action icons at the bottom of the card */
 .cardWrapper :global(.MuiCardActions-root) {
   margin-top: auto;
@@ -111,4 +112,91 @@
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.75rem;
+}
+
+/* Outer container for the page layout (content + pagination) */
+.page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content area that grows to fill space above pagination */
+.content {
+  flex: 1;
+}
+
+/* Summary text for the current result range (e.g. "Showing 21–40 of 87") */
+.summary {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #666666;
+}
+
+/* Container for pagination controls at the bottom of the page */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid #eee;
+  margin-top: 1rem;
+}
+
+/* Styles for the main Previous/Next pagination buttons */
+.pageButton {
+  display: inline-flex;           
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;                
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #435c9c;
+  color: #ffffff;
+}
+
+/* Disabled state for Previous/Next buttons */
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Horizontal list layout for individual page number buttons */
+.pageNumberList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base styling for each page number button (including << and >>) */
+.pageNumberButton {
+  border: 1px solid #435c9c;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  background-color: #ffffff;
+  color: #435c9c;
+  cursor: pointer;
+}
+
+/* Highlight style for the currently active page */
+.activePage {
+  background-color: #435c9c;
+  color: #ffffff;
+}
+
+/* Text styling for the "Page X of Y" label */
+.pageInfo {
+  font-size: 0.85rem;
+  color: #666666;
 }
