@@ -15,7 +15,6 @@ const ViewShoppingCart = () => {
     if (newQty < 1) return;
     updateCartItemQuantity(item.id, item.productId, newQty);
   };
-  console.log("Cart items:", cartItems);
 
   return (
     <div className="container">
