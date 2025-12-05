@@ -3,8 +3,6 @@ import { useCart } from "../../context/CartContext";
 const ViewShoppingCart = () => {
   const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
 
- 
- // fallback price until backend sends product info
   const getSafePrice = (item) => item.price ?? 79.99;
   const getItemTotal = (item) => getSafePrice(item) * item.quantity;
   const getCartTotal = () =>
@@ -15,8 +13,9 @@ const ViewShoppingCart = () => {
 
   const updateCartQty = (item, newQty) => {
     if (newQty < 1) return;
-   updateCartItemQuantity(item.id, item.productId, newQty);
+    updateCartItemQuantity(item.id, item.productId, newQty);
   };
+  console.log("Cart items:", cartItems);
 
   return (
     <div className="container">
@@ -45,14 +44,16 @@ const ViewShoppingCart = () => {
             </tr>
           </thead>
           <tbody>
-             {cartItems.map((item) => {
+            {cartItems.map((item) => {
               const price = getSafePrice(item);
 
               return (
                 <tr key={item.id}>
                   <td>
                     <div>
-                      <div>{item.title || item.name || `Product ${item.productId}`}</div>
+                      <div>
+                        {item.title || item.name || `Product ${item.productId}`}
+                      </div>
                       <img
                         src={item.image || "/images/default-product.png"}
                         alt={item.title || "Product"}
@@ -60,31 +61,31 @@ const ViewShoppingCart = () => {
                       />
                     </div>
                   </td>
-                <td>
-                  <input
-                    type="number"
-                    value={item.quantity}
-                    min="1"
-                    onChange={(e) => {
-                      const qty = parseInt(e.target.value, 10);
-                      if (!isNaN(qty)) updateCartQty(item, qty);
-                    }}
-                  />
-                </td>
-                <td>${price.toFixed(2)}</td>
-                <td>${(price * item.quantity).toFixed(2)}</td>
+                  <td>
+                    <input
+                      type="number"
+                      value={item.quantity}
+                      min="1"
+                      onChange={(e) => {
+                        const qty = parseInt(e.target.value, 10);
+                        if (!isNaN(qty)) updateCartQty(item, qty);
+                      }}
+                    />
+                  </td>
+                  <td>${price.toFixed(2)}</td>
+                  <td>${(price * item.quantity).toFixed(2)}</td>
 
-                <td>
-                  <button
-                    className={styles.RemoveButton}
-                    onClick={() => removeItem(item)}
-                  >
-                    Remove
-                  </button>
-                </td>
-              </tr>
-            );
-})}
+                  <td>
+                    <button
+                      className={styles.RemoveButton}
+                      onClick={() => removeItem(item)}
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
             <tr>
               <td colSpan="4" className="text-end">
                 <strong>Cart Total</strong>

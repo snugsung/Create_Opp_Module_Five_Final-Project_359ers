@@ -18,10 +18,10 @@ import Wishlist from "../wishlist/Wishlist";
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className={styles.appRoot}>
-        <WishlistProvider>
-          <CartProvider>
+    <CartProvider>
+      <BrowserRouter>
+        <div className={styles.appRoot}>
+          <WishlistProvider>
             <Header />
             <main className={styles.mainContent}>
               <Routes>
@@ -36,7 +36,11 @@ function App() {
                     </>
                   }
                 />
-                <Route exact path="/product/:id" element={<ProductLandingPage />} />
+                <Route
+                  exact
+                  path="/product/:id"
+                  element={<ProductLandingPage />}
+                />
                 <Route exact path="/cart" element={<ViewShoppingCart />} />
                 <Route exact path="/wishlist" element={<Wishlist />} />
                 <Route exact path="/checkout" element={<CheckoutPage />} />
@@ -50,14 +54,17 @@ function App() {
                 <Route path="/search" element={<SearchResultsPage />} />
 
                 {/* Department product pages */}
-                <Route path="/departments/:demographic" element={<ProductPage />} />
+                <Route
+                  path="/departments/:demographic"
+                  element={<ProductPage />}
+                />
               </Routes>
             </main>
             <Footer />
-          </CartProvider>
-        </WishlistProvider>
-      </div>
-    </BrowserRouter>
+          </WishlistProvider>
+        </div>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 
