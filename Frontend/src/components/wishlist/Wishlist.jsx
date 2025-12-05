@@ -2,12 +2,12 @@ import { useWishlist } from "./WishlistContext";
 import styles from "./Wishlist.module.css";
 import { useCart } from "../../context/CartContext";
 
-
-
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
- 
-const { addToCart } = useCart();
+  const { addToCart } = useCart();
+
+  // Fallback price OLY for display
+  const getSafePrice = (item) => item.price ?? 79.99;
 
   return (
     <div className="container">
@@ -34,38 +34,42 @@ const { addToCart } = useCart();
             </tr>
           </thead>
           <tbody>
-            {wishlist.items.map((item) => (
-              <tr key={item.id}>
-                <td>
-                  <div className={styles.ProductColumn}>
-                    <div>{item.title}</div>
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className={styles.CartImage}
-                    />
-                  </div>
-                </td>
-                <td>${item.price?.toFixed(2)}</td>
-                <td>
-                  <button
-                    className={styles.AddButton}
-                    onClick={() => {
-                     addToCart(item.id, 1);
-                      removeFromWishlist(item.id);
-                    }}
-                  >
-                    Add to Cart
-                  </button>
-                  <button
-                    className={styles.RemoveButton}
-                    onClick={() => removeFromWishlist(item.id)}
-                  >
-                    Remove
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {wishlist.items.map((item) => {
+              const price = getSafePrice(item);
+              return (
+                <tr key={item.id}>
+                  <td>
+                    <div className={styles.ProductColumn}>
+                      <div>{item.title}</div>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className={styles.CartImage}
+                      />
+                    </div>
+                  </td>
+                  <td>${price.toFixed(2)}</td>
+                  <td>
+                    <button
+                      className={styles.AddButton}
+                      onClick={() => {
+                        const productId = item.productId ?? item.id;
+                        addToCart(productId, 1);
+                        removeFromWishlist(item.id);
+                      }}
+                    >
+                      Add to Cart
+                    </button>
+                    <button
+                      className={styles.RemoveButton}
+                      onClick={() => removeFromWishlist(item.id)}
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       )}
