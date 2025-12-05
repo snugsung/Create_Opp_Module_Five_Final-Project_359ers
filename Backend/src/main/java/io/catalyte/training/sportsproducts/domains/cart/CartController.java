@@ -23,6 +23,12 @@ public class CartController {
     }
 
     @PostMapping("/items")
+    public ResponseEntity<CartItemDTO> addItem(@RequestBody AddCartItem request) {
+        CartItemDTO added = cartService.addItem(request);
+        return ResponseEntity.ok(added);
+    }
+
+    @PatchMapping("/items/{id}")
     public ResponseEntity<CartItemDTO> updateItem(@PathVariable Long id, @RequestBody UpdateCartItem request) {
         CartItemDTO updated = cartService.updateItem(id, request);
         if (updated == null) {
