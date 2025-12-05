@@ -12,22 +12,18 @@ import styles from "./Toast.module.css";
 const Toast = ({ show, message, onClose }) => {
   // Auto-hide after 2 sec
   useEffect(() => {
-  if (!show) return; 
+    if (!show) return;
 
-  const timer = setTimeout(() => {
-    onClose(); 
-  }, 2000);
+    const timer = setTimeout(() => {
+      onClose();
+    }, 2000);
 
-  return () => clearTimeout(timer);
-}, [show]);
+    return () => clearTimeout(timer);
+  }, [show]);
 
   if (!show) return null;
 
-  return (
-    <div className={styles.toast}>
-      {message}
-    </div>
-  );
+  return <div className={styles.toast}>{message}</div>;
 };
 
 export default Toast;

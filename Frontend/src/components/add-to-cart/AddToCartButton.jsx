@@ -16,7 +16,11 @@ import styles from "./AddToCartButton.module.css";
 
 const AddToCartButton = ({ onClick }) => {
   return (
-    <IconButton aria-label="add to cart" className={styles.cartIcon} onClick={onClick}>
+    <IconButton
+      aria-label="add to cart"
+      className={styles.cartIcon}
+      onClick={onClick}
+    >
       <AddShoppingCartIcon />
     </IconButton>
   );
