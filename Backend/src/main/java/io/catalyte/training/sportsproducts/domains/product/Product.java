@@ -39,6 +39,7 @@ public class Product {
 
   private Boolean active;
 
+
   public Product() {
   }
 
