@@ -12,14 +12,14 @@ import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import * as Constants from "../../utils/constants";
-import { useCartDispatch } from "../checkout-page/CartContext";
+import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
 const ProductCard = ({ product, showPrice = true }) => {
-  const dispatch = useCartDispatch();
+ 
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
@@ -41,22 +41,16 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   const departmentLetter = getDepartmentLetter(product.department);
 
-  const onAdd = (event) => {
-    if (event) {
-      event.stopPropagation();
-      event.preventDefault();
-    }
-    dispatch({
-      type: "add",
-      product: {
-        id: product.id,
-        title: product.name,
-        price: product.price || 79.99,
-        description: product.description,
-        quantity: 1,
-      },
-    });
-  };
+ const { addToCart } = useCart();
+
+const onAdd = (event) => {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  addToCart(product.id, 1);
+};
+
 
   const handleHeaderClick = () => {
     navigate(`/product/${product.id}`);

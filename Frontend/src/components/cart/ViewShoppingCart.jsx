@@ -1,20 +1,21 @@
 import styles from "./ViewShoppingCart.module.css";
-import { useCartDispatch, useCart } from "../checkout-page/CartContext";
-
+import { useCart } from "../../context/CartContext";
 const ViewShoppingCart = () => {
-  const { products: cartItems } = useCart();
-  const dispatch = useCartDispatch();
+  const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
 
-  const getItemTotal = (item) => item.price * item.quantity;
+ 
+ // fallback price until backend sends product info
+  const getSafePrice = (item) => item.price ?? 79.99;
+  const getItemTotal = (item) => getSafePrice(item) * item.quantity;
   const getCartTotal = () =>
     cartItems.reduce((sum, item) => sum + getItemTotal(item), 0);
   const removeItem = (item) => {
-    dispatch({ type: "delete", product: item });
+    removeFromCart(item.id, item.productId);
   };
 
-  const updateCartQty = (title, newQty) => {
+  const updateCartQty = (item, newQty) => {
     if (newQty < 1) return;
-    dispatch({ type: "updateQty", product: title, quantity: newQty });
+   updateCartItemQuantity(item.id, item.productId, newQty);
   };
 
   return (
@@ -44,18 +45,21 @@ const ViewShoppingCart = () => {
             </tr>
           </thead>
           <tbody>
-            {cartItems.map((item) => (
-              <tr key={item.id}>
-                <td>
-                  <div>
-                    <div>{item.title}</div>
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className={styles.CartImage}
-                    />
-                  </div>
-                </td>
+             {cartItems.map((item) => {
+              const price = getSafePrice(item);
+
+              return (
+                <tr key={item.id}>
+                  <td>
+                    <div>
+                      <div>{item.title || item.name || `Product ${item.productId}`}</div>
+                      <img
+                        src={item.image || "/images/default-product.png"}
+                        alt={item.title || "Product"}
+                        className={styles.CartImage}
+                      />
+                    </div>
+                  </td>
                 <td>
                   <input
                     type="number"
@@ -63,12 +67,13 @@ const ViewShoppingCart = () => {
                     min="1"
                     onChange={(e) => {
                       const qty = parseInt(e.target.value, 10);
-                      if (!isNaN(qty)) updateCartQty(item.title, qty);
+                      if (!isNaN(qty)) updateCartQty(item, qty);
                     }}
                   />
                 </td>
-                <td>${item.price.toFixed(2)}</td>
-                <td>${getItemTotal(item).toFixed(2)}</td>
+                <td>${price.toFixed(2)}</td>
+                <td>${(price * item.quantity).toFixed(2)}</td>
+
                 <td>
                   <button
                     className={styles.RemoveButton}
@@ -78,7 +83,8 @@ const ViewShoppingCart = () => {
                   </button>
                 </td>
               </tr>
-            ))}
+            );
+})}
             <tr>
               <td colSpan="4" className="text-end">
                 <strong>Cart Total</strong>

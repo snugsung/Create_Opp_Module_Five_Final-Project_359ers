@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useCartDispatch } from "../checkout-page/CartContext";
+import { useCart } from "../../context/CartContext";
+
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import styles from "./ProductLandingPage.module.css";
@@ -16,7 +17,8 @@ import styles from "./ProductLandingPage.module.css";
 const ProductLandingPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const dispatch = useCartDispatch();
+  const { addToCart } = useCart();
+
   
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -141,19 +143,10 @@ const ProductLandingPage = () => {
   const handleAddToCart = () => {
     if (!product) return;
     
-    dispatch({
-      type: 'add',
-      product: {
-        id: product.id,
-        title: product.name,
-        price: getPrice(),
-        description: product.description,
-        quantity: 1,
-      },
-    });
-    
-    alert(`${product.name} added to cart!`);
+   addToCart(product.id, 1);
+alert(`${product.name} added to cart!`);
   };
+
 
   const toggleFavorite = () => setIsFavorite(!isFavorite);
   const toggleWishlist = () => setIsWishlisted(!isWishlisted);

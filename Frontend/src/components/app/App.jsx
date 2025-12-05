@@ -4,7 +4,8 @@ import ProductPage from "../product-page/ProductPage";
 import CheckoutPage from "../checkout-page/CheckoutPage";
 import ConfirmationPage from "../confirmation-page/ConfirmationPage";
 import Header from "../header/Header";
-import { CartProvider } from "../checkout-page/CartContext";
+import { CartProvider } from "../../context/CartContext";
+
 import Footer from "../footer/Footer";
 import NewProducts from "../new-products/NewProducts";
 import PopularProducts from "../popular-products/PopularProducts";

@@ -8,6 +8,8 @@ import CartIcon from "./CartIcon";
 import LoginIcon from "./LoginIcon";
 import LoginModal from '../login-modal/LoginModal';
 import { getSessionTokenContent, clearSessionToken } from '../../utils/sessionStorageManager';
+import { useCart } from "../../context/CartContext";
+
 
 /**
  * @name Header
@@ -16,6 +18,7 @@ import { getSessionTokenContent, clearSessionToken } from '../../utils/sessionSt
  */
 const Header = () => {
   const navigate = useNavigate();
+   const { cartCount } = useCart();
   const [apiError] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -94,7 +97,7 @@ const Header = () => {
               />
               <SearchIcon />
               <WishlistIcon />
-              <CartIcon />
+              <CartIcon cartCount={cartCount} />
               <LoginIcon
                 isLoggedIn={isLoggedIn}
                 userEmail={userEmail}

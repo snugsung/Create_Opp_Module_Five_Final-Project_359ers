@@ -3,7 +3,7 @@ import Toast from "../elements/Toast";
 import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
 import AddToCartButton from "../add-to-cart/AddToCartButton";
-import { useCartDispatch } from "../checkout-page/CartContext";
+import { useCart } from "../../context/CartContext";
 
 /**
  * ProductModal Component
@@ -17,7 +17,8 @@ import { useCartDispatch } from "../checkout-page/CartContext";
 const ProductModal = ({ product, onClose }) => {
   const imageSrc = product?.image || Constants.PLACEHOLDER_IMAGE;
 
-  const dispatch = useCartDispatch();
+  const { addToCart } = useCart();
+
   /**
    * Adds selected product to the user's shopping cart.
    * Calls backend API to store the item, then shows confirmation toast.
@@ -25,19 +26,10 @@ const ProductModal = ({ product, onClose }) => {
    * @param {number|string} id - Product ID to add to cart
    */
   const handleAdd = (product) => {
-    dispatch({
-      type: "add",
-      product: {
-        id: product.id,
-        title: product.name,
-        price: product.price,
-        description: product.description,
-        quantity: 1,
-      },
-    });
+  addToCart(product.id, 1);
+  setShowToast(true);
+};
 
-    setShowToast(true);
-  };
 
   // Disable body scroll while the modal is open
   useEffect(() => {

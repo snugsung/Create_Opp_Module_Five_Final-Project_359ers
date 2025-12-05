@@ -1,10 +1,13 @@
 import { useWishlist } from "./WishlistContext";
 import styles from "./Wishlist.module.css";
-import { useCartDispatch } from "../checkout-page/CartContext";
+import { useCart } from "../../context/CartContext";
+
+
 
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
-  const dispatch = useCartDispatch();
+ 
+const { addToCart } = useCart();
 
   return (
     <div className="container">
@@ -34,7 +37,7 @@ const Wishlist = () => {
             {wishlist.items.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <div className={StyleSheetList.ProductColumn}>
+                  <div className={styles.ProductColumn}>
                     <div>{item.title}</div>
                     <img
                       src={item.image}
@@ -48,7 +51,7 @@ const Wishlist = () => {
                   <button
                     className={styles.AddButton}
                     onClick={() => {
-                      dispatch({ type: "add", product: item });
+                     addToCart(item.id, 1);
                       removeFromWishlist(item.id);
                     }}
                   >
