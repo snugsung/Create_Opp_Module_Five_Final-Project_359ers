@@ -34,7 +34,7 @@ const Wishlist = () => {
             {wishlist.items.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <div className={StyleSheetList.ProductColumn}>
+                  <div className={styles.ProductColumn}>
                     <div>{item.title}</div>
                     <img
                       src={item.image}
