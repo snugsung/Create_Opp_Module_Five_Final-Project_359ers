@@ -96,3 +96,70 @@ $color5: #D4A034;
 body {
   background-color: #f4f4f2 !important;
 }
+
+/* Right-side container so we can anchor the dropdown there */
+.headerRight {
+  position: relative;
+}
+
+/* Icons cluster (Login, Wishlist, Cart, Search) */
+.headerIconWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.headerIconButton {
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* Icon size + brand color */
+.headerIconButton i {
+  font-size: 1.6rem;
+  color: #435c9c;
+}
+
+/* Hover: slightly darker on brand */
+.headerIconButton:hover i {
+  color: #364a7c;
+}
+
+/* Label under each icon */
+.headerIconLabel {
+  font-size: 0.7rem;
+  margin-top: 0.15rem;
+  color: #444444;
+}
+
+/* Search dropdown only on the right side */
+.headerSearchOverlayRight {
+  position: absolute;
+  top: 100%;
+  /* directly below the icon row */
+  right: 0;
+  margin-top: 0.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  width: 420px;
+  /* right-side panel, not full width */
+  max-width: 90vw;
+  /* behave on smaller screens */
+  z-index: 1050;
+}
+
+/* Search input in the dropdown */
+.headerSearchInput {
+  flex: 1;
+}
+
+/* Brand-colored search button hover / focus */
+.searchButton:hover,
+.searchButton:focus-visible {
+  background-color: #435c9c !important;
+  border-color: #435c9c !important;
+  color: #ffffff !important;
+}
