@@ -1,5 +1,7 @@
 package io.catalyte.training.sportsproducts.domains.cart;
 
+import io.catalyte.training.sportsproducts.domains.product.Product;
+import io.catalyte.training.sportsproducts.domains.product.ProductRepository;
 import io.catalyte.training.sportsproducts.domains.user.User;
 import io.catalyte.training.sportsproducts.domains.user.UserService;
 import org.springframework.http.HttpStatus;
@@ -16,10 +18,14 @@ public class CartServiceImpl implements CartService {
 
     private final CartItemRepository cartItemRepository;
     private final UserService userService;
+    private final ProductRepository productRepository;
 
-    public CartServiceImpl(CartItemRepository cartItemRepository, UserService userService) {
+    public CartServiceImpl(CartItemRepository cartItemRepository,
+                           UserService userService,
+                           ProductRepository productRepository) {
         this.cartItemRepository = cartItemRepository;
         this.userService = userService;
+        this.productRepository = productRepository;
     }
 
     @Override
@@ -27,7 +33,12 @@ public class CartServiceImpl implements CartService {
         User user = getCurrentUser();
         return cartItemRepository.findByUser(user)
                 .stream()
-                .map(CartItemMapper::toDTO)
+                .map(item -> {
+                    Product product = productRepository
+                            .findById(item.getProductId())
+                            .orElse(null);
+                    return CartItemMapper.toDTO(item, product);
+                })
                 .collect(Collectors.toList());
     }
 
@@ -47,15 +58,21 @@ public class CartServiceImpl implements CartService {
                 .findByUserAndProductId(user, request.getProductId())
                 .orElse(null);
 
+        CartItem saved;
         if (existing != null) {
             existing.setQuantity(existing.getQuantity() + qtyToAdd);
-            CartItem saved = cartItemRepository.save(existing);
-            return CartItemMapper.toDTO(saved);
+            saved = cartItemRepository.save(existing);
+        } else {
+            CartItem newItem = new CartItem(user, request.getProductId(), qtyToAdd);
+            saved = cartItemRepository.save(newItem);
         }
 
-        CartItem newItem = new CartItem(user, request.getProductId(), qtyToAdd);
-        CartItem saved = cartItemRepository.save(newItem);
-        return CartItemMapper.toDTO(saved);
+        Product product = productRepository
+                .findById(saved.getProductId())
+                .orElse(null);
+
+        return CartItemMapper.toDTO(saved, product);
+
     }
 
     @Override
@@ -76,7 +93,12 @@ public class CartServiceImpl implements CartService {
 
         item.setQuantity(request.getQuantity());
         CartItem saved = cartItemRepository.save(item);
-        return CartItemMapper.toDTO(saved);
+
+        Product product = productRepository
+                .findById(saved.getProductId())
+                .orElse(null);
+
+        return CartItemMapper.toDTO(saved, product);
     }
 
     @Override
