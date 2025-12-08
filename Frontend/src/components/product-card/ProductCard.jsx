@@ -24,6 +24,9 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   const { addToWishlist } = useWishlist();
   const handleFavorite = () => {
+    if (!sessionStorage.getItem("token")) {
+      return;
+    }
     addToWishlist({
       id: product.id,
       productId: product.id,

@@ -1,5 +1,6 @@
 import { createContext, useContext, useReducer } from "react";
 
+const hasToken = () => !!sessionStorage.getItem("token");
 const WishlistContext = createContext();
 const WishlistDispatchContext = createContext();
 
@@ -25,6 +26,9 @@ export function useWishlist() {
 
   const addToWishlist = (product) => {
     // Always ensure productId exists
+    if (!hasToken()) {
+      return;
+    }
     const normalizedProduct = {
       ...product,
       productId: product.productId ?? product.id,
