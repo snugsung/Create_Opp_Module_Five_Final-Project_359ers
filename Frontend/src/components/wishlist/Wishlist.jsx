@@ -35,7 +35,6 @@ const Wishlist = () => {
           </thead>
           <tbody>
             {wishlist.items.map((item) => {
-              console.log(item);
               const price = getSafePrice(item);
               return (
                 <tr key={item.id}>
@@ -55,8 +54,14 @@ const Wishlist = () => {
                       className={styles.AddButton}
                       onClick={() => {
                         const productId = item.productId ?? item.id;
+                        console.log("Adding to cart:", productId, item.title);
+
+                        if (!productId) {
+                          console.error("No productId found for item:", item);
+                          return;
+                        }
+
                         addToCart(productId, 1);
-                        removeFromWishlist(item.id);
                         removeFromWishlist(item.id);
                       }}
                     >

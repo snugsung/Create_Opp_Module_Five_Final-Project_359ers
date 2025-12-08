@@ -1,7 +1,6 @@
 import { createContext, useContext, useReducer } from "react";
 
 const WishlistContext = createContext();
-
 const WishlistDispatchContext = createContext();
 
 export function WishlistProvider({ children }) {
@@ -25,18 +24,26 @@ export function useWishlist() {
   const wishlist = useContext(WishlistContext);
 
   const addToWishlist = (product) => {
-    dispatch({ type: "add", product });
+    // Always ensure productId exists
+    const normalizedProduct = {
+      ...product,
+      productId: product.productId ?? product.id,
+    };
+    dispatch({ type: "add", product: normalizedProduct });
   };
+
   const removeFromWishlist = (id) => {
     dispatch({ type: "remove", id });
   };
+
   return { wishlist, addToWishlist, removeFromWishlist };
 }
 
 const wishlistReducer = (state, action) => {
   switch (action.type) {
     case "add":
-      if (state.items.some((i) => i.id === action.product.id)) {
+      // Prevent duplicates based on productId
+      if (state.items.some((i) => i.productId === action.product.productId)) {
         return state;
       }
       return {
@@ -49,6 +56,7 @@ const wishlistReducer = (state, action) => {
         ...state,
         items: state.items.filter((i) => i.id !== action.id),
       };
+
     default:
       return state;
   }
