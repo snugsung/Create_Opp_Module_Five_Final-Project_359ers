@@ -54,7 +54,9 @@ const Wishlist = () => {
                     <button
                       className={styles.AddButton}
                       onClick={() => {
-                        addToCart(item.productId, 1);
+                        const productId = item.productId ?? item.id;
+                        addToCart(productId, 1);
+                        removeFromWishlist(item.id);
                         removeFromWishlist(item.id);
                       }}
                     >
