@@ -19,7 +19,6 @@ import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
 const ProductCard = ({ product, showPrice = true }) => {
- 
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
@@ -27,31 +26,30 @@ const ProductCard = ({ product, showPrice = true }) => {
   const handleFavorite = () => {
     addToWishlist({
       id: product.id,
+      productId: product.id,
       title: product.name,
       price: product.price,
       image: product.image,
       description: product.description,
       quantity: 1,
     });
-    console.log("Product passed to ProductCard:", product);
   };
 
   const getDepartmentLetter = (department) => {
-    return department?.charAt(0)?.toUpperCase() || 'U';
+    return department?.charAt(0)?.toUpperCase() || "U";
   };
 
   const departmentLetter = getDepartmentLetter(product.department);
 
- const { addToCart } = useCart();
+  const { addToCart } = useCart();
 
-const onAdd = (event) => {
-  if (event) {
-    event.stopPropagation();
-    event.preventDefault();
-  }
-  addToCart(product.id, 1);
-};
-
+  const onAdd = (event) => {
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+    addToCart(product.id, 1);
+  };
 
   const handleHeaderClick = () => {
     navigate(`/product/${product.id}`);
@@ -83,10 +81,7 @@ const onAdd = (event) => {
         <Card
           style={{ height: "100%", display: "flex", flexDirection: "column" }}
         >
-          <div
-            className="clickable-header"
-            onClick={handleHeaderClick}
-          >
+          <div className="clickable-header" onClick={handleHeaderClick}>
             <CardHeader
               avatar={
                 <Avatar
@@ -95,8 +90,8 @@ const onAdd = (event) => {
                   sx={{
                     width: 40,
                     height: 40,
-                    fontSize: '1rem',
-                    fontWeight: 'bold'
+                    fontSize: "1rem",
+                    fontWeight: "bold",
                   }}
                 >
                   {departmentLetter}
@@ -112,10 +107,7 @@ const onAdd = (event) => {
             />
           </div>
 
-          <div
-            className="product-image-link"
-            onClick={handleImageClick}
-          >
+          <div className="product-image-link" onClick={handleImageClick}>
             <CardMedia
               component="img"
               src={product.image || Constants.PLACEHOLDER_IMAGE}
@@ -124,10 +116,7 @@ const onAdd = (event) => {
             />
           </div>
 
-          <div
-            className="clickable-content"
-            onClick={handleContentClick}
-          >
+          <div className="clickable-content" onClick={handleContentClick}>
             <CardContent>
               <Typography variant="body2" color="textSecondary" component="p">
                 {product.description}
@@ -142,17 +131,12 @@ const onAdd = (event) => {
           </div>
 
           <CardActions className="new-products-footer" disableSpacing>
-            <button
-              className="quick-view-button"
-              onClick={handleQuickView}
-            >
+            <button className="quick-view-button" onClick={handleQuickView}>
               Quick View
             </button>
 
             <IconButton
-
               aria-label="add to favorites"
-
               className="favorite-icon"
               onClick={handleFavorite}
             >

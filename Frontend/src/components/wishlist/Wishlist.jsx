@@ -35,6 +35,7 @@ const Wishlist = () => {
           </thead>
           <tbody>
             {wishlist.items.map((item) => {
+              console.log(item);
               const price = getSafePrice(item);
               return (
                 <tr key={item.id}>
@@ -53,8 +54,7 @@ const Wishlist = () => {
                     <button
                       className={styles.AddButton}
                       onClick={() => {
-                        const productId = item.productId ?? item.id;
-                        addToCart(productId, 1);
+                        addToCart(item.productId, 1);
                         removeFromWishlist(item.id);
                       }}
                     >
