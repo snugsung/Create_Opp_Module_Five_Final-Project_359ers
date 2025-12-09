@@ -21,9 +21,8 @@ input[type="number"] {
   font-size: 0.9rem;
 }
 
-
-.CartImage {
-  width: 80px;
+.EmtpyCartImg {
+  width: 100px;
   height: auto;
   max-height: 120px;
   object-fit: cover;

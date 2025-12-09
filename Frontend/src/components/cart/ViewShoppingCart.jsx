@@ -1,7 +1,10 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
+import { useState } from "react";
 const ViewShoppingCart = () => {
   const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
+
+  const [localQuantities, setLocalQuantities] = useState({});
 
   const getSafePrice = (item) => item.price ?? 79.99;
   const getItemTotal = (item) => getSafePrice(item) * item.quantity;
@@ -11,11 +14,32 @@ const ViewShoppingCart = () => {
     removeFromCart(item.id, item.productId);
   };
 
+  const handleQtyChange = (item, value) => {
+    if (value === "") {
+      setLocalQuantities((prev) => ({ ...prev, [item.id]: "" }));
+      return;
+    }
+    const qty = Number(value);
+    if (isNaN(qty)) return;
+
+    setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
+  };
+
+  const handleQtyBlur = (item) => {
+    let qty = localQuantities[item.id];
+    if (qty === "" || isNaN(Number(qty))) {
+      qty = 0;
+    }
+    updateCartQty(item, qty);
+  };
+
   const updateCartQty = (item, newQty) => {
-    if (newQty < 1) return;
+    if (newQty <= 0) {
+      removeItem(item.id);
+      return;
+    }
     updateCartItemQuantity(item.id, item.productId, newQty);
   };
-  console.log("Cart items:", cartItems);
 
   return (
     <div className="container">
@@ -64,16 +88,20 @@ const ViewShoppingCart = () => {
                   <td>
                     <input
                       type="number"
-                      value={item.quantity}
-                      min="1"
-                      onChange={(e) => {
-                        const qty = parseInt(e.target.value, 10);
-                        if (!isNaN(qty)) updateCartQty(item, qty);
-                      }}
+                      value={localQuantities[item.id] ?? item.quantity}
+                      min="0"
+                      step="1"
+                      onChange={(e) => handleQtyChange(item, e.target.value)}
+                      onBlur={() => handleQtyBlur(item)}
                     />
                   </td>
                   <td>${price.toFixed(2)}</td>
-                  <td>${(price * item.quantity).toFixed(2)}</td>
+                  <td>
+                    $
+                    {(
+                      price * (localQuantities[item.id] ?? item.quantity)
+                    ).toFixed(2)}
+                  </td>
 
                   <td>
                     <button
@@ -100,5 +128,4 @@ const ViewShoppingCart = () => {
     </div>
   );
 };
-
 export default ViewShoppingCart;

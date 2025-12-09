@@ -20,9 +20,9 @@ const Wishlist = () => {
             alt="Empty Wishlist"
             className={styles.EmptyImage}
           />
-          <strong className={styles.EmptyMessage}>
+          <p className={styles.EmptyMessage}>
             Add products to your Wishlist to get started!
-          </strong>
+          </p>
         </div>
       ) : (
         <table className="table table-striped table-bordered table-hover">

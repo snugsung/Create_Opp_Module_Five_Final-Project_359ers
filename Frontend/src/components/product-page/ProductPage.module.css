@@ -200,3 +200,32 @@
   font-size: 0.85rem;
   color: #666666;
 }
+.CartHeader {
+  font-size: 2rem;
+  font-weight: 600;      
+  margin-bottom: 1rem;
+  font-family: inherit; 
+}
+
+.EmptyMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #435C9C; 
+}
+/* Styling for the no-results image in the search page */
+.NoResultsImg {
+  width: 150px !important;     
+  height: auto !important;        
+  margin-bottom: 2rem;
+  max-width: 100%;
+  display: block;
+}
+.AccentColor {
+  color: #D4A034;
+  font-weight: 500;;
+}
