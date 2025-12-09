@@ -231,6 +231,46 @@ alert(`${product.name} added to cart!`);
                 </div>
               </div>
             )}
+
+            {/* Action buttons moved under image */}
+            <div className={styles.imageActionButtons}>
+              <div className={styles.primaryActions}>
+                <button 
+                  className={styles.addToCartButton}
+                  onClick={handleAddToCart}
+                >
+                  <span className={styles.buttonIcon}>🛒</span>
+                  Add to Cart • ${price.toFixed(2)}
+                </button>
+                <button 
+                  className={styles.buyNowButton}
+                  onClick={handleAddToCart}
+                >
+                  Buy Now
+                </button>
+              </div>
+              
+              <div className={styles.secondaryActions}>
+                <button 
+                  className={`${styles.wishlistButton} ${isWishlisted ? styles.active : ''}`}
+                  onClick={toggleWishlist}
+                >
+                  <span className={styles.buttonIcon}>{isWishlisted ? '⭐' : '☆'}</span>
+                  {isWishlisted ? 'Saved' : 'Wishlist'}
+                </button>
+                <button 
+                  className={`${styles.favoriteButton} ${isFavorite ? styles.active : ''}`}
+                  onClick={toggleFavorite}
+                >
+                  <span className={styles.buttonIcon}>{isFavorite ? '❤️' : '🤍'}</span>
+                  {isFavorite ? 'Favorited' : 'Favorite'}
+                </button>
+                <button className={styles.shareButton}>
+                  <span className={styles.buttonIcon}>↗️</span>
+                  Share
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Product details panel */}
@@ -345,46 +385,6 @@ alert(`${product.name} added to cart!`);
                     <span className={styles.specValue}>{product.globalProductCode}</span>
                   </div>
                 )}
-              </div>
-            </div>
-
-            {/* Action buttons - fixed at bottom on mobile */}
-            <div className={styles.actionSection}>
-              <div className={styles.primaryActions}>
-                <button 
-                  className={styles.addToCartButton}
-                  onClick={handleAddToCart}
-                >
-                  <span className={styles.buttonIcon}>🛒</span>
-                  Add to Cart • ${price.toFixed(2)}
-                </button>
-                <button 
-                  className={styles.buyNowButton}
-                  onClick={handleAddToCart}
-                >
-                  Buy Now
-                </button>
-              </div>
-              
-              <div className={styles.secondaryActions}>
-                <button 
-                  className={`${styles.wishlistButton} ${isWishlisted ? styles.active : ''}`}
-                  onClick={toggleWishlist}
-                >
-                  <span className={styles.buttonIcon}>{isWishlisted ? '⭐' : '☆'}</span>
-                  {isWishlisted ? 'Saved' : 'Wishlist'}
-                </button>
-                <button 
-                  className={`${styles.favoriteButton} ${isFavorite ? styles.active : ''}`}
-                  onClick={toggleFavorite}
-                >
-                  <span className={styles.buttonIcon}>{isFavorite ? '❤️' : '🤍'}</span>
-                  {isFavorite ? 'Favorited' : 'Favorite'}
-                </button>
-                <button className={styles.shareButton}>
-                  <span className={styles.buttonIcon}>↗️</span>
-                  Share
-                </button>
               </div>
             </div>
           </div>
