@@ -203,36 +203,38 @@ alert(`${product.name} added to cart!`);
         <div className={styles.productHero}>
           {/* Large image section */}
           <div className={styles.heroImageContainer}>
-            <img
-              src={imageSrc}
-              alt={product.name}
-              className={styles.heroImage}
-              onError={(e) => {
-                e.target.src = Constants.PLACEHOLDER_IMAGE;
-              }}
-            />
-            
-            {/* Color selection on image overlay */}
-            {colorOptions.length > 0 && (
-              <div className={styles.imageColorSelector}>
-                <div className={styles.colorSelectorTitle}>Select Color</div>
-                <div className={styles.colorSelectorOptions}>
-                  {colorOptions.map((color, index) => (
-                    <button
-                      key={index}
-                      className={`${styles.colorSelectorButton} ${selectedColor === color.code ? styles.selected : ''}`}
-                      onClick={() => setSelectedColor(color.code)}
-                      style={{ backgroundColor: color.code }}
-                      title={`${color.label}: ${color.name}`}
-                    >
-                      {selectedColor === color.code && <span className={styles.checkmark}>✓</span>}
-                    </button>
-                  ))}
+            <div className={styles.imageWrapper}>
+              <img
+                src={imageSrc}
+                alt={product.name}
+                className={styles.heroImage}
+                onError={(e) => {
+                  e.target.src = Constants.PLACEHOLDER_IMAGE;
+                }}
+              />
+              
+              {/* Color selection on image overlay */}
+              {colorOptions.length > 0 && (
+                <div className={styles.imageColorSelector}>
+                  <div className={styles.colorSelectorTitle}>Select Color</div>
+                  <div className={styles.colorSelectorOptions}>
+                    {colorOptions.map((color, index) => (
+                      <button
+                        key={index}
+                        className={`${styles.colorSelectorButton} ${selectedColor === color.code ? styles.selected : ''}`}
+                        onClick={() => setSelectedColor(color.code)}
+                        style={{ backgroundColor: color.code }}
+                        title={`${color.label}: ${color.name}`}
+                      >
+                        {selectedColor === color.code && <span className={styles.checkmark}>✓</span>}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-
-            {/* Action buttons moved under image */}
+              )}
+            </div>
+            
+            {/* Action buttons placed below image */}
             <div className={styles.imageActionButtons}>
               <div className={styles.primaryActions}>
                 <button 
