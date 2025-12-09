@@ -4,6 +4,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import java.math.BigDecimal;
 
 /**
  * This class is a representation of a sports apparel product.
@@ -38,6 +39,9 @@ public class Product {
   private String globalProductCode;
 
   private Boolean active;
+
+  private BigDecimal price;
+
 
   public Product() {
   }
@@ -241,5 +245,13 @@ public class Product {
 
   public void setImage(String image) {
     this.image = image;
+  }
+
+  public BigDecimal getPrice() {
+    return price;
+  }
+
+  public void setPrice(BigDecimal price) {
+    this.price = price;
   }
 }

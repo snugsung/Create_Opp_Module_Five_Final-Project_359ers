@@ -8,6 +8,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Example;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 /**
@@ -17,7 +19,6 @@ import org.springframework.stereotype.Service;
 public class ProductServiceImpl implements ProductService {
 
   private final Logger logger = LogManager.getLogger(ProductServiceImpl.class);
-
 
   ProductRepository productRepository;
 
@@ -32,6 +33,7 @@ public class ProductServiceImpl implements ProductService {
    * @param product - an example product to use for querying
    * @return - a list of products matching the example, or all products if no example was passed
    */
+  @Override
   public List<Product> getProducts(Product product) {
     try {
       return productRepository.findAll(Example.of(product));
@@ -42,11 +44,23 @@ public class ProductServiceImpl implements ProductService {
   }
 
   /**
-   * Retrieves the product with the provided id from the database.
+   * Retrieves a page of products, using the example for filtering.
    *
-   * @param id - the id of the product to retrieve
-   * @return - the product
+   * @param product  example product for filtering
+   * @param pageable page information (page number, size, sort)
+   * @return a Page of products
    */
+  @Override
+  public Page<Product> getProducts(Product product, Pageable pageable) {
+    try {
+      return productRepository.findAll(Example.of(product), pageable);
+    } catch (DataAccessException e) {
+      logger.error(e.getMessage());
+      throw new ServerError(e.getMessage());
+    }
+  }
+
+  @Override
   public Product getProductById(Long id) {
     Product product;
 
@@ -69,10 +83,9 @@ public class ProductServiceImpl implements ProductService {
   public Product createProduct(Product product) {
     try {
       return productRepository.save(product);
-      } catch (DataAccessException e) {
+    } catch (DataAccessException e) {
       logger.error(e.getMessage());
       throw new ServerError(e.getMessage());
     }
-
   }
 }

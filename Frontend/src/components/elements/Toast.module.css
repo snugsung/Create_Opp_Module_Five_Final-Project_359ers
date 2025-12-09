@@ -1,0 +1,28 @@
+.toast {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  
+
+  background-color: #435C9C; 
+  color: #F8F3E3;           
+  
+  padding: 8px 12px;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  z-index: 999;
+
+  opacity: 0;
+  animation: fade 2s ease forwards;
+}
+
+@keyframes fade {
+  0% { opacity: 0; transform: translateY(5px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(5px); }
+}
