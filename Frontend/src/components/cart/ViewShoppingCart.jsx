@@ -1,7 +1,8 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
 const ViewShoppingCart = () => {
-  const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
+  const { cartItems, removeFromCart, updateCartItemQuantity, setCartItems } =
+    useCart();
 
   const getSafePrice = (item) => item.price ?? 79.99;
   const getItemTotal = (item) => getSafePrice(item) * item.quantity;
@@ -11,11 +12,16 @@ const ViewShoppingCart = () => {
     removeFromCart(item.id, item.productId);
   };
 
-  const updateCartQty = (item, newQty) => {
-    if (newQty < 1) return;
-    updateCartItemQuantity(item.id, item.productId, newQty);
+  const handleQtyChange = (item) => (e) => {
+    let newQty = Number(e.target.value);
+    if (isNaN(newQty)) return;
+    if (newQty < 0) newQty = 0;
+    setCartItems((prev) =>
+      prev.map((i) => (i.id === item.id ? { ...i, quantity: newQty } : i))
+    );
+
+    updateCartItemQuantity(item.id, newQty);
   };
-  console.log("Cart items:", cartItems);
 
   return (
     <div className="container">
@@ -64,12 +70,10 @@ const ViewShoppingCart = () => {
                   <td>
                     <input
                       type="number"
+                      className="form-control quantity-input"
                       value={item.quantity}
-                      min="1"
-                      onChange={(e) => {
-                        const qty = parseInt(e.target.value, 10);
-                        if (!isNaN(qty)) updateCartQty(item, qty);
-                      }}
+                      min="0"
+                      onChange={handleQtyChange(item)}
                     />
                   </td>
                   <td>${price.toFixed(2)}</td>
