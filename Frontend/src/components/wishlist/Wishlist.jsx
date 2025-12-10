@@ -16,7 +16,7 @@ const Wishlist = () => {
       {wishlist.items.length === 0 ? (
         <div className={styles.EmptyList}>
           <img
-            src="/images/wishlist-svgrepo-com (1).svg"
+            src="/images/final-wishlistIcon.png"
             alt="Empty Wishlist"
             className={styles.EmptyImage}
           />
