@@ -14,8 +14,8 @@ export const sportsCategories = [
 
 // change it after Sung create the pets categories
 export const petsCategories = [
-  "Pet Toys",
-  "Pet Accessories",
-  "Pet Apparel",
-  "Pet Training Gear",
+  "Toys",
+  "Accessories",
+  "Food",
+  "Training Gear",
 ];
