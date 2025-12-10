@@ -134,6 +134,7 @@ const SearchResultsPage = () => {
   return (
     <div className={styles.page}>
       <FiltersSidebar
+      mode="search"
         selectedCategories={selectedCategories}
         onFilterChange={handleFilters}
       />
