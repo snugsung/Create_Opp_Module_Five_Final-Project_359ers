@@ -1,18 +1,23 @@
 import { useState } from "react";
 import { sportsCategories, petsCategories } from "./filtersData";
 
-const FiltersSidebar = () => {
-  const [selectedCategories, setSelectedCategories] = useState([]);
+const FiltersSidebar = ({ selectedCategories, onFilterChange }) => {
+
 
   const handleCategoryChange = (category) => {
+    let updatedCategories;
     if (selectedCategories.includes(category)) {
-      setSelectedCategories(
-        selectedCategories.filter((item) => item !== category)
-      );
+      updatedCategories=
+        selectedCategories.filter((item) => item !== category);
     } else {
-      setSelectedCategories([...selectedCategories, category]);
+      updatedCategories=[...selectedCategories, category];
     }
+
+  if (onFilterChange) {
+    onFilterChange(updatedCategories);
+  }
   };
+
 
   return (
     <aside classsName="filters-sidebar">

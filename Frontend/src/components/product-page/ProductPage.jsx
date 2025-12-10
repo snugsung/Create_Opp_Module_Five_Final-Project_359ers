@@ -4,6 +4,7 @@ import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
 import fetchProducts from "./ProductPageService";
+import FiltersSidebar from "../filters/FiltersSidebar";
 
 const PRODUCTS_PER_PAGE = 20;
 const PAGE_WINDOW_SIZE = 5;
@@ -24,6 +25,8 @@ const ProductPage = () => {
     pageSize: PRODUCTS_PER_PAGE,
     pageNumber: 0
   });
+
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
   // Reset to first page whenever the demographic filter changes
   useEffect(() => {
@@ -86,9 +89,21 @@ const ProductPage = () => {
       handlePageChange(newCurrent);
     }
   };
+  const handleFilters = (categories) => {
+  setSelectedCategories(categories);
+};
+const filteredProducts =selectedCategories.length ===0? products: products.filter(
+  (product)=>selectedCategories.includes(product.category)
+);
 
   return (
     <div className={styles.page}>
+<FiltersSidebar
+      selectedCategories={selectedCategories}
+      onFilterChange={handleFilters}
+    />
+
+
       <div className={styles.content}>
         {apiError && (
           <p className={styles.errMsg} data-testid="errMsg">
@@ -105,7 +120,7 @@ const ProductPage = () => {
         )}
 
         <div className={styles.app}>
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <div key={product.id} className={styles.cardWrapper}>
               <ProductCard product={product} showPrice={true} />
             </div>
