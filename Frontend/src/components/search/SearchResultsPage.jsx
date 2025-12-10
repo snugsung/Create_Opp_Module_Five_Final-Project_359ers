@@ -71,14 +71,16 @@ const SearchResultsPage = () => {
       );
     });
   }, [products, normalizedTerm, tooShortTerm]);
-   const filteredSearchResults =
+
+  // Apply category filters (sports/pets) on top of the search-filtered results
+  const filteredSearchResults =
     selectedCategories.length === 0
       ? filteredProducts
       : filteredProducts.filter((product) =>
           selectedCategories.includes(product.category)
         );
-  const totalElements = filteredSearchResults.length;
 
+  const totalElements = filteredSearchResults.length;
   const totalPages =
     totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
@@ -91,17 +93,19 @@ const SearchResultsPage = () => {
       : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
 
   const pagedProducts =
-    filteredSearchResults.length === 0
+    totalElements === 0
       ? []
       : filteredSearchResults.slice(startIndex - 1, endIndex);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
-     window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+
+    // Scroll back to top when changing pages
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   // Calculate page window (1–5, 6–10, etc.)
@@ -126,15 +130,17 @@ const SearchResultsPage = () => {
 
   const noMatches =
     !apiError && !tooShortTerm && searchTerm && totalElements === 0;
+
+  // When filters change, reset to first page to not land on an empty page
   const handleFilters = (categories) => {
     setSelectedCategories(categories);
+    setCurrentPage(1);
   };
-
 
   return (
     <div className={styles.page}>
       <FiltersSidebar
-      mode="search"
+        mode="search"
         selectedCategories={selectedCategories}
         onFilterChange={handleFilters}
       />
@@ -177,66 +183,65 @@ const SearchResultsPage = () => {
             </div>
           ))}
         </div>
-    
 
-      {/* Pagination */}
-      {!tooShortTerm && totalElements > PRODUCTS_PER_PAGE && (
-        <nav className={styles.pagination}>
-          <button
-            className={styles.pageButton}
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-          >
-            Previous
-          </button>
-
-          {startPage > 1 && (
+        {/* Pagination */}
+        {!tooShortTerm && totalElements > PRODUCTS_PER_PAGE && (
+          <nav className={styles.pagination}>
             <button
-              className={styles.pageNumberButton}
-              onClick={() => handleWindowJump("back")}
+              className={styles.pageButton}
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
             >
-              &laquo;
+              Previous
             </button>
-          )}
 
-          <ul className={styles.pageNumberList}>
-            {pageNumbers.map((page) => (
-              <li key={page}>
-                <button
-                  className={`${styles.pageNumberButton} ${
-                    page === currentPage ? styles.activePage : ""
-                  }`}
-                  onClick={() => handlePageChange(page)}
-                >
-                  {page}
-                </button>
-              </li>
-            ))}
-          </ul>
+            {startPage > 1 && (
+              <button
+                className={styles.pageNumberButton}
+                onClick={() => handleWindowJump("back")}
+              >
+                &laquo;
+              </button>
+            )}
 
-          {endPage < totalPages && (
+            <ul className={styles.pageNumberList}>
+              {pageNumbers.map((page) => (
+                <li key={page}>
+                  <button
+                    className={`${styles.pageNumberButton} ${
+                      page === currentPage ? styles.activePage : ""
+                    }`}
+                    onClick={() => handlePageChange(page)}
+                  >
+                    {page}
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            {endPage < totalPages && (
+              <button
+                className={styles.pageNumberButton}
+                onClick={() => handleWindowJump("forward")}
+              >
+                &raquo;
+              </button>
+            )}
+
             <button
-              className={styles.pageNumberButton}
-              onClick={() => handleWindowJump("forward")}
+              className={styles.pageButton}
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
             >
-              &raquo;
+              Next
             </button>
-          )}
 
-          <button
-            className={styles.pageButton}
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-          >
-            Next
-          </button>
-
-          <span className={styles.pageInfo}>
-            Page {currentPage} of {totalPages}
-          </span>
-        </nav>
-      )}
-    </div>
+            <span className={styles.pageInfo}>
+              Page {currentPage} of {totalPages}
+            </span>
+          </nav>
+        )}
+      </div>
     </div>
   );
 };

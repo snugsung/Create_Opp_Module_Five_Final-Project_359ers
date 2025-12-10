@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
-import fetchProducts from "./ProductPageService";
+import HttpHelper from "../../utils/HttpHelper";
 import FiltersSidebar from "../filters/FiltersSidebar";
 
 const PRODUCTS_PER_PAGE = 20;
@@ -17,42 +17,68 @@ const PAGE_WINDOW_SIZE = 5;
 const ProductPage = () => {
   const { demographic } = useParams();
 
+  // Full list of products for this page (after department filter)
   const [products, setProducts] = useState([]);
+
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageMetadata, setPageMetadata] = useState({
-    totalPages: 1,
-    totalElements: 0,
-    pageSize: PRODUCTS_PER_PAGE,
-    pageNumber: 0
-  });
 
-  const isSearchPage = !demographic;  
-const isPetsPage = demographic === "pets";
-
+  // Selected categories from the sidebar (sports or pets)
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  // Reset to first page whenever the demographic filter changes
+  // Flags for sidebar mode
+  const isSearchPage = !demographic;
+  const isPetsPage = demographic?.toLowerCase() === "pets";
+
+  // Fetch ALL products once for this department and then paginate/filter on the client.
   useEffect(() => {
-    setCurrentPage(1);
+    const fetchAllProducts = async () => {
+      setApiError(false);
+      try {
+        const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
+
+        if (!response.ok) {
+          throw new Error(Constants.API_ERROR);
+        }
+
+        const allProducts = await response.json();
+
+        // If a demographic/department is present, filter by that department
+        let departmentProducts = allProducts;
+        if (demographic) {
+          const lowerDemo = demographic.toLowerCase();
+          departmentProducts = allProducts.filter(
+            (p) => p.department?.toLowerCase() === lowerDemo
+          );
+        }
+
+        setProducts(departmentProducts);
+        setCurrentPage(1);
+        setSelectedCategories([]);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+        setApiError(true);
+        setProducts([]);
+      }
+    };
+
+    fetchAllProducts();
   }, [demographic]);
 
-  // Fetch one page of products from the backend
-  useEffect(() => {
-    fetchProducts(
-      currentPage - 1, // backend is zero-based
-      PRODUCTS_PER_PAGE,
-      demographic,
-      setProducts,
-      setApiError,
-      setPageMetadata
-    );
-  }, [currentPage, demographic]);
+  // Apply category filters (sports/pets) on top of the department products
+  const filteredProducts =
+    selectedCategories.length === 0
+      ? products
+      : products.filter((product) =>
+          selectedCategories.includes(product.category)
+        );
 
-  const totalPages = pageMetadata.totalPages || 1;
-  const totalElements = pageMetadata.totalElements || 0;
+  // All pagination is now based on the filtered set — not on backend metadata
+  const totalElements = filteredProducts.length;
+  const totalPages =
+    totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
-  // 1-based index of first/last product in the current page within the current result set
+  // 1-based index of first/last product in the current page within the filtered result set
   const startIndex =
     totalElements === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
   const endIndex =
@@ -60,13 +86,20 @@ const isPetsPage = demographic === "pets";
       ? 0
       : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
 
+  const pagedProducts =
+    totalElements === 0
+      ? []
+      : filteredProducts.slice(startIndex - 1, endIndex);
+
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
-     window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+
+    // Scroll back to top when changing pages
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   // Fixed-size windows of pages:
@@ -88,40 +121,41 @@ const isPetsPage = demographic === "pets";
   // and set the current page to the first page of that window.
   const handleWindowJump = (direction) => {
     if (direction === "back") {
-      // previous block: go to the page right before the current window
+      // Go to the page right before the current window
       const newCurrent = Math.max(1, startPage - 1);
       handlePageChange(newCurrent);
     } else if (direction === "forward") {
-      // next block: go to the page right after the current window
+      // Go to the page right after the current window
       const newCurrent = Math.min(totalPages, endPage + 1);
       handlePageChange(newCurrent);
     }
   };
+
+  // Handle checkbox changes from the sidebar
   const handleFilters = (categories) => {
-  setSelectedCategories(categories);
-};
-const filteredProducts =selectedCategories.length ===0? products: products.filter(
-  (product)=>selectedCategories.includes(product.category)
-);
+    setSelectedCategories(categories);
+    // Always reset to page 1 when filters change so user doesn't land on an empty page
+    setCurrentPage(1);
+  };
 
-let sidebarMode;
-
-if (isSearchPage) {
-  sidebarMode = "search";
-} else if (isPetsPage) {
-  sidebarMode = "pets";
-} else {
-  sidebarMode = "sports";
-}
+  // Decide sidebar mode: sports, pets, or search
+  let sidebarMode;
+  if (isSearchPage) {
+    sidebarMode = "search";
+  } else if (isPetsPage) {
+    sidebarMode = "pets";
+  } else {
+    sidebarMode = "sports";
+  }
 
   return (
     <div className={styles.page}>
-<FiltersSidebar
-mode={sidebarMode}
-      selectedCategories={selectedCategories}
-      onFilterChange={handleFilters}
-    />
-
+      {/* Department-level filters on the side */}
+      <FiltersSidebar
+        mode={sidebarMode}
+        selectedCategories={selectedCategories}
+        onFilterChange={handleFilters}
+      />
 
       <div className={styles.content}>
         {apiError && (
@@ -139,77 +173,76 @@ mode={sidebarMode}
         )}
 
         <div className={styles.app}>
-          {filteredProducts.map((product) => (
+          {pagedProducts.map((product) => (
             <div key={product.id} className={styles.cardWrapper}>
               <ProductCard product={product} showPrice={true} />
             </div>
           ))}
         </div>
-      
 
-      {totalElements > PRODUCTS_PER_PAGE && (
-        <nav className={styles.pagination} aria-label="Product pagination">
-          <button
-            type="button"
-            className={styles.pageButton}
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-          >
-            Previous
-          </button>
-
-          {/* Jump back a window of pages */}
-          {startPage > 1 && (
+        {totalElements > PRODUCTS_PER_PAGE && (
+          <nav className={styles.pagination} aria-label="Product pagination">
             <button
               type="button"
-              className={styles.pageNumberButton}
-              onClick={() => handleWindowJump("back")}
+              className={styles.pageButton}
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
             >
-              &laquo;
+              Previous
             </button>
-          )}
 
-          <ul className={styles.pageNumberList}>
-            {pageNumbers.map((page) => (
-              <li key={page}>
-                <button
-                  type="button"
-                  className={`${styles.pageNumberButton} ${
-                    page === currentPage ? styles.activePage : ""
-                  }`}
-                  onClick={() => handlePageChange(page)}
-                >
-                  {page}
-                </button>
-              </li>
-            ))}
-          </ul>
+            {/* Jump back a window of pages */}
+            {startPage > 1 && (
+              <button
+                type="button"
+                className={styles.pageNumberButton}
+                onClick={() => handleWindowJump("back")}
+              >
+                &laquo;
+              </button>
+            )}
 
-          {/* Jump forward a window of pages */}
-          {endPage < totalPages && (
+            <ul className={styles.pageNumberList}>
+              {pageNumbers.map((page) => (
+                <li key={page}>
+                  <button
+                    type="button"
+                    className={`${styles.pageNumberButton} ${
+                      page === currentPage ? styles.activePage : ""
+                    }`}
+                    onClick={() => handlePageChange(page)}
+                  >
+                    {page}
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            {/* Jump forward a window of pages */}
+            {endPage < totalPages && (
+              <button
+                type="button"
+                className={styles.pageNumberButton}
+                onClick={() => handleWindowJump("forward")}
+              >
+                &raquo;
+              </button>
+            )}
+
             <button
               type="button"
-              className={styles.pageNumberButton}
-              onClick={() => handleWindowJump("forward")}
+              className={styles.pageButton}
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
             >
-              &raquo;
+              Next
             </button>
-          )}
 
-          <button
-            type="button"
-            className={styles.pageButton}
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-          >
-            Next
-          </button>
-
-          <span className={styles.pageInfo}>
-            Page {currentPage} of {totalPages}
-          </span>
-        </nav>
-      )}
+            <span className={styles.pageInfo}>
+              Page {currentPage} of {totalPages}
+            </span>
+          </nav>
+        )}
       </div>
     </div>
   );
