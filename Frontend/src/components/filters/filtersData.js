@@ -1,4 +1,3 @@
-
 export const sportsCategories = [
   "Golf",
   "Soccer",
@@ -12,10 +11,4 @@ export const sportsCategories = [
   "Weightlifting",
 ];
 
-// change it after Sung create the pets categories
-export const petsCategories = [
-  "Toys",
-  "Accessories",
-  "Food",
-  "Training Gear",
-];
+export const petsCategories = ["Food", "Toys", "Accessories", "Health"];

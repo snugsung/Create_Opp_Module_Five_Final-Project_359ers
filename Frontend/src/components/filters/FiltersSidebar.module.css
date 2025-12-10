@@ -7,7 +7,6 @@
   color: black;
 }
 
-
 /* Sections */
 .section {
   margin-bottom: 1.5rem;
@@ -18,7 +17,7 @@
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #435C9C;
+  color: #435c9c;
 }
 
 /* Category item */
@@ -26,20 +25,20 @@
   display: block;
   margin-bottom: 0.35rem;
   font-size: 0.95rem;
-  color: #435C9C;
+  color: #435c9c;
   cursor: pointer;
 }
 
 /* Checkbox color */
 .item input[type="checkbox"] {
-  accent-color: #435C9C;
+  accent-color: #435c9c;
 }
 
 /* Hover effect */
 .item:hover {
-  color: #C9A227;
+  color: #c9a227;
 }
 
 .item:hover input[type="checkbox"] {
-  accent-color: #C9A227;
+  accent-color: #c9a227;
 }
