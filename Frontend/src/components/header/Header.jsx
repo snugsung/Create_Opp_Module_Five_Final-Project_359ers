@@ -63,27 +63,18 @@ const Header = () => {
 
   const handleCartClick = () => {
     const tokenContent = getSessionTokenContent();
-    const currentPath = window.location.pathname;
-
     if (!tokenContent) {
-      if (currentPath.startsWith("/cart")) {
-        setTimeout(() => navigate("/cart"), 0);
-        return;
-      }
+      showLogin("Please log in to add items to your cart.");
+      return;
     }
     navigate("/cart");
   };
 
   const handleWishlistClick = () => {
     const tokenContent = getSessionTokenContent();
-    const currentPath = window.location.pathname;
-
     if (!tokenContent) {
-      if (currentPath.startsWith("/wishlist")) {
-        navigate("/");
-        setTimeout(() => navigate("/wishlist"), 0);
-        return;
-      }
+      showLogin("Please log in to add items to your wishlist.");
+      return;
     }
     navigate("/wishlist");
   };

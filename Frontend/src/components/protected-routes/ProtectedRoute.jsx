@@ -1,21 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getSessionTokenContent } from "../../utils/sessionStorageManager";
 import { useLoginModal } from "../login-modal/LoginModalContext";
+import { useNavigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children, message }) => {
   const tokenContent = getSessionTokenContent();
   const { showLogin } = useLoginModal();
-  const [hasShownLoginAttempt, setHasShownLoginAttempt] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    if (!tokenContent && !hasShownLoginAttempt) {
+    if (!tokenContent) {
       showLogin(message);
-      setHasShownLoginAttempt(true);
+      navigate("/", { replace: true });
     }
-    if (tokenContent && hasShownLoginAttempt) {
-      setHasShownLoginAttempt(false);
-    }
-  }, [tokenContent, message, showLogin, hasShownLoginAttempt]);
+  }, [tokenContent, message, showLogin, navigate]);
 
   if (!tokenContent) {
     return null;

@@ -52,7 +52,7 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          <strong>Add products to your cart to get started!</strong>
+          <p>Add products to your cart to get started!</p>
         </div>
       ) : (
         <table
