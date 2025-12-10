@@ -289,7 +289,7 @@ alert(`${product.name} added to cart!`);
               </div>
             </div>
 
-            {/* Price section - prominent */}
+            {/* Price section - made smaller */}
             <div className={styles.priceSection}>
               <div className={styles.priceDisplay}>
                 <span className={styles.price}>${price.toFixed(2)}</span>
@@ -308,7 +308,7 @@ alert(`${product.name} added to cart!`);
               )}
             </div>
 
-            {/* Color selection (alternative) */}
+            {/* Color selection (alternative) - made smaller */}
             {colorOptions.length > 0 && (
               <div className={styles.colorSection}>
                 <h3 className={styles.sectionTitle}>Color: <span className={styles.selectedColorName}>{getColorLabel(selectedColor)}</span></h3>
