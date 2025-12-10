@@ -202,9 +202,11 @@
 }
 .CartHeader {
   font-size: 2rem;
-  font-weight: 600;      
+  font-weight: 600;
   margin-bottom: 1rem;
-  font-family: inherit; 
+  font-family: inherit;
+  margin-top: 2rem;
+  margin-bottom: 1rem; 
 }
 
 .EmptyMessage {

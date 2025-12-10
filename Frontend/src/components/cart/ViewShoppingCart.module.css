@@ -1,3 +1,12 @@
+.CartHeader {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family: inherit;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
 .CartTable tbody tr {
   height: auto;
   vertical-align: top; 
@@ -51,6 +60,7 @@ input[type="number"] {
   margin-top: 2rem;
   text-align: center;
   font-size: 1.5rem;
+  font-weight: bold;
   color: #435C9C; 
 }
 
