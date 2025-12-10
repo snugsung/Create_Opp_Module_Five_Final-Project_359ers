@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import HttpHelper from '../../utils/HttpHelper';
-import { setSessionToken } from '../../utils/sessionStorageManager';
-import styles from './LoginModal.module.css';
+import { useState, useEffect } from "react";
+import HttpHelper from "../../utils/HttpHelper";
+import { setSessionToken } from "../../utils/sessionStorageManager";
+import styles from "./LoginModal.module.css";
 
 /**
  * @name LoginModal
@@ -10,10 +10,10 @@ import styles from './LoginModal.module.css';
  * @param {Function} onLoginSuccess - Callback function called after successful login
  * @return component
  */
-const LoginModal = ({ onClose, onLoginSuccess }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+const LoginModal = ({ onClose, onLoginSuccess, message }) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // Disable body scroll while the modal is open
@@ -26,18 +26,20 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setIsLoading(true);
 
     try {
-      const response = await HttpHelper('/login', 'POST', {
+      const response = await HttpHelper("/login", "POST", {
         email,
-        password
+        password,
       });
 
       if (!response.ok) {
         const errorData = await response.json();
-        setError(errorData.message || 'Login failed. Please check your credentials.');
+        setError(
+          errorData.message || "Login failed. Please check your credentials."
+        );
         setIsLoading(false);
         return;
       }
@@ -52,21 +54,18 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
         }
         onClose();
       } else {
-        setError('Login failed. No token received.');
+        setError("Login failed. No token received.");
         setIsLoading(false);
       }
-    } catch (err) {
-      setError('An error occurred. Please try again.');
+    } catch {
+      setError("An error occurred. Please try again.");
       setIsLoading(false);
     }
   };
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div
-        className={styles.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h5 className={styles.title}>Login</h5>
           <button
@@ -78,6 +77,7 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
             &times;
           </button>
         </div>
+        {message && <div className={styles.infoMessage}>{message}</div>}
         <div className={styles.body}>
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
@@ -120,7 +120,7 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
               className={styles.button}
               disabled={isLoading}
             >
-              {isLoading ? 'Logging in...' : 'Login'}
+              {isLoading ? "Logging in..." : "Login"}
             </button>
           </form>
         </div>

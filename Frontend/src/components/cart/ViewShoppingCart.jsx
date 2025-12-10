@@ -34,7 +34,7 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          <strong>Add products to your cart to get started!</strong>
+          <p>Add products to your cart to get started!</p>
         </div>
       ) : (
         <table
@@ -78,7 +78,6 @@ const ViewShoppingCart = () => {
                   </td>
                   <td>${price.toFixed(2)}</td>
                   <td>${(price * item.quantity).toFixed(2)}</td>
-
                   <td>
                     <button
                       className={styles.RemoveButton}
@@ -104,5 +103,4 @@ const ViewShoppingCart = () => {
     </div>
   );
 };
-
 export default ViewShoppingCart;

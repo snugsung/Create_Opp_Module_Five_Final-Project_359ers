@@ -60,7 +60,7 @@ const SearchResultsPage = () => {
         product.name,
         product.description,
         product.category,
-        product.type
+        product.type,
       ];
 
       return fields.some(
@@ -118,8 +118,6 @@ const SearchResultsPage = () => {
       <div className={styles.content}>
         {apiError && <p className={styles.errMsg}>{Constants.API_ERROR}</p>}
 
-        <h1 className="ms-5 mt-2 fs-4">Search results</h1>
-
         {/* Minimum character requirement message for manual URL navigation  */}
         {tooShortTerm && (
           <p className="ms-5 mt-3 text-muted">
@@ -137,12 +135,21 @@ const SearchResultsPage = () => {
 
         {/* No matches message */}
         {noMatches && (
-          <>
-            <p className="ms-5 mt-3">
-              Nothing found for &quot;{searchTerm}&quot;.
-            </p>
-            <p className="ms-5">Give it another shot!</p>
-          </>
+          <div className="container">
+            <h2 className={styles.CartHeader}> Search Results</h2>
+            <br />
+            <div className={styles.EmptyMessage}>
+              <img
+                src="/images/searchicon3.svg"
+                alt="No results"
+                className={styles.NoResultsImg}
+              />
+              <strong>Nothing found for &quot;{searchTerm}&quot;.</strong>
+              <strong className={styles.AccentColor}>
+                Give it another shot!
+              </strong>
+            </div>
+          </div>
         )}
 
         {/* Product grid */}
