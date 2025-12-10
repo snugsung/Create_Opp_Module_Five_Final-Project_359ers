@@ -1,0 +1,38 @@
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background-color: #f8f3e3;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.item {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.sectionTitle {
+  font-size: 1.2rem;  
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: #6E7F58;     
+}
+/* Меняем цвет чекбокса */
+.item input[type="checkbox"] {
+  accent-color: #6E7F58; /* твой зелёный */
+}
+
+
+.item:hover input[type="checkbox"] {
+  accent-color: #C7A04A; /* золотой */
+}
+
+
+.item:hover {
+  color: #6E7F58;
+}
+

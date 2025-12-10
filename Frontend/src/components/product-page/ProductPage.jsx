@@ -16,6 +16,7 @@ const PAGE_WINDOW_SIZE = 5;
  */
 const ProductPage = () => {
   const { demographic } = useParams();
+
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -25,6 +26,9 @@ const ProductPage = () => {
     pageSize: PRODUCTS_PER_PAGE,
     pageNumber: 0
   });
+
+  const isSearchPage = !demographic;  
+const isPetsPage = demographic === "pets";
 
   const [selectedCategories, setSelectedCategories] = useState([]);
 
@@ -59,6 +63,10 @@ const ProductPage = () => {
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
+     window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
   };
 
   // Fixed-size windows of pages:
@@ -96,9 +104,20 @@ const filteredProducts =selectedCategories.length ===0? products: products.filte
   (product)=>selectedCategories.includes(product.category)
 );
 
+let sidebarMode;
+
+if (isSearchPage) {
+  sidebarMode = "search";
+} else if (isPetsPage) {
+  sidebarMode = "pets";
+} else {
+  sidebarMode = "sports";
+}
+
   return (
     <div className={styles.page}>
 <FiltersSidebar
+mode={sidebarMode}
       selectedCategories={selectedCategories}
       onFilterChange={handleFilters}
     />
@@ -126,7 +145,7 @@ const filteredProducts =selectedCategories.length ===0? products: products.filte
             </div>
           ))}
         </div>
-      </div>
+      
 
       {totalElements > PRODUCTS_PER_PAGE && (
         <nav className={styles.pagination} aria-label="Product pagination">
@@ -191,6 +210,7 @@ const filteredProducts =selectedCategories.length ===0? products: products.filte
           </span>
         </nav>
       )}
+      </div>
     </div>
   );
 };

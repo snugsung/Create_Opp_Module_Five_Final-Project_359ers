@@ -4,6 +4,7 @@ import ProductCard from "../product-card/ProductCard";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import styles from "../product-page/ProductPage.module.css";
+import FiltersSidebar from "../filters/FiltersSidebar";
 
 const PRODUCTS_PER_PAGE = 20;
 const PAGE_WINDOW_SIZE = 5;
@@ -24,6 +25,7 @@ const SearchResultsPage = () => {
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
   const tooShortTerm =
     searchTerm.length > 0 && searchTerm.length < MIN_SEARCH_LENGTH;
@@ -60,7 +62,7 @@ const SearchResultsPage = () => {
         product.name,
         product.description,
         product.category,
-        product.type
+        product.type,
       ];
 
       return fields.some(
@@ -69,8 +71,14 @@ const SearchResultsPage = () => {
       );
     });
   }, [products, normalizedTerm, tooShortTerm]);
+   const filteredSearchResults =
+    selectedCategories.length === 0
+      ? filteredProducts
+      : filteredProducts.filter((product) =>
+          selectedCategories.includes(product.category)
+        );
+  const totalElements = filteredSearchResults.length;
 
-  const totalElements = filteredProducts.length;
   const totalPages =
     totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
@@ -83,11 +91,17 @@ const SearchResultsPage = () => {
       : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
 
   const pagedProducts =
-    totalElements === 0 ? [] : filteredProducts.slice(startIndex - 1, endIndex);
+    filteredSearchResults.length === 0
+      ? []
+      : filteredSearchResults.slice(startIndex - 1, endIndex);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
+     window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
   };
 
   // Calculate page window (1–5, 6–10, etc.)
@@ -112,9 +126,18 @@ const SearchResultsPage = () => {
 
   const noMatches =
     !apiError && !tooShortTerm && searchTerm && totalElements === 0;
+  const handleFilters = (categories) => {
+    setSelectedCategories(categories);
+  };
+
 
   return (
     <div className={styles.page}>
+      <FiltersSidebar
+        selectedCategories={selectedCategories}
+        onFilterChange={handleFilters}
+      />
+
       <div className={styles.content}>
         {apiError && <p className={styles.errMsg}>{Constants.API_ERROR}</p>}
 
@@ -153,7 +176,7 @@ const SearchResultsPage = () => {
             </div>
           ))}
         </div>
-      </div>
+    
 
       {/* Pagination */}
       {!tooShortTerm && totalElements > PRODUCTS_PER_PAGE && (
@@ -212,6 +235,7 @@ const SearchResultsPage = () => {
           </span>
         </nav>
       )}
+    </div>
     </div>
   );
 };

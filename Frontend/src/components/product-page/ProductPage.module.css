@@ -1,10 +1,12 @@
 .app {
   display: grid;
-  grid-gap: 15px;
-  grid-template-columns: repeat(5, auto);
-  justify-content: space-evenly;
-  margin: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
 }
+
+
+
 
 .errMsg {
   color: red;
@@ -116,15 +118,23 @@
 
 /* Outer container for the page layout (content + pagination) */
 .page {
-  min-height: calc(100vh - 200px);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  align-items: start;
 }
+
+
 
 /* Main content area that grows to fill space above pagination */
 .content {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
 }
+
+
+
 
 /* Summary text for the current result range (e.g. "Showing 21–40 of 87") */
 .summary {
@@ -200,3 +210,4 @@
   font-size: 0.85rem;
   color: #666666;
 }
+

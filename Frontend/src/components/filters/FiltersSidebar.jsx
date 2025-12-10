@@ -1,30 +1,29 @@
-import { useState } from "react";
 import { sportsCategories, petsCategories } from "./filtersData";
+import styles from "./FiltersSidebar.module.css";
 
-const FiltersSidebar = ({ selectedCategories, onFilterChange }) => {
-
-
+const FiltersSidebar = ({ mode,selectedCategories, onFilterChange }) => {
   const handleCategoryChange = (category) => {
     let updatedCategories;
     if (selectedCategories.includes(category)) {
-      updatedCategories=
-        selectedCategories.filter((item) => item !== category);
+      updatedCategories = selectedCategories.filter(
+        (item) => item !== category
+      );
     } else {
-      updatedCategories=[...selectedCategories, category];
+      updatedCategories = [...selectedCategories, category];
     }
 
-  if (onFilterChange) {
-    onFilterChange(updatedCategories);
-  }
+    if (onFilterChange) {
+      onFilterChange(updatedCategories);
+    }
   };
 
-
   return (
-    <aside classsName="filters-sidebar">
-      <div className="filter-section">
-        <h3>Sports Categories</h3>
+    <aside className={styles.sidebar}>
+       {(mode === "sports" || mode === "search") && (
+      <div className={styles.section}>
+        <h3 className={styles.sectionTitle}>Sports Categories</h3>
         {sportsCategories.map((category) => (
-          <label key={category} className="filter-item">
+          <label key={category} className={styles.item}>
             <input
               type="checkbox"
               checked={selectedCategories.includes(category)}
@@ -34,11 +33,13 @@ const FiltersSidebar = ({ selectedCategories, onFilterChange }) => {
           </label>
         ))}
       </div>
+       )}
 
-      <div className="filter-section">
-        <h3>Pets Categories</h3>
+        {(mode === "pets" || mode === "search") && (
+      <div className={styles.section}>
+        <h3 className={styles.sectionTitle}>Pets Categories</h3>
         {petsCategories.map((category) => (
-          <label key={category} className="filter-item">
+          <label key={category} className={styles.item}>
             <input
               type="checkbox"
               checked={selectedCategories.includes(category)}
@@ -48,6 +49,7 @@ const FiltersSidebar = ({ selectedCategories, onFilterChange }) => {
           </label>
         ))}
       </div>
+        )}
     </aside>
   );
 };
