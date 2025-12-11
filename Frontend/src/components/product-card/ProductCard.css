@@ -296,7 +296,7 @@
 }
 
 .new-products-footer .MuiIconButton-root:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color:  #F8F3E3 !important; 
   transform: scale(1.1);
 }
 
@@ -305,7 +305,7 @@
 }
 
 .new-products-footer .favorite-icon:hover svg {
-  color: #ff9800;
+  color: #6E7F58;
 }
 
 .new-products-footer .share-icon svg {
@@ -323,3 +323,75 @@
 .new-products-footer .cart-icon:hover svg {
   color: #3b57a8;
 }
+<<<<<<< HEAD
+=======
+
+.new-products-card .MuiCardHeader-root {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  grid-template-rows: auto auto !important;
+  grid-template-areas: 
+    "avatar title action"
+    "avatar subtitle action" !important;
+  align-items: start !important;
+  justify-items: start !important;
+  gap: 0 12px !important;
+  padding: 16px 16px 8px !important;
+  width: 100% !important;
+  min-height: 120px !important;
+}
+
+.new-products-card .MuiCardHeader-avatar {
+  grid-area: avatar !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+  justify-self: start !important;
+}
+
+.new-products-card .MuiAvatar-root {
+  grid-area: avatar !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.new-products-card .MuiCardHeader-content {
+  grid-area: 1 / 2 / 3 / 3 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+  justify-self: start !important;
+  width: 100% !important;
+}
+
+.new-products-card .MuiCardHeader-title {
+  grid-area: title !important;
+  margin: 0 0 4px 0 !important;
+  padding: 0 !important;
+}
+
+.new-products-card .MuiCardHeader-subheader {
+  grid-area: subtitle !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.new-products-card .MuiCardHeader-action {
+  grid-area: action !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+  justify-self: end !important;
+}
+.toast-inline {
+  position: absolute;
+  bottom: 50px;
+  right: 16px;
+  background-color: #435c9c;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  z-index: 2000; 
+}
+>>>>>>> f218679bdc4ac7ab8ecba677cb492900ad965a89

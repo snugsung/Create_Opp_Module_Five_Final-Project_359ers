@@ -17,6 +17,7 @@ import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
+import Toast from "../elements/Toast";
 
 const buildSubheader = (product) => {
   const category = product.category?.trim() || "";
@@ -47,14 +48,16 @@ const buildSubheader = (product) => {
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+  const [showToast, setShowToast] = useState(false);
 
-  const { addToWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const { addToWishlist } = useWishlist();
 
   const handleFavorite = () => {
     if (!sessionStorage.getItem("token")) {
       return;
     }
+
     addToWishlist({
       id: product.id,
       productId: product.id,
@@ -66,9 +69,8 @@ const ProductCard = ({ product, showPrice = true }) => {
     });
   };
 
-  const getDepartmentLetter = (department) => {
-    return department?.charAt(0)?.toUpperCase() || "U";
-  };
+  const getDepartmentLetter = (department) =>
+    department?.charAt(0)?.toUpperCase() || "U";
 
   const departmentLetter = getDepartmentLetter(product.department);
 
@@ -77,7 +79,9 @@ const ProductCard = ({ product, showPrice = true }) => {
       event.stopPropagation();
       event.preventDefault();
     }
+    
     addToCart(product.id, 1);
+    setShowToast(true);
   };
 
   const handleHeaderClick = () => {
@@ -140,7 +144,7 @@ const ProductCard = ({ product, showPrice = true }) => {
             <CardMedia
               component="img"
               src={product.image || Constants.PLACEHOLDER_IMAGE}
-              alt={product.category}
+              alt={product.category || product.name}
               className="product-card-img"
             />
           </div>
@@ -182,6 +186,7 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <FavoriteIcon />
             </IconButton>
+
             <IconButton
               aria-label="share"
               className="share-icon"
@@ -192,6 +197,7 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <ShareIcon />
             </IconButton>
+
             <IconButton
               aria-label="add to shopping cart"
               className="cart-icon"
@@ -201,6 +207,13 @@ const ProductCard = ({ product, showPrice = true }) => {
             </IconButton>
           </CardActions>
         </Card>
+
+        <Toast
+          show={showToast}
+          message="Added to cart!"
+          onClose={() => setShowToast(false)}
+          variant="card-inline"
+        />
       </div>
 
       {showModal && (
