@@ -23,6 +23,8 @@ const ProductCard = ({ product, showPrice = true }) => {
   const [showModal, setShowModal] = useState(false);
 
   const { addToWishlist } = useWishlist();
+  const { addToCart } = useCart();
+
   const handleFavorite = () => {
     if (!sessionStorage.getItem("token")) {
       return;
@@ -38,13 +40,10 @@ const ProductCard = ({ product, showPrice = true }) => {
     });
   };
 
-  const getDepartmentLetter = (department) => {
-    return department?.charAt(0)?.toUpperCase() || "U";
-  };
+  const getDepartmentLetter = (department) =>
+    department?.charAt(0)?.toUpperCase() || "U";
 
   const departmentLetter = getDepartmentLetter(product.department);
-
-  const { addToCart } = useCart();
 
   const onAdd = (event) => {
     if (event) {
@@ -78,6 +77,24 @@ const ProductCard = ({ product, showPrice = true }) => {
     setShowModal(false);
   };
 
+  const buildSubheader = () => {
+    const department = product.department || "";
+    const category = product.category || "";
+    const type = product.type || "";
+
+    const lowerCategory = category.toLowerCase();
+    const lowerType = type.toLowerCase();
+
+    const includeType =
+      type &&
+      !lowerType.includes(lowerCategory) &&
+      !lowerCategory.includes(lowerType);
+
+    return [department, category, includeType ? type : null]
+      .filter(Boolean)
+      .join(" ");
+  };
+
   return (
     <>
       <div className="new-products-card">
@@ -106,7 +123,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </IconButton>
               }
               title={product.name}
-              subheader={`${product.department} ${product.category} ${product.type}`}
+              subheader={buildSubheader()}
             />
           </div>
 
@@ -120,13 +137,21 @@ const ProductCard = ({ product, showPrice = true }) => {
           </div>
 
           <div className="clickable-content" onClick={handleContentClick}>
-            <CardContent>
-              <Typography variant="body2" color="textSecondary" component="p">
+            <CardContent className="product-card-content">
+              <Typography
+                variant="body2"
+                component="p"
+                className="product-description"
+              >
                 {product.description}
               </Typography>
-              <br />
+
               {showPrice && (
-                <Typography variant="body2" color="textSecondary" component="p">
+                <Typography
+                  variant="body2"
+                  component="p"
+                  className="product-price"
+                >
                   Price: ${product.price || 79.99}
                 </Typography>
               )}
