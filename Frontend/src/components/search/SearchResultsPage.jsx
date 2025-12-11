@@ -140,7 +140,7 @@ const SearchResultsPage = () => {
             <br />
             <div className={styles.EmptyMessage}>
               <img
-                src="/images/searchicon3.svg"
+                src="/images/searchicon-3.svg"
                 alt="No results"
                 className={styles.NoResultsImg}
               />

@@ -23,8 +23,17 @@ const ViewShoppingCart = () => {
     }
     const qty = Number(value);
     if (isNaN(qty)) return;
-
-    setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
+    if (qty <= 0) {
+      removeFromCart(item.id);
+      setLocalQuantities((prev) => {
+        const copy = { ...prev };
+        delete copy[item.id];
+        return copy;
+      });
+    } else {
+      setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
+      updateCartItemQuantity(item.id, qty);
+    }
   };
 
   const handleQtyBlur = (item) => {
