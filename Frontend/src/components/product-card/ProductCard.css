@@ -155,7 +155,14 @@
 
 .new-products-card .MuiAvatar-root[data-department="P"] {
   background-color: #F8F3E3 !important;
-  color: black; 
+  color: black;.app {
+  display: grid;
+  grid-gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  justify-items: center;
+  margin: 20px;
+}
+
 }
 
 .clickable-header {

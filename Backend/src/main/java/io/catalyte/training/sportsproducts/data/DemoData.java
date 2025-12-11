@@ -44,6 +44,7 @@ public class DemoData implements CommandLineRunner {
   ProductFactory productFactory = new ProductFactory();
 
   public static final int DEFAULT_NUMBER_OF_PRODUCTS = 500;
+  public static final int DEFAULT_NUMBER_OF_PETS_PRODUCTS = 48;
 
   @Override
   public void run(String... strings) {
@@ -64,6 +65,7 @@ public class DemoData implements CommandLineRunner {
 
   private void seedDatabase() {
     int numberOfProducts;
+    int numberOfPetsProducts;
 
     try {
       // Retrieve the value of custom property in application.yml
@@ -74,15 +76,25 @@ public class DemoData implements CommandLineRunner {
       numberOfProducts = DEFAULT_NUMBER_OF_PRODUCTS;
     }
 
+    try {
+      // Optional custom property for how many Pets products to seed
+      numberOfPetsProducts = Integer.parseInt(env.getProperty("products.pets.number"));
+    } catch (NumberFormatException nfe) {
+      logger.error(
+          "config variable products.pets.number could not be parsed, falling back to default Pets count");
+      numberOfPetsProducts = DEFAULT_NUMBER_OF_PETS_PRODUCTS;
+    }
+
     // Generate products
     List<Product> productList = productFactory.generateRandomProducts(numberOfProducts);
 
     // Add explicit Pets department products
-    List<Product> petsProducts = productFactory.generatePetsProducts();
+    List<Product> petsProducts = productFactory.generatePetsProducts(numberOfPetsProducts);
     productList.addAll(petsProducts);
 
     // Persist them to the database
-    logger.info("Loading " + productList.size() + " products (including Pets)...");
+    logger.info("Loading " + numberOfProducts + " base products and "
+        + numberOfPetsProducts + " Pets products (total: " + productList.size() + ")...");
     productRepository.saveAll(productList);
     logger.info("Data load completed. You can make requests now.");
 

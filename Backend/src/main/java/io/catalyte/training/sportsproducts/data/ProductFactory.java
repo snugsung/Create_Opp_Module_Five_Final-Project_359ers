@@ -57,12 +57,52 @@ public class ProductFactory {
       "Boxing",
       "Weightlifting"
   };
-  
+
   private static final String[] petsCategories = {
       "Food",
       "Toys",
       "Accessories",
       "Health"
+  };
+  
+  private static final String[] petFoodNames = {
+      "Premium Chicken Kibble",
+      "Salmon & Sweet Potato Meal",
+      "Grain-Free Puppy Bites",
+      "Organic Dental Chews",
+      "Senior Dog Nourish Mix",
+      "Cat Tuna Delight Pack",
+      "Freeze-Dried Raw Meal"
+  };
+
+  private static final String[] petToyNames = {
+      "Squeaky Bone Toy",
+      "Feather Teaser Wand",
+      "Chew Rope Tug",
+      "Interactive Treat Ball",
+      "Durable Rubber Bone",
+      "Cat Laser Pointer",
+      "Soft Plush Mouse"
+  };
+
+  private static final String[] petAccessoryNames = {
+      "Adjustable Nylon Collar",
+      "Reflective Harness",
+      "Pet Travel Carrier",
+      "Stainless Steel Bowl Set",
+      "Waterproof Leash",
+      "Pet Bed Cushion",
+      "Portable Water Bottle"
+  };
+
+  private static final String[] petHealthNames = {
+      "Joint Support Supplements",
+      "Flea & Tick Treatment",
+      "Omega-3 Coat Booster",
+      "Digestive Probiotic Mix",
+      "Pet First Aid Kit",
+      "Wound Care Spray",
+      "Ear Cleaning Solution"
   };
 
   private static final String[] adjectives = {
@@ -224,8 +264,6 @@ public class ProductFactory {
   /**
    * Returns an image path for a Pets category so that each of the four Pets
    * categories has its own image.
-   *
-   * The file names should correspond to images placed in /public/images on the frontend.
    */
   private String getImageForPetsCategory(String category) {
     switch (category) {
@@ -246,38 +284,55 @@ public class ProductFactory {
    * Generates a small, fixed set of Pets products so the Pets department
    * and Pets filters have data to display.
    *
-   * @return - a list of Pets products (one per Pets category)
+   * @return - a list of Pets products
    */
   public List<Product> generatePetsProducts() {
+    return generatePetsProducts(48);
+  }
+
+  /**
+   * Generates a variable-sized set of Pets products with more variety so the
+   * Pets department and filters have richer data to display.
+   *
+   * @param count how many Pets products to generate
+   * @return list of Pets products
+   */
+  public List<Product> generatePetsProducts(int count) {
     List<Product> pets = new ArrayList<>();
+    Random random = new Random();
 
-    // Create one product for each Pets category:
-    // Food, Toys, Accessories, Health.
-    pets.add(buildPetProduct(
-        "Food",
-        "Premium Dog Food",
-        "High-protein kibble formulated for active dogs."
-    ));
+    for (int i = 0; i < count; i++) {
+      // Pick a pets category (Food, Toys, Accessories, Health)
+      String category = petsCategories[random.nextInt(petsCategories.length)];
 
-    pets.add(buildPetProduct(
-        "Toys",
-        "Durable Chew Toy",
-        "Tough rubber chew toy to keep your pet entertained."
-    ));
+      // Choose a product name based on that category
+      String name = pickPetNameForCategory(category, random);
 
-    pets.add(buildPetProduct(
-        "Accessories",
-        "Reflective Pet Harness",
-        "Adjustable reflective harness for safe evening walks."
-    ));
+      // Simple descriptive sentence using the name + category
+      String description =
+          "High-quality " + name + " for your pet's " + category.toLowerCase() + " needs.";
 
-    pets.add(buildPetProduct(
-        "Health",
-        "Joint Support Supplements",
-        "Daily chewable tablets to support healthy joints."
-    ));
+      pets.add(buildPetProduct(category, name, description));
+    }
 
     return pets;
+  }
+
+  /**
+   * Helper to choose a non-generic product name for a given Pets category.
+   */
+  private String pickPetNameForCategory(String category, Random random) {
+    switch (category) {
+      case "Food":
+        return petFoodNames[random.nextInt(petFoodNames.length)];
+      case "Toys":
+        return petToyNames[random.nextInt(petToyNames.length)];
+      case "Accessories":
+        return petAccessoryNames[random.nextInt(petAccessoryNames.length)];
+      case "Health":
+      default:
+        return petHealthNames[random.nextInt(petHealthNames.length)];
+    }
   }
 
   /**

@@ -120,23 +120,13 @@ const ProductCard = ({ product, showPrice = true }) => {
           </div>
 
           <div className="clickable-content" onClick={handleContentClick}>
-            <CardContent className="product-card-content">
-              <Typography
-                variant="body2"
-                color="textSecondary"
-                component="p"
-                className="product-description"
-              >
+            <CardContent>
+              <Typography variant="body2" color="textSecondary" component="p">
                 {product.description}
               </Typography>
-
+              <br />
               {showPrice && (
-                <Typography
-                  variant="body2"
-                  color="textSecondary"
-                  component="p"
-                  className="product-price"
-                >
+                <Typography variant="body2" color="textSecondary" component="p">
                   Price: ${product.price || 79.99}
                 </Typography>
               )}
