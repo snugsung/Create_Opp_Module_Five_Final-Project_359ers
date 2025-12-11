@@ -1,6 +1,7 @@
 package io.catalyte.training.sportsproducts.data;
 
 import io.catalyte.training.sportsproducts.domains.product.Product;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,46 +64,6 @@ public class ProductFactory {
       "Toys",
       "Accessories",
       "Health"
-  };
-  
-  private static final String[] petFoodNames = {
-      "Premium Chicken Kibble",
-      "Salmon & Sweet Potato Meal",
-      "Grain-Free Puppy Bites",
-      "Organic Dental Chews",
-      "Senior Dog Nourish Mix",
-      "Cat Tuna Delight Pack",
-      "Freeze-Dried Raw Meal"
-  };
-
-  private static final String[] petToyNames = {
-      "Squeaky Bone Toy",
-      "Feather Teaser Wand",
-      "Chew Rope Tug",
-      "Interactive Treat Ball",
-      "Durable Rubber Bone",
-      "Cat Laser Pointer",
-      "Soft Plush Mouse"
-  };
-
-  private static final String[] petAccessoryNames = {
-      "Adjustable Nylon Collar",
-      "Reflective Harness",
-      "Pet Travel Carrier",
-      "Stainless Steel Bowl Set",
-      "Waterproof Leash",
-      "Pet Bed Cushion",
-      "Portable Water Bottle"
-  };
-
-  private static final String[] petHealthNames = {
-      "Joint Support Supplements",
-      "Flea & Tick Treatment",
-      "Omega-3 Coat Booster",
-      "Digestive Probiotic Mix",
-      "Pet First Aid Kit",
-      "Wound Care Spray",
-      "Ear Cleaning Solution"
   };
 
   private static final String[] adjectives = {
@@ -264,6 +225,7 @@ public class ProductFactory {
   /**
    * Returns an image path for a Pets category so that each of the four Pets
    * categories has its own image.
+   *
    */
   private String getImageForPetsCategory(String category) {
     switch (category) {
@@ -281,65 +243,97 @@ public class ProductFactory {
   }
 
   /**
-   * Generates a small, fixed set of Pets products so the Pets department
-   * and Pets filters have data to display.
+   * Builds the default set of Pets products (one per Pets category).
    *
-   * @return - a list of Pets products
+   * @return - the default list of Pets products
    */
-  public List<Product> generatePetsProducts() {
-    return generatePetsProducts(48);
-  }
-
-  /**
-   * Generates a variable-sized set of Pets products with more variety so the
-   * Pets department and filters have richer data to display.
-   *
-   * @param count how many Pets products to generate
-   * @return list of Pets products
-   */
-  public List<Product> generatePetsProducts(int count) {
+  private List<Product> buildDefaultPetsProducts() {
     List<Product> pets = new ArrayList<>();
-    Random random = new Random();
 
-    for (int i = 0; i < count; i++) {
-      // Pick a pets category (Food, Toys, Accessories, Health)
-      String category = petsCategories[random.nextInt(petsCategories.length)];
+    pets.add(buildPetProduct(
+        "Food",
+        "Premium Dog Food Blend",
+        "High-protein kibble formulated for active dogs.",
+        BigDecimal.valueOf(39.99)
+    ));
 
-      // Choose a product name based on that category
-      String name = pickPetNameForCategory(category, random);
+    pets.add(buildPetProduct(
+        "Toys",
+        "Durable Chew Rope",
+        "Tough rope toy designed for hours of tug-of-war fun.",
+        BigDecimal.valueOf(14.99)
+    ));
 
-      // Simple descriptive sentence using the name + category
-      String description =
-          "High-quality " + name + " for your pet's " + category.toLowerCase() + " needs.";
+    pets.add(buildPetProduct(
+        "Accessories",
+        "Reflective Pet Harness",
+        "Adjustable reflective harness for safe evening walks.",
+        BigDecimal.valueOf(24.99)
+    ));
 
-      pets.add(buildPetProduct(category, name, description));
-    }
+    pets.add(buildPetProduct(
+        "Health",
+        "Joint Support Chews",
+        "Daily chewable supplements to support healthy joints.",
+        BigDecimal.valueOf(29.99)
+    ));
 
     return pets;
   }
 
   /**
-   * Helper to choose a non-generic product name for a given Pets category.
+   * Generates a small, fixed set of Pets products so the Pets department
+   * and Pets filters have data to display.
+   *
+   * @return - a list of Pets products (one per Pets category)
    */
-  private String pickPetNameForCategory(String category, Random random) {
-    switch (category) {
-      case "Food":
-        return petFoodNames[random.nextInt(petFoodNames.length)];
-      case "Toys":
-        return petToyNames[random.nextInt(petToyNames.length)];
-      case "Accessories":
-        return petAccessoryNames[random.nextInt(petAccessoryNames.length)];
-      case "Health":
-      default:
-        return petHealthNames[random.nextInt(petHealthNames.length)];
+  public List<Product> generatePetsProducts() {
+    return buildDefaultPetsProducts();
+  }
+
+  /**
+   * Generates Pets products.
+   *
+   * @param numberOfPetsProducts - the number of Pets products
+   * @return - a list of Pets products
+   */
+  public List<Product> generatePetsProducts(int numberOfPetsProducts) {
+    if (numberOfPetsProducts <= 0) {
+      return new ArrayList<>();
     }
+
+    List<Product> basePets = buildDefaultPetsProducts();
+
+    // If caller asks for less than or equal to base count, just return that many
+    if (numberOfPetsProducts <= basePets.size()) {
+      return new ArrayList<>(basePets.subList(0, numberOfPetsProducts));
+    }
+
+    List<Product> result = new ArrayList<>(numberOfPetsProducts);
+    result.addAll(basePets);
+
+    int index = 0;
+    while (result.size() < numberOfPetsProducts) {
+      Product template = basePets.get(index % basePets.size());
+
+      result.add(buildPetProduct(
+          template.getCategory(),
+          template.getName(),
+          template.getDescription(),
+          template.getPrice()
+      ));
+
+      index++;
+    }
+
+    return result;
   }
 
   /**
    * Helper to build a single Pets product with the correct department,
    * category, image, and standard fields.
    */
-  private Product buildPetProduct(String category, String name, String description) {
+  private Product buildPetProduct(String category, String name, String description, BigDecimal price) {
     Product product = new Product();
     Random random = new Random();
 
@@ -350,7 +344,6 @@ public class ProductFactory {
     product.setName(name);
     product.setDescription(description);
 
-    // Pets products
     LocalDate randomDate = between(LocalDate.now().minusDays(30), LocalDate.now());
     product.setReleaseDate(randomDate.toString());
 
@@ -361,10 +354,25 @@ public class ProductFactory {
     product.setStyleNumber(ProductFactory.getStyleCode());
     product.setActive(true);
 
-    // Pets category-specific image
     product.setImage(getImageForPetsCategory(category));
 
+    product.setPrice(price);
+
     return product;
+  }
+
+  /**
+   * Generates a random price for sports products.
+   *
+   * @return - price in the range 9.99–199.99
+   */
+  private BigDecimal getRandomPrice() {
+    Random random = new Random();
+    double min = 9.99;
+    double max = 199.99;
+    double value = min + (max - min) * random.nextDouble();
+    double rounded = Math.round(value * 100.0) / 100.0;
+    return BigDecimal.valueOf(rounded);
   }
 
   /**
@@ -398,6 +406,8 @@ public class ProductFactory {
     product.setGlobalProductCode(ProductFactory.getRandomProductId());
     product.setStyleNumber(ProductFactory.getStyleCode());
     product.setActive(true);
+
+    product.setPrice(getRandomPrice());
 
     return product;
   }
