@@ -18,11 +18,39 @@ import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
 
+const buildSubheader = (product) => {
+  const category = product.category?.trim() || "";
+  const type = product.type?.trim() || "";
+
+  if (!category && !type) {
+    return "";
+  }
+
+  if (!category) {
+    return type;
+  }
+
+  if (!type) {
+    return category;
+  }
+
+  const typeLower = type.toLowerCase();
+  const categoryLower = category.toLowerCase();
+
+  if (typeLower.includes(categoryLower)) {
+    return type;
+  }
+
+  return `${category} ${type}`;
+};
+
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
   const { addToWishlist } = useWishlist();
+  const { addToCart } = useCart();
+
   const handleFavorite = () => {
     if (!sessionStorage.getItem("token")) {
       return;
@@ -43,8 +71,6 @@ const ProductCard = ({ product, showPrice = true }) => {
   };
 
   const departmentLetter = getDepartmentLetter(product.department);
-
-  const { addToCart } = useCart();
 
   const onAdd = (event) => {
     if (event) {
@@ -106,7 +132,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </IconButton>
               }
               title={product.name}
-              subheader={`${product.department} ${product.category} ${product.type}`}
+              subheader={buildSubheader(product)}
             />
           </div>
 

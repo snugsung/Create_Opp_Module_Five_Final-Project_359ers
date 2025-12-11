@@ -21,7 +21,7 @@ const FiltersSidebar = ({ mode, selectedCategories, onFilterChange }) => {
     <aside className={styles.sidebar}>
       {(mode === "sports" || mode === "search") && (
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>Sports Categories</h3>
+          <h3 className={styles.sectionTitle}>Sport</h3>
           {sportsCategories.map((category) => (
             <label key={category} className={styles.item}>
               <input
@@ -37,7 +37,7 @@ const FiltersSidebar = ({ mode, selectedCategories, onFilterChange }) => {
 
       {(mode === "pets" || mode === "search") && (
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>Pets Categories</h3>
+          <h3 className={styles.sectionTitle}>Pet</h3>
           {petsCategories.map((category) => (
             <label key={category} className={styles.item}>
               <input

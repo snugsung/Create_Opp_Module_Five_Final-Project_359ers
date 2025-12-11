@@ -93,10 +93,9 @@
   background-color: #666666 !important;
 }
 
-/* Pets department avatar background */
 .new-products-card .MuiAvatar-root[data-department="P"] {
-  background-color: #f8f3e3 !important;
-  color: #000000 !important;
+  background-color: #8CA3D4 !important;
+  color: #ffffff !important;
 }
 
 .new-products-card .MuiCardHeader-content {
@@ -218,7 +217,7 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  padding: 8px 12px 6px;
+  padding: 20px 12px 6px;
   cursor: pointer;
 }
 
