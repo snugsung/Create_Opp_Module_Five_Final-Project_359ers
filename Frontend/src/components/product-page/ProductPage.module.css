@@ -5,9 +5,6 @@
   width: 100%;
 }
 
-
-
-
 .errMsg {
   color: red;
   font-size: 14px;
@@ -101,8 +98,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  line-clamp: 3;         
-  -webkit-line-clamp: 3;  
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 
@@ -125,16 +122,11 @@
   align-items: start;
 }
 
-
-
 /* Main content area that grows to fill space above pagination */
 .content {
   width: 100%;
   min-width: 0;
 }
-
-
-
 
 /* Summary text for the current result range (e.g. "Showing 21–40 of 87") */
 .summary {
@@ -158,10 +150,10 @@
 
 /* Styles for the main Previous/Next pagination buttons */
 .pageButton {
-  display: inline-flex;           
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 110px;                
+  min-width: 110px;
   border: none;
   border-radius: 999px;
   padding: 0.5rem 1.25rem;
@@ -210,4 +202,3 @@
   font-size: 0.85rem;
   color: #666666;
 }
-
