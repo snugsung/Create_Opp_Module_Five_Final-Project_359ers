@@ -23,8 +23,6 @@ const ProductCard = ({ product, showPrice = true }) => {
   const [showModal, setShowModal] = useState(false);
 
   const { addToWishlist } = useWishlist();
-  const { addToCart } = useCart();
-
   const handleFavorite = () => {
     if (!sessionStorage.getItem("token")) {
       return;
@@ -40,10 +38,13 @@ const ProductCard = ({ product, showPrice = true }) => {
     });
   };
 
-  const getDepartmentLetter = (department) =>
-    department?.charAt(0)?.toUpperCase() || "U";
+  const getDepartmentLetter = (department) => {
+    return department?.charAt(0)?.toUpperCase() || "U";
+  };
 
   const departmentLetter = getDepartmentLetter(product.department);
+
+  const { addToCart } = useCart();
 
   const onAdd = (event) => {
     if (event) {
@@ -65,7 +66,7 @@ const ProductCard = ({ product, showPrice = true }) => {
     navigate(`/product/${product.id}`);
   };
 
-  const handleQuickView = (event) => {
+  const handleView = (event) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -75,24 +76,6 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   const handleCloseModal = () => {
     setShowModal(false);
-  };
-
-  const buildSubheader = () => {
-    const department = product.department || "";
-    const category = product.category || "";
-    const type = product.type || "";
-
-    const lowerCategory = category.toLowerCase();
-    const lowerType = type.toLowerCase();
-
-    const includeType =
-      type &&
-      !lowerType.includes(lowerCategory) &&
-      !lowerCategory.includes(lowerType);
-
-    return [department, category, includeType ? type : null]
-      .filter(Boolean)
-      .join(" ");
   };
 
   return (
@@ -123,7 +106,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </IconButton>
               }
               title={product.name}
-              subheader={buildSubheader()}
+              subheader={`${product.department} ${product.category} ${product.type}`}
             />
           </div>
 
@@ -137,30 +120,33 @@ const ProductCard = ({ product, showPrice = true }) => {
           </div>
 
           <div className="clickable-content" onClick={handleContentClick}>
-            <CardContent className="product-card-content">
-              <Typography
-                variant="body2"
-                component="p"
-                className="product-description"
-              >
-                {product.description}
-              </Typography>
-
-              {showPrice && (
+            <CardContent>
+              <div className="product-card-content">
                 <Typography
                   variant="body2"
+                  color="textSecondary"
                   component="p"
-                  className="product-price"
+                  className="product-description"
                 >
-                  Price: ${product.price || 79.99}
+                  {product.description}
                 </Typography>
-              )}
+
+                {showPrice && (
+                  <Typography
+                    variant="body2"
+                    component="p"
+                    className="product-price"
+                  >
+                    Price: ${product.price || 79.99}
+                  </Typography>
+                )}
+              </div>
             </CardContent>
           </div>
 
           <CardActions className="new-products-footer" disableSpacing>
-            <button className="quick-view-button" onClick={handleQuickView}>
-              Quick View
+            <button className="view-button" onClick={handleView}>
+              View
             </button>
 
             <IconButton
