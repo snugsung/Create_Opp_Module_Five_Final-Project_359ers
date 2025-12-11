@@ -43,8 +43,6 @@ public class ProductFactory {
       "Men",
       "Women",
       "Kids"
-      // Note: Pets products are generated explicitly, not randomly here,
-      // so we don't include "Pets" in this array.
   };
 
   private static final String[] categories = {
@@ -57,16 +55,9 @@ public class ProductFactory {
       "Baseball",
       "Skateboarding",
       "Boxing",
-      "Weightlifting",
-      "Food",
-      "Toys",
-      "Accessories",
-      "Health"
+      "Weightlifting"
   };
-
-  // Pets has its own categories: Food, Toys, Accessories, Health.
-  // We don't expose this array externally, but we keep the strings consistent
-  // with the frontend filters and constants.
+  
   private static final String[] petsCategories = {
       "Food",
       "Toys",
