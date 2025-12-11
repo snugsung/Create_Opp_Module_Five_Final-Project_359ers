@@ -16,15 +16,23 @@ import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
+import LoginModal from "../login-modal/LoginModal";
 import "./ProductCard.css";
 
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const isLoggedIn = !!sessionStorage.getItem("token");
 
   const { addToWishlist } = useWishlist();
-  const handleFavorite = () => {
-    if (!sessionStorage.getItem("token")) {
+  const handleFavorite = (event) => {
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+    if (!isLoggedIn) {
+      setShowLoginModal(true);
       return;
     }
     addToWishlist({
@@ -50,6 +58,10 @@ const ProductCard = ({ product, showPrice = true }) => {
     if (event) {
       event.stopPropagation();
       event.preventDefault();
+    }
+    if (!isLoggedIn) {
+      setShowLoginModal(true);
+      return;
     }
     addToCart(product.id, 1);
   };
@@ -141,7 +153,11 @@ const ProductCard = ({ product, showPrice = true }) => {
             <IconButton
               aria-label="add to favorites"
               className="favorite-icon"
-              onClick={handleFavorite}
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                handleFavorite(e);
+              }}
             >
               <FavoriteIcon />
             </IconButton>
@@ -165,9 +181,11 @@ const ProductCard = ({ product, showPrice = true }) => {
           </CardActions>
         </Card>
       </div>
-
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
+      )}
+      {showLoginModal && (
+        <LoginModal onClose={() => setShowLoginModal(false)} />
       )}
     </>
   );

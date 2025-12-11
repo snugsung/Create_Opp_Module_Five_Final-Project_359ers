@@ -62,20 +62,10 @@ const Header = () => {
   };
 
   const handleCartClick = () => {
-    const tokenContent = getSessionTokenContent();
-    if (!tokenContent) {
-      showLogin("Please log in to add items to your cart.");
-      return;
-    }
     navigate("/cart");
   };
 
   const handleWishlistClick = () => {
-    const tokenContent = getSessionTokenContent();
-    if (!tokenContent) {
-      showLogin("Please log in to add items to your wishlist.");
-      return;
-    }
     navigate("/wishlist");
   };
 

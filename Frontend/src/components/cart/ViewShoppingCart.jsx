@@ -1,8 +1,12 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
+import { useState } from "react";
+
 const ViewShoppingCart = () => {
-  const { cartItems, removeFromCart, updateCartItemQuantity, setCartItems } =
-    useCart();
+  const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
+  const isLoggedIn = !!sessionStorage.getItem("token");
+
+  const [localQuantities, setLocalQuantities] = useState({});
 
   const getSafePrice = (item) => item.price ?? 79.99;
   const getItemTotal = (item) => getSafePrice(item) * item.quantity;
@@ -12,15 +16,31 @@ const ViewShoppingCart = () => {
     removeFromCart(item.id, item.productId);
   };
 
-  const handleQtyChange = (item) => (e) => {
-    let newQty = Number(e.target.value);
-    if (isNaN(newQty)) return;
-    if (newQty < 0) newQty = 0;
-    setCartItems((prev) =>
-      prev.map((i) => (i.id === item.id ? { ...i, quantity: newQty } : i))
-    );
+  const handleQtyChange = (item, value) => {
+    if (value === "") {
+      setLocalQuantities((prev) => ({ ...prev, [item.id]: "" }));
+      return;
+    }
+    const qty = Number(value);
+    if (isNaN(qty)) return;
 
-    updateCartItemQuantity(item.id, newQty);
+    setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
+  };
+
+  const handleQtyBlur = (item) => {
+    let qty = localQuantities[item.id];
+    if (qty === "" || isNaN(Number(qty))) {
+      qty = 0;
+    }
+    updateCartQty(item, qty);
+  };
+
+  const updateCartQty = (item, newQty) => {
+    if (newQty <= 0) {
+      removeItem(item.id);
+      return;
+    }
+    updateCartItemQuantity(item.id, item.productId, newQty);
   };
 
   return (
@@ -34,7 +54,11 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          <p>Add products to your cart to get started!</p>
+          {isLoggedIn ? (
+            <p>Add products to your cart to get started!</p>
+          ) : (
+            <p>Oh no! Your cart is empty. Log in to start adding products.</p>
+          )}
         </div>
       ) : (
         <table
@@ -70,14 +94,21 @@ const ViewShoppingCart = () => {
                   <td>
                     <input
                       type="number"
-                      className="form-control quantity-input"
-                      value={item.quantity}
+                      value={localQuantities[item.id] ?? item.quantity}
                       min="0"
-                      onChange={handleQtyChange(item)}
+                      step="1"
+                      onChange={(e) => handleQtyChange(item, e.target.value)}
+                      onBlur={() => handleQtyBlur(item)}
                     />
                   </td>
                   <td>${price.toFixed(2)}</td>
-                  <td>${(price * item.quantity).toFixed(2)}</td>
+                  <td>
+                    $
+                    {(
+                      price * (localQuantities[item.id] ?? item.quantity)
+                    ).toFixed(2)}
+                  </td>
+
                   <td>
                     <button
                       className={styles.RemoveButton}
