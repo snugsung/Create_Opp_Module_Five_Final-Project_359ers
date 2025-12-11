@@ -4,8 +4,8 @@ import { useCart } from "../../context/CartContext";
 import LoginModal from "../login-modal/LoginModal";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
-import styles from "./ProductLandingPage.module.css";
 import { useWishlist } from "../wishlist/WishlistContext";
+import styles from "./ProductLandingPage.module.css";
 
 /**
  * ProductLandingPage Component
@@ -218,7 +218,6 @@ const ProductLandingPage = () => {
 
   return (
     <div className={styles.fullScreenContainer}>
-      Minimal header
       <header className={styles.landingHeader}>
         <button onClick={handleBackClick} className={styles.backButton}>
           ← Back

@@ -27,6 +27,7 @@ const Header = () => {
   const [apiError] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
+  const [userFirstName, setUserFirstName] = useState(null);
 
   // Check for existing token on component mount
   useEffect(() => {
@@ -37,6 +38,7 @@ const Header = () => {
         if (decoded.sub) {
           setIsLoggedIn(true);
           setUserEmail(decoded.sub);
+          setUserFirstName(decoded.firstName || null);
         }
       } catch {
         // Invalid token, clear it
@@ -51,7 +53,7 @@ const Header = () => {
       const decoded = JSON.parse(tokenContent);
       setIsLoggedIn(true);
       setUserEmail(decoded.sub);
-      navigate("/");
+      setUserFirstName(decoded.firstName || null);
     }
   };
 
@@ -59,6 +61,7 @@ const Header = () => {
     clearSessionToken();
     setIsLoggedIn(false);
     setUserEmail(null);
+    setUserFirstName(null);
   };
 
   const handleCartClick = () => {
@@ -105,14 +108,14 @@ const Header = () => {
               <UserEmail
                 className="p-1"
                 isLoggedIn={isLoggedIn}
-                userEmail={userEmail}
+                userEmail={userFirstName || userEmail}
               />
               <SearchIcon />
               <WishlistIcon onClick={handleWishlistClick} />
               <CartIcon cartCount={cartCount} onClick={handleCartClick} />
               <LoginIcon
                 isLoggedIn={isLoggedIn}
-                userEmail={userEmail}
+                userEmail={userFirstName || userEmail}
                 onLoginClick={() => showLogin("Please log in.")}
                 onLogoutClick={handleLogout}
               />
