@@ -1,5 +1,4 @@
-// src/components/product-page/ProductPage.jsx
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
@@ -21,76 +20,86 @@ const ProductPage = () => {
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageMetadata, setPageMetadata] = useState({
-    totalPages: 1,
-    totalElements: 0,
-    pageSize: PRODUCTS_PER_PAGE,
-    pageNumber: 0,
-  });
 
-  // True when this page is being used for a search-style view with no department
-  const isSearchPage = !demographic;
-  // True only when we are on the Pets department page
-  const isPetsPage = demographic === "Pets";
-
-  // Selected categories from the sidebar checkboxes
+  // Sidebar + filtering
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  // Reset to first page and clear filters whenever the department filter changes
+  // Detect which sidebar mode to use
+  const isSearchPage = !demographic;
+  const isPetsPage =
+    demographic && demographic.toLowerCase() === "pets";
+
+  let sidebarMode;
+  if (isSearchPage) {
+    sidebarMode = "search";
+  } else if (isPetsPage) {
+    sidebarMode = "pets";
+  } else {
+    sidebarMode = "sports";
+  }
+
+  // When demographic changes, reset to first page and clear any API error
   useEffect(() => {
     setCurrentPage(1);
-    setSelectedCategories([]);
+    setApiError(false);
   }, [demographic]);
 
-  // Fetch one page of products from the backend for the current department
+  // When filters change, reset pagination back to page 1
   useEffect(() => {
-    fetchProducts(
-      currentPage - 1, // backend is zero-based
-      PRODUCTS_PER_PAGE,
-      demographic,
-      setProducts,
-      setApiError,
-      setPageMetadata
-    );
-  }, [currentPage, demographic]);
+    setCurrentPage(1);
+  }, [selectedCategories]);
 
-  // Apply category filters on the client side
+  // Fetch all products for the selected department (or all)
+  useEffect(() => {
+    fetchProducts(demographic, setProducts, setApiError);
+  }, [demographic]);
+
+  /**
+   * Handler for when the FiltersSidebar changes the selected categories.
+   * @param {string[]} categories
+   */
+  const handleFilters = (categories) => {
+    setSelectedCategories(categories);
+  };
+
+  /**
+   * Apply category filters to the full products list.
+   * If no categories are selected, show all products.
+   */
   const filteredProducts = useMemo(() => {
-    if (selectedCategories.length === 0) {
+    if (!selectedCategories.length) {
       return products;
     }
+
     return products.filter((product) =>
       selectedCategories.includes(product.category)
     );
   }, [products, selectedCategories]);
 
+  // Total number of filtered results
   const totalElements = filteredProducts.length;
   const totalPages =
     totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
-  // Zero-based start/end indices for the current page
-  const startIndexZeroBased = (currentPage - 1) * PRODUCTS_PER_PAGE;
-  const endIndexZeroBased = startIndexZeroBased + PRODUCTS_PER_PAGE;
-
-  // 1-based indices for the display summary (e.g. "Showing 21–40 of 87")
-  const displayStartIndex =
-    totalElements === 0 ? 0 : startIndexZeroBased + 1;
-  const displayEndIndex =
+  // 1-based index of first/last product in the current page within the filtered result set
+  const startIndex =
+    totalElements === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
+  const endIndex =
     totalElements === 0
       ? 0
-      : Math.min(endIndexZeroBased, totalElements);
+      : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
 
-  // Slice the filtered list into the current page
+  // Slice out only the products for the current page
   const pagedProducts =
     totalElements === 0
       ? []
-      : filteredProducts.slice(startIndexZeroBased, endIndexZeroBased);
+      : filteredProducts.slice(startIndex - 1, endIndex);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
 
-    // Scroll to top when the user changes pages
+    // Scroll back to top when changing pages
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -126,24 +135,9 @@ const ProductPage = () => {
     }
   };
 
-  // Handle updates from the filter sidebar
-  const handleFilters = (categories) => {
-    setSelectedCategories(categories);
-    setCurrentPage(1);
-  };
-
-  // Decide which filter sections to show in the sidebar
-  let sidebarMode;
-  if (isSearchPage) {
-    sidebarMode = "search"; // sports + pets filters (used by teammate's card)
-  } else if (isPetsPage) {
-    sidebarMode = "pets"; // only pets categories
-  } else {
-    sidebarMode = "sports"; // Men/Women/Kids -> sports categories
-  }
-
   return (
     <div className={styles.page}>
+      {/* Left-side filters; mode determines which groups show (sports/pets/search) */}
       <FiltersSidebar
         mode={sidebarMode}
         selectedCategories={selectedCategories}
@@ -157,12 +151,13 @@ const ProductPage = () => {
           </p>
         )}
 
-        {demographic && <h1 className="ms-5 mt-2 fs-4">Search results</h1>}
+        {demographic && (
+          <h1 className="ms-5 mt-2 fs-4">Search results</h1>
+        )}
 
         {totalElements > 0 && (
           <p className={`${styles.summary} ms-5`}>
-            Showing {displayStartIndex}-{displayEndIndex} of{" "}
-            {totalElements} products
+            Showing {startIndex}-{endIndex} of {totalElements} products
           </p>
         )}
 
@@ -175,7 +170,10 @@ const ProductPage = () => {
         </div>
 
         {totalElements > PRODUCTS_PER_PAGE && (
-          <nav className={styles.pagination} aria-label="Product pagination">
+          <nav
+            className={styles.pagination}
+            aria-label="Product pagination"
+          >
             <button
               type="button"
               className={styles.pageButton}
