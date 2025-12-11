@@ -146,6 +146,21 @@ export const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  const reloadCartFromServer = useCallback(async () => {
+  try {
+    const res = await fetch(`${BASE_URL}/api/cart`, {
+      method: "GET",
+      headers: authHeaders(),
+    });
+    if (!res.ok) throw new Error("Unable to load cart");
+    const data = await res.json();
+    setCartItems(data || []);
+  } catch (err) {
+    console.error("Failed to reload cart:", err);
+    setError("Failed to load cart");
+  }
+}, []);
+
   return (
     <CartContext.Provider
       value={{
@@ -157,6 +172,7 @@ export const CartProvider = ({ children }) => {
         updateCartItemQuantity,
         removeFromCart,
         clearCart,
+        reloadCartFromServer
       }}
     >
       {" "}
