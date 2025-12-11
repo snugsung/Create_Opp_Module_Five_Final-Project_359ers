@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+// src/components/product-page/ProductPage.jsx
+import { useEffect, useState, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import styles from "./ProductPage.module.css";
 import * as Constants from "../../utils/constants";
-import HttpHelper from "../../utils/HttpHelper";
+import fetchProducts from "./ProductPageService";
 import FiltersSidebar from "../filters/FiltersSidebar";
 
 const PRODUCTS_PER_PAGE = 20;
@@ -17,85 +18,79 @@ const PAGE_WINDOW_SIZE = 5;
 const ProductPage = () => {
   const { demographic } = useParams();
 
-  // Full list of products for this page (after department filter)
   const [products, setProducts] = useState([]);
-
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageMetadata, setPageMetadata] = useState({
+    totalPages: 1,
+    totalElements: 0,
+    pageSize: PRODUCTS_PER_PAGE,
+    pageNumber: 0,
+  });
 
-  // Selected categories from the sidebar (sports or pets)
+  // True when this page is being used for a search-style view with no department
+  const isSearchPage = !demographic;
+  // True only when we are on the Pets department page
+  const isPetsPage = demographic === "Pets";
+
+  // Selected categories from the sidebar checkboxes
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  // Flags for sidebar mode
-  const isSearchPage = !demographic;
-  const isPetsPage = demographic?.toLowerCase() === "pets";
-
-  // Fetch ALL products once for this department and then paginate/filter on the client.
+  // Reset to first page and clear filters whenever the department filter changes
   useEffect(() => {
-    const fetchAllProducts = async () => {
-      setApiError(false);
-      try {
-        const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
-
-        if (!response.ok) {
-          throw new Error(Constants.API_ERROR);
-        }
-
-        const allProducts = await response.json();
-
-        // If a demographic/department is present, filter by that department
-        let departmentProducts = allProducts;
-        if (demographic) {
-          const lowerDemo = demographic.toLowerCase();
-          departmentProducts = allProducts.filter(
-            (p) => p.department?.toLowerCase() === lowerDemo
-          );
-        }
-
-        setProducts(departmentProducts);
-        setCurrentPage(1);
-        setSelectedCategories([]);
-      } catch (err) {
-        console.error("Error fetching products:", err);
-        setApiError(true);
-        setProducts([]);
-      }
-    };
-
-    fetchAllProducts();
+    setCurrentPage(1);
+    setSelectedCategories([]);
   }, [demographic]);
 
-  // Apply category filters (sports/pets) on top of the department products
-  const filteredProducts =
-    selectedCategories.length === 0
-      ? products
-      : products.filter((product) =>
-          selectedCategories.includes(product.category)
-        );
+  // Fetch one page of products from the backend for the current department
+  useEffect(() => {
+    fetchProducts(
+      currentPage - 1, // backend is zero-based
+      PRODUCTS_PER_PAGE,
+      demographic,
+      setProducts,
+      setApiError,
+      setPageMetadata
+    );
+  }, [currentPage, demographic]);
 
-  // All pagination is now based on the filtered set — not on backend metadata
+  // Apply category filters on the client side
+  const filteredProducts = useMemo(() => {
+    if (selectedCategories.length === 0) {
+      return products;
+    }
+    return products.filter((product) =>
+      selectedCategories.includes(product.category)
+    );
+  }, [products, selectedCategories]);
+
   const totalElements = filteredProducts.length;
   const totalPages =
     totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
-  // 1-based index of first/last product in the current page within the filtered result set
-  const startIndex =
-    totalElements === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
-  const endIndex =
+  // Zero-based start/end indices for the current page
+  const startIndexZeroBased = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const endIndexZeroBased = startIndexZeroBased + PRODUCTS_PER_PAGE;
+
+  // 1-based indices for the display summary (e.g. "Showing 21–40 of 87")
+  const displayStartIndex =
+    totalElements === 0 ? 0 : startIndexZeroBased + 1;
+  const displayEndIndex =
     totalElements === 0
       ? 0
-      : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
+      : Math.min(endIndexZeroBased, totalElements);
 
+  // Slice the filtered list into the current page
   const pagedProducts =
     totalElements === 0
       ? []
-      : filteredProducts.slice(startIndex - 1, endIndex);
+      : filteredProducts.slice(startIndexZeroBased, endIndexZeroBased);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
 
-    // Scroll back to top when changing pages
+    // Scroll to top when the user changes pages
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -121,36 +116,34 @@ const ProductPage = () => {
   // and set the current page to the first page of that window.
   const handleWindowJump = (direction) => {
     if (direction === "back") {
-      // Go to the page right before the current window
+      // previous block: go to the page right before the current window
       const newCurrent = Math.max(1, startPage - 1);
       handlePageChange(newCurrent);
     } else if (direction === "forward") {
-      // Go to the page right after the current window
+      // next block: go to the page right after the current window
       const newCurrent = Math.min(totalPages, endPage + 1);
       handlePageChange(newCurrent);
     }
   };
 
-  // Handle checkbox changes from the sidebar
+  // Handle updates from the filter sidebar
   const handleFilters = (categories) => {
     setSelectedCategories(categories);
-    // Always reset to page 1 when filters change so user doesn't land on an empty page
     setCurrentPage(1);
   };
 
-  // Decide sidebar mode: sports, pets, or search
+  // Decide which filter sections to show in the sidebar
   let sidebarMode;
   if (isSearchPage) {
-    sidebarMode = "search";
+    sidebarMode = "search"; // sports + pets filters (used by teammate's card)
   } else if (isPetsPage) {
-    sidebarMode = "pets";
+    sidebarMode = "pets"; // only pets categories
   } else {
-    sidebarMode = "sports";
+    sidebarMode = "sports"; // Men/Women/Kids -> sports categories
   }
 
   return (
     <div className={styles.page}>
-      {/* Department-level filters on the side */}
       <FiltersSidebar
         mode={sidebarMode}
         selectedCategories={selectedCategories}
@@ -168,7 +161,8 @@ const ProductPage = () => {
 
         {totalElements > 0 && (
           <p className={`${styles.summary} ms-5`}>
-            Showing {startIndex}-{endIndex} of {totalElements} products
+            Showing {displayStartIndex}-{displayEndIndex} of{" "}
+            {totalElements} products
           </p>
         )}
 

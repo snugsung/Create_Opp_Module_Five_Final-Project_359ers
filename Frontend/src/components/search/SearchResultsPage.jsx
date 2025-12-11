@@ -1,3 +1,4 @@
+// src/components/search-results/SearchResultsPage.jsx
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
@@ -25,14 +26,17 @@ const SearchResultsPage = () => {
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+
+  // Categories selected in the sidebar (sports + pets)
   const [selectedCategories, setSelectedCategories] = useState([]);
 
   const tooShortTerm =
     searchTerm.length > 0 && searchTerm.length < MIN_SEARCH_LENGTH;
 
-  // Reset page when the search term changes
+  // Reset page and filters when the search term changes
   useEffect(() => {
     setCurrentPage(1);
+    setSelectedCategories([]);
   }, [searchTerm]);
 
   // Fetch products only when searchTerm is valid (>= 3 letters)
@@ -54,7 +58,7 @@ const SearchResultsPage = () => {
   const normalizedTerm = searchTerm.toLowerCase();
 
   // Filter by name, description, category, type
-  const filteredProducts = useMemo(() => {
+  const filteredByTerm = useMemo(() => {
     if (!normalizedTerm || tooShortTerm) return [];
 
     return products.filter((product) => {
@@ -72,36 +76,41 @@ const SearchResultsPage = () => {
     });
   }, [products, normalizedTerm, tooShortTerm]);
 
-  // Apply category filters (sports/pets) on top of the search-filtered results
-  const filteredSearchResults =
-    selectedCategories.length === 0
-      ? filteredProducts
-      : filteredProducts.filter((product) =>
-          selectedCategories.includes(product.category)
-        );
+  // Apply sports/pets category filters from the sidebar
+  const filteredSearchResults = useMemo(() => {
+    if (selectedCategories.length === 0) {
+      return filteredByTerm;
+    }
+    return filteredByTerm.filter((product) =>
+      selectedCategories.includes(product.category)
+    );
+  }, [filteredByTerm, selectedCategories]);
 
   const totalElements = filteredSearchResults.length;
   const totalPages =
     totalElements === 0 ? 1 : Math.ceil(totalElements / PRODUCTS_PER_PAGE);
 
-  const startIndex =
-    totalElements === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
+  // Zero-based indices for the current page
+  const startIndexZeroBased = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const endIndexZeroBased = startIndexZeroBased + PRODUCTS_PER_PAGE;
 
-  const endIndex =
+  // 1-based indices for the summary line
+  const displayStartIndex =
+    totalElements === 0 ? 0 : startIndexZeroBased + 1;
+  const displayEndIndex =
     totalElements === 0
       ? 0
-      : Math.min(currentPage * PRODUCTS_PER_PAGE, totalElements);
+      : Math.min(endIndexZeroBased, totalElements);
 
   const pagedProducts =
     totalElements === 0
       ? []
-      : filteredSearchResults.slice(startIndex - 1, endIndex);
+      : filteredSearchResults.slice(startIndexZeroBased, endIndexZeroBased);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
 
-    // Scroll back to top when changing pages
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -131,7 +140,6 @@ const SearchResultsPage = () => {
   const noMatches =
     !apiError && !tooShortTerm && searchTerm && totalElements === 0;
 
-  // When filters change, reset to first page to not land on an empty page
   const handleFilters = (categories) => {
     setSelectedCategories(categories);
     setCurrentPage(1);
@@ -140,7 +148,7 @@ const SearchResultsPage = () => {
   return (
     <div className={styles.page}>
       <FiltersSidebar
-        mode="search"
+        mode="search" // show both Sports and Pets filter sections
         selectedCategories={selectedCategories}
         onFilterChange={handleFilters}
       />
@@ -161,7 +169,8 @@ const SearchResultsPage = () => {
         {/* Results summary */}
         {!tooShortTerm && totalElements > 0 && (
           <p className={`${styles.summary} ms-5`}>
-            Showing {startIndex}-{endIndex} of {totalElements} products
+            Showing {displayStartIndex}-{displayEndIndex} of {totalElements}{" "}
+            products
           </p>
         )}
 

@@ -43,6 +43,8 @@ public class ProductFactory {
       "Men",
       "Women",
       "Kids"
+      // Note: Pets products are generated explicitly, not randomly here,
+      // so we don't include "Pets" in this array.
   };
 
   private static final String[] categories = {
@@ -56,6 +58,16 @@ public class ProductFactory {
       "Skateboarding",
       "Boxing",
       "Weightlifting"
+  };
+
+  // Pets has its own categories: Food, Toys, Accessories, Health.
+  // We don't expose this array externally, but we keep the strings consistent
+  // with the frontend filters and constants.
+  private static final String[] petsCategories = {
+      "Food",
+      "Toys",
+      "Accessories",
+      "Health"
   };
 
   private static final String[] adjectives = {
@@ -212,6 +224,97 @@ public class ProductFactory {
       default:
         return "/images/placeholder.webp";
     }
+  }
+
+  /**
+   * Returns an image path for a Pets category so that each of the four Pets
+   * categories has its own image.
+   *
+   * The file names should correspond to images placed in /public/images on the frontend.
+   */
+  private String getImageForPetsCategory(String category) {
+    switch (category) {
+      case "Food":
+        return "/images/pets-food.webp";
+      case "Toys":
+        return "/images/pets-toys.webp";
+      case "Accessories":
+        return "/images/pets-accessories.webp";
+      case "Health":
+        return "/images/pets-health.webp";
+      default:
+        return "/images/placeholder.webp";
+    }
+  }
+
+  /**
+   * Generates a small, fixed set of Pets products so the Pets department
+   * and Pets filters have data to display.
+   *
+   * @return - a list of Pets products (one per Pets category)
+   */
+  public List<Product> generatePetsProducts() {
+    List<Product> pets = new ArrayList<>();
+
+    // Create one product for each Pets category:
+    // Food, Toys, Accessories, Health.
+    pets.add(buildPetProduct(
+        "Food",
+        "Premium Dog Food",
+        "High-protein kibble formulated for active dogs."
+    ));
+
+    pets.add(buildPetProduct(
+        "Toys",
+        "Durable Chew Toy",
+        "Tough rubber chew toy to keep your pet entertained."
+    ));
+
+    pets.add(buildPetProduct(
+        "Accessories",
+        "Reflective Pet Harness",
+        "Adjustable reflective harness for safe evening walks."
+    ));
+
+    pets.add(buildPetProduct(
+        "Health",
+        "Joint Support Supplements",
+        "Daily chewable tablets to support healthy joints."
+    ));
+
+    return pets;
+  }
+
+  /**
+   * Helper to build a single Pets product with the correct department,
+   * category, image, and standard fields.
+   */
+  private Product buildPetProduct(String category, String name, String description) {
+    Product product = new Product();
+    Random random = new Random();
+
+    product.setId(generateUniqueId());
+    product.setDepartment("Pets");
+    product.setCategory(category);
+    product.setType("Pet " + category);
+    product.setName(name);
+    product.setDescription(description);
+
+    // Pets products
+    LocalDate randomDate = between(LocalDate.now().minusDays(30), LocalDate.now());
+    product.setReleaseDate(randomDate.toString());
+
+    product.setPrimaryColorCode(colors[random.nextInt(colors.length)]);
+    product.setSecondaryColorCode(colors[random.nextInt(colors.length)]);
+
+    product.setGlobalProductCode(ProductFactory.getRandomProductId());
+    product.setStyleNumber(ProductFactory.getStyleCode());
+    product.setActive(true);
+
+    // Pets category-specific image
+    product.setImage(getImageForPetsCategory(category));
+
+    return product;
   }
 
   /**
