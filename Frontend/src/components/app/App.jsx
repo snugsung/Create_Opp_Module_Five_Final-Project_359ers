@@ -1,6 +1,5 @@
 import styles from "./App.module.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import ProtectedRoute from "../protected-routes/ProtectedRoute";
 import ProductPage from "../product-page/ProductPage";
 import CheckoutPage from "../checkout-page/CheckoutPage";
 import ConfirmationPage from "../confirmation-page/ConfirmationPage";
@@ -43,24 +42,8 @@ function App() {
                     path="/product/:id"
                     element={<ProductLandingPage />}
                   />
-                  <Route
-                    exact
-                    path="/cart"
-                    element={
-                      <ProtectedRoute message="Please log in to add items to your cart.">
-                        <ViewShoppingCart />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    exact
-                    path="/wishlist"
-                    element={
-                      <ProtectedRoute message="Please log in to view your wishlist.">
-                        <Wishlist />
-                      </ProtectedRoute>
-                    }
-                  />
+                  <Route exact path="/cart" element={<ViewShoppingCart />} />
+                  <Route exact path="/wishlist" element={<Wishlist />} />
                   <Route exact path="/checkout" element={<CheckoutPage />} />
                   <Route
                     exact

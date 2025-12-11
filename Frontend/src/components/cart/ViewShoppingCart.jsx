@@ -1,8 +1,10 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
 import { useState } from "react";
+
 const ViewShoppingCart = () => {
   const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
+  const isLoggedIn = !!sessionStorage.getItem("token");
 
   const [localQuantities, setLocalQuantities] = useState({});
 
@@ -52,7 +54,11 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          <p>Add products to your cart to get started!</p>
+          {isLoggedIn ? (
+            <p>Add products to your cart to get started!</p>
+          ) : (
+            <p>Oh no! Your cart is empty. Log in to start adding products.</p>
+          )}
         </div>
       ) : (
         <table
