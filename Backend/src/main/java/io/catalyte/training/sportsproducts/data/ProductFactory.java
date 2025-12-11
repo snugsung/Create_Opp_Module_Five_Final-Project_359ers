@@ -57,7 +57,11 @@ public class ProductFactory {
       "Baseball",
       "Skateboarding",
       "Boxing",
-      "Weightlifting"
+      "Weightlifting",
+      "Food",
+      "Toys",
+      "Accessories",
+      "Health"
   };
 
   // Pets has its own categories: Food, Toys, Accessories, Health.
@@ -235,13 +239,13 @@ public class ProductFactory {
   private String getImageForPetsCategory(String category) {
     switch (category) {
       case "Food":
-        return "/images/pets-food.webp";
+        return "/images/pets-food.png";
       case "Toys":
-        return "/images/pets-toys.webp";
+        return "/images/pets-toys.png";
       case "Accessories":
-        return "/images/pets-accessories.webp";
+        return "/images/pets-accessories.png";
       case "Health":
-        return "/images/pets-health.webp";
+        return "/images/pets-health.png";
       default:
         return "/images/placeholder.webp";
     }

@@ -20,8 +20,8 @@ export const CATEGORY_IMAGES = {
   Weightlifting: "/images/weightlifting-mens2.webp",
 
   // Pets categories
-  Food: "/images/pets-food.webp",
-  Toys: "/images/pets-toys.webp",
-  Accessories: "/images/pets-accessories.webp",
-  Health: "/images/pets-health.webp"
+  Food: "/images/pets-food.png",
+  Toys: "/images/pets-toys.png",
+  Accessories: "/images/pets-accessories.png",
+  Health: "/images/pets-health.png"
 };
