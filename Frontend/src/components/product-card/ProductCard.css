@@ -241,11 +241,10 @@
   min-height: 3.6rem;
 }
 
-.product-price {
-  margin-top: auto;
-  font-weight: 600;
+.new-products-card .product-price {
+  font-weight: 700 !important;
+  font-size: 1.05rem;
   color: #435c9c;
-  font-size: 1rem;
 }
 
 .clickable-content {
