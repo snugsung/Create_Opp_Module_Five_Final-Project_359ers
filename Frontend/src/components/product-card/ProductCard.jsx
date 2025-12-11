@@ -17,10 +17,13 @@ import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import "./ProductCard.css";
+import Toast from "../elements/Toast";
 
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+const [showToast, setShowToast] = useState(false);
+const { addToCart } = useCart();
 
   const { addToWishlist } = useWishlist();
   const handleFavorite = () => {
@@ -44,7 +47,7 @@ const ProductCard = ({ product, showPrice = true }) => {
 
   const departmentLetter = getDepartmentLetter(product.department);
 
-  const { addToCart } = useCart();
+ 
 
   const onAdd = (event) => {
     if (event) {
@@ -52,6 +55,7 @@ const ProductCard = ({ product, showPrice = true }) => {
       event.preventDefault();
     }
     addToCart(product.id, 1);
+      setShowToast(true);
   };
 
   const handleHeaderClick = () => {
@@ -162,10 +166,18 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <AddShoppingCartIcon />
             </IconButton>
-          </CardActions>
-        </Card>
-      </div>
 
+          </CardActions>
+          
+        </Card>
+         <Toast
+    show={showToast}
+    message="Added to cart!"
+    onClose={() => setShowToast(false)}
+    variant="card-inline"
+  />
+      </div>
+  
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
       )}

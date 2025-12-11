@@ -12,6 +12,7 @@
   min-height: 400px;
   width: 100%;
   max-width: 280px;
+   position: relative;
 }
 
 .new-products-card .MuiCard-root {
@@ -270,7 +271,7 @@
 }
 
 .new-products-footer .MuiIconButton-root:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color:  #F8F3E3 !important; 
   transform: scale(1.1);
 }
 
@@ -279,7 +280,7 @@
 }
 
 .new-products-footer .favorite-icon:hover svg {
-  color: #ff9800;
+  color: #6E7F58;
 }
 
 .new-products-footer .share-icon svg {
@@ -354,4 +355,15 @@
   padding: 0 !important;
   align-self: start !important;
   justify-self: end !important;
+}
+.toast-inline {
+  position: absolute;
+  bottom: 50px;
+  right: 16px;
+  background-color: #435c9c;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  z-index: 2000; 
 }
