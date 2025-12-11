@@ -12,7 +12,6 @@ public class CartItemDTO {
 
     public CartItemDTO() {}
 
-    // Original constructor (kept for compatibility)
     public CartItemDTO(Long id, Long productId, Integer quantity, String name, String image) {
         this.id = id;
         this.productId = productId;
@@ -21,7 +20,6 @@ public class CartItemDTO {
         this.image = image;
     }
 
-    // New constructor including price
     public CartItemDTO(Long id, Long productId, Integer quantity, String name, String image, BigDecimal price) {
         this.id = id;
         this.productId = productId;
