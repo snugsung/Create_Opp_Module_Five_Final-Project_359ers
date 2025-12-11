@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import HttpHelper from '../../utils/HttpHelper';
+import { api } from '../../utils/api';
+import { logNetworkError, createUserFriendlyError } from '../../utils/errorLogger'; 
 import { setSessionToken } from '../../utils/sessionStorageManager';
 import styles from './LoginModal.module.css';
 
@@ -30,19 +31,10 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
     setIsLoading(true);
 
     try {
-      const response = await HttpHelper('/login', 'POST', {
+      const data = await api.post('/login', {
         email,
         password
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        setError(errorData.message || 'Login failed. Please check your credentials.');
-        setIsLoading(false);
-        return;
-      }
-
-      const data = await response.json();
 
       if (data.token) {
         setSessionToken(data.token);
@@ -56,7 +48,8 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
         setIsLoading(false);
       }
     } catch (err) {
-      setError('An error occurred. Please try again.');
+      logNetworkError(err, 'LoginModal handleSubmit');
+      setError(createUserFriendlyError(err));
       setIsLoading(false);
     }
   };

@@ -16,15 +16,9 @@ export const logNetworkError = (error, context = '') => {
   
   console.error(`[${timestamp}] Network Error in ${context}:`, errorDetails);
   
-  // You could also send this to a logging service
-  // sendToErrorTrackingService(errorDetails);
-  
   return errorDetails;
 };
 
-/**
- * Creates a user-friendly error message with status code
- */
 export const createUserFriendlyError = (error) => {
   if (error.status !== undefined) {
     return `[Error ${error.status}] ${error.message || 'Something went wrong'}`;

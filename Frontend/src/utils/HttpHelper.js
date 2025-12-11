@@ -1,4 +1,3 @@
-// utils/HttpHelper.js
 import * as Constants from './constants';
 
 /**

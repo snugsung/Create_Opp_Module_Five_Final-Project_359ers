@@ -31,14 +31,7 @@ export const getErrorMessage = (error) => {
   return error.message || API_ERROR;
 };
 
-/**
- * @name HttpHelper
- * @description - Utility method for using fetch in a convenient manner
- * @param {string} route address to ping
- * @param {string} method http method
- * @param {Object} payload object to send
- * @return {Promise} - Promise from the fetch call
- */
+// Export HttpHelper as default
 export default async function HttpHelper(route, method, payload) {
   console.log(`params at HttpHelper: ${JSON.stringify(payload)}`)
 
@@ -80,4 +73,3 @@ export const CATEGORY_IMAGES = {
   Boxing: "/images/mens-boxing2.webp",
   Weightlifting: "/images/weightlifting-mens2.webp",
 };
-

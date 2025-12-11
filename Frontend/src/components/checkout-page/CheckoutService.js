@@ -1,5 +1,5 @@
-import HttpHelper from '../../utils/HttpHelper';
-import * as Constants from '../../utils/constants';
+import { api } from '../../utils/api'; 
+import { logNetworkError } from '../../utils/errorLogger'; 
 
 /**
  *
@@ -9,16 +9,15 @@ import * as Constants from '../../utils/constants';
  * @returns payment confirmation response
  */
 export default async function makePurchase(products, deliveryAddress, billingAddress, creditCard) {
-  await HttpHelper(Constants.PURCHASE_ENDPOINT, 'POST', {
-    products,
-    deliveryAddress,
-    billingAddress,
-    creditCard
-  })
-    .then((response) => response.json())
-    .catch(() => {
-      /* eslint-disable no-console */
-      console.log('Failed to purchase');
-      /* eslint-enable no-console */
+  try {
+    await api.post('/purchases', {
+      products,
+      deliveryAddress,
+      billingAddress,
+      creditCard
     });
+  } catch (error) {
+    logNetworkError(error, 'makePurchase');
+    throw error; 
+  }
 }
