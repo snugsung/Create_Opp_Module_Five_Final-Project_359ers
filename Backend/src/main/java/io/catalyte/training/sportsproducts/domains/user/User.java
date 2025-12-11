@@ -23,6 +23,9 @@ public class User {
   String role;
   String firstName;
   String lastName;
+  String address;
+  String phoneNumber;
+  String profileImage;
 
   public User() {}
 
@@ -101,6 +104,30 @@ public class User {
     this.lastName = lastName;
   }
 
+  public String getAddress() {
+    return address;
+  }
+
+  public void setAddress(String address) {
+    this.address = address;
+  }
+
+  public String getPhoneNumber() {
+    return phoneNumber;
+  }
+
+  public void setPhoneNumber(String phoneNumber) {
+    this.phoneNumber = phoneNumber;
+  }
+
+  public String getProfileImage() {
+    return profileImage;
+  }
+
+  public void setProfileImage(String profileImage) {
+    this.profileImage = profileImage;
+  }
+
   @Override
   public String toString() {
     return "User{" +
@@ -110,6 +137,9 @@ public class User {
         ", role='" + role + '\'' +
         ", firstName='" + firstName + '\'' +
         ", lastName='" + lastName + '\'' +
+        ", address='" + address + '\'' +
+            ", phoneNumber='" + phoneNumber + '\'' +
+            ", profileImage='" + profileImage + '\'' +
         '}';
   }
 }
