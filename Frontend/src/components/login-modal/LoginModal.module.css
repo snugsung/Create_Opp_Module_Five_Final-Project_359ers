@@ -166,3 +166,11 @@
   cursor: pointer;
   transition: opacity 0.2s;
 }
+
+.fieldError {
+  color: red;
+}
+
+.error {
+  color: red;
+}
