@@ -1,6 +1,6 @@
 import { useCart } from "../../context/CartContext";
 import OrderItem from './OrderItem';
-import { getSubtotal, getSalesTax, getTotal } from './ReviewOrderWidgetService';
+import { getSubtotal, getSalesTax, getTotal, getTaxRate } from './ReviewOrderWidgetService';
 import styles from './ReviewOrderWidget.module.css';
 
 /**
@@ -8,7 +8,7 @@ import styles from './ReviewOrderWidget.module.css';
  * @description Displays order items and subtotal
  * @return component
  */
-const ReviewOrderWidget = () => {
+const ReviewOrderWidget = ({ deliveryState }) => {
   const {
     cartItems
   } = useCart();
@@ -42,10 +42,10 @@ const ReviewOrderWidget = () => {
       </div>
       <div className={styles.subtotal}>
         <div>
-          <p>Sales Tax (4.5%)</p>
+          <p>Sales Tax ({getTaxRate(deliveryState)}%)</p>
         </div>
         <div className={styles.price}>
-          <p>{getSalesTax(cartItems)}</p>
+          <p>{getSalesTax(cartItems, deliveryState)}</p>
         </div>
       </div>
       <hr />
@@ -54,7 +54,7 @@ const ReviewOrderWidget = () => {
           <p><strong>Total</strong></p>
         </div>
         <div className={styles.price}>
-          <p><strong>{getTotal(cartItems)}</strong></p>
+          <p><strong>{getTotal(cartItems, deliveryState)}</strong></p>
         </div>
       </div>
     </>
