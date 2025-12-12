@@ -50,7 +50,10 @@ public class UserController {
     user.setLastName(request.getLastName());
     user.setEmail(request.getEmail());
 
-    user.setAddress(request.getAddress());
+    user.setStreet(request.getStreet());
+    user.setCity(request.getCity());
+    user.setState(request.getState());
+    user.setZipcode(request.getZipcode());
     user.setPhoneNumber(request.getPhoneNumber());
     user.setProfileImage(request.getProfileImage());
 
