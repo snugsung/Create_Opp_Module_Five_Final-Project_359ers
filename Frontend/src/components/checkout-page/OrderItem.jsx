@@ -8,11 +8,15 @@ import { toPrice } from './ReviewOrderWidgetService';
  * @return component
  */
 const OrderItem = ({
-  price, title, description, quantity
+  price, title, description, quantity, image
 }) => (
   <div className={styles.orderItem}>
     <div className={styles.image}>
-      IMAGE HERE
+      <img
+        src={image || '/images/default-product.png'}
+        alt={title}
+        className={styles.productImage}
+      />
     </div>
     <div className={styles.item}>
       <p className={styles.itemTitle}>{title}</p>

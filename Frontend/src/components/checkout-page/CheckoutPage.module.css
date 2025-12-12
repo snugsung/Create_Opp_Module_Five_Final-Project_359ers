@@ -1,41 +1,57 @@
 .checkoutContainer {
-  display:grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas:
-    "order    delivery    payment"
-    "order    delivery    summary"
-    "order    delivery    payNow";
-  gap: 1em 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  max-width: 800px;
+  margin: 2em auto;
   padding: 0 2em;
-  margin: 2em 0;
 }
 
 .delivery {
-  grid-area: delivery;
+  order: 2;
 }
 
 .order {
-  grid-area: order;
+  order: 1;
 }
 
 .payment {
-  grid-area: payment;
+  order: 3;
 }
 
 .payNow {
-  grid-area: payNow;
-  display:grid;
+  order: 4;
+  display: flex;
+  justify-content: center;
 }
 
 .payButton {
-  background: #666666;
+  background: linear-gradient(135deg, #435C9C, #8CA3D4);
   border-radius: 20px;
   color: #EEEEEE;
   cursor: pointer;
-  font-weight: 600px;
+  font-weight: 600;
   height: 3em;
-  justify-self: center;
   width: 75%;
+  max-width: 400px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.payButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(67, 92, 156, 0.3);
+}
+
+.payButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.payButton:disabled:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .step {

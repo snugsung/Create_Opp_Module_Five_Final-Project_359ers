@@ -17,9 +17,10 @@ const FormItemDropdown = ({
         <select
           className={styles.input}
           id={id}
-          onBlur={onChange}
+          onChange={onChange}
           value={value}
         >
+          <option value="">Select {label}</option>
           {options.map((optionText) => (
             <option
               value={optionText}

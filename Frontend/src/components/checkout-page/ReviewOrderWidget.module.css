@@ -3,6 +3,11 @@
   grid-template-columns: 1fr 1fr;
 }
 
+.total {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 .price {
   justify-self: end;
 }
