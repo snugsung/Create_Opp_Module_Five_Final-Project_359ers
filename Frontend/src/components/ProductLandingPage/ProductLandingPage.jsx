@@ -241,262 +241,276 @@ const ProductLandingPage = () => {
       {/* Main content - full width */}
       <main className={styles.landingMain}>
         <div className={styles.productHero}>
-          {/* Large image section */}
-          <div className={styles.imageWrapper}>
-            <img
-              src={imageSrc}
-              alt={product.name}
-              className={styles.heroImage}
-              onError={(e) => {
-                e.target.src = Constants.PLACEHOLDER_IMAGE;
-              }}
-            />
+          <div>
+            {/* Large image section */}
+            <div className={styles.imageWrapper}>
+              <img
+                src={imageSrc}
+                alt={product.name}
+                className={styles.heroImage}
+                onError={(e) => {
+                  e.target.src = Constants.PLACEHOLDER_IMAGE;
+                }}
+              />
 
-            {/* Color selection on image overlay */}
+              {/* Color selection on image overlay */}
+              {colorOptions.length > 0 && (
+                <div className={styles.imageColorSelector}>
+                  <div className={styles.colorSelectorTitle}>Select Color</div>
+                  <div className={styles.colorSelectorOptions}>
+                    {colorOptions.map((color, index) => (
+                      <button
+                        key={index}
+                        className={`${styles.colorSelectorButton} ${
+                          selectedColor === color.code ? styles.selected : ""
+                        }`}
+                        onClick={() => setSelectedColor(color.code)}
+                        style={{ backgroundColor: color.code }}
+                        title={`${color.label}: ${color.name}`}
+                      >
+                        {selectedColor === color.code && (
+                          <span className={styles.checkmark}>✓</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Action buttons placed below image */}
+            <div className={styles.imageActionButtons}>
+              <div className={styles.primaryActions}>
+                <button
+                  className={styles.addToCartButton}
+                  onClick={handleAddToCart}
+                >
+                  <span className={styles.buttonIcon}>🛒</span>
+                  Add to Cart • ${price.toFixed(2)}
+                </button>
+                <button
+                  className={styles.buyNowButton}
+                  onClick={handleAddToCart}
+                >
+                  Buy Now
+                </button>
+              </div>
+
+              <div className={styles.secondaryActions}>
+                <button
+                  className={`${styles.wishlistButton} ${
+                    isWishlisted ? styles.active : ""
+                  }`}
+                  onClick={(e) => handleWishlistClick(product, e)}
+                >
+                  <span className={styles.buttonIcon}>
+                    {isWishlisted ? "⭐" : "☆"}
+                  </span>
+                  {isWishlisted ? "Saved" : "Wishlist"}
+                </button>
+                <button
+                  className={`${styles.favoriteButton} ${
+                    isFavorite ? styles.active : ""
+                  }`}
+                  onClick={toggleFavorite}
+                >
+                  <span className={styles.buttonIcon}>
+                    {isFavorite ? "❤️" : "🤍"}
+                  </span>
+                  {isFavorite ? "Favorited" : "Favorite"}
+                </button>
+                <button className={styles.shareButton}>
+                  <span className={styles.buttonIcon}>↗️</span>
+                  Share
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Product details panel */}
+          <div className={styles.productDetailsPanel}>
+            <div className={styles.productHeader}>
+              <div className={styles.productBadges}>
+                <span className={styles.departmentBadge}>
+                  {product.department}
+                </span>
+                <span className={styles.typeBadge}>{product.type}</span>
+              </div>
+              <h1 className={styles.productTitle}>{product.name}</h1>
+              <div className={styles.productRating}>
+                <span className={styles.stars}>★★★★☆</span>
+                <span className={styles.reviewCount}>(24 reviews)</span>
+              </div>
+            </div>
+
+            {/* Price section - made smaller */}
+            <div className={styles.priceSection}>
+              <div className={styles.priceDisplay}>
+                <span className={styles.price}>${price.toFixed(2)}</span>
+                <span className={styles.priceNote}>
+                  Free Shipping • 30-Day Returns
+                </span>
+              </div>
+              {product.releaseDate && (
+                <div className={styles.releaseInfo}>
+                  <span className={styles.releaseLabel}>New Release:</span>
+                  <span className={styles.releaseDate}>
+                    {new Date(product.releaseDate).toLocaleDateString("en-US", {
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Color selection (alternative) - made smaller */}
             {colorOptions.length > 0 && (
-              <div className={styles.imageColorSelector}>
-                <div className={styles.colorSelectorTitle}>Select Color</div>
-                <div className={styles.colorSelectorOptions}>
+              <div className={styles.colorSection}>
+                <h3 className={styles.sectionTitle}>
+                  Color:{" "}
+                  <span className={styles.selectedColorName}>
+                    {getColorLabel(selectedColor)}
+                  </span>
+                </h3>
+                <div className={styles.colorOptionsGrid}>
                   {colorOptions.map((color, index) => (
-                    <button
+                    <div
                       key={index}
-                      className={`${styles.colorSelectorButton} ${
-                        selectedColor === color.code ? styles.selected : ""
+                      className={`${styles.colorOptionCard} ${
+                        selectedColor === color.code ? styles.active : ""
                       }`}
                       onClick={() => setSelectedColor(color.code)}
-                      style={{ backgroundColor: color.code }}
-                      title={`${color.label}: ${color.name}`}
                     >
-                      {selectedColor === color.code && (
-                        <span className={styles.checkmark}>✓</span>
-                      )}
-                    </button>
+                      <div
+                        className={styles.colorOptionSwatch}
+                        style={{ backgroundColor: color.code }}
+                      />
+                      <div className={styles.colorOptionInfo}>
+                        <div className={styles.colorOptionName}>
+                          {color.name}
+                        </div>
+                        <div className={styles.colorOptionLabel}>
+                          {color.label}
+                        </div>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
             )}
-          </div>
 
-          {/* Action buttons placed below image */}
-          <div className={styles.imageActionButtons}>
-            <div className={styles.primaryActions}>
-              <button
-                className={styles.addToCartButton}
-                onClick={handleAddToCart}
-              >
-                <span className={styles.buttonIcon}>🛒</span>
-                Add to Cart • ${price.toFixed(2)}
-              </button>
-              <button className={styles.buyNowButton} onClick={handleAddToCart}>
-                Buy Now
-              </button>
-            </div>
+            {/* Product description */}
+            <div className={styles.descriptionSection}>
+              <h3 className={styles.sectionTitle}>Description</h3>
+              <p className={styles.shortDescription}>{product.description}</p>
+              <p className={styles.longDescription}>{longDescription}</p>
 
-            <div className={styles.secondaryActions}>
-              <button
-                className={`${styles.wishlistButton} ${
-                  isWishlisted ? styles.active : ""
-                }`}
-                onClick={(e) => handleWishlistClick(product, e)}
-              >
-                <span className={styles.buttonIcon}>
-                  {isWishlisted ? "⭐" : "☆"}
-                </span>
-                {isWishlisted ? "Saved" : "Wishlist"}
-              </button>
-              <button
-                className={`${styles.favoriteButton} ${
-                  isFavorite ? styles.active : ""
-                }`}
-                onClick={toggleFavorite}
-              >
-                <span className={styles.buttonIcon}>
-                  {isFavorite ? "❤️" : "🤍"}
-                </span>
-                {isFavorite ? "Favorited" : "Favorite"}
-              </button>
-              <button className={styles.shareButton}>
-                <span className={styles.buttonIcon}>↗️</span>
-                Share
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Product details panel */}
-        <div className={styles.productDetailsPanel}>
-          <div className={styles.productHeader}>
-            <div className={styles.productBadges}>
-              <span className={styles.departmentBadge}>
-                {product.department}
-              </span>
-              <span className={styles.typeBadge}>{product.type}</span>
-            </div>
-            <h1 className={styles.productTitle}>{product.name}</h1>
-            <div className={styles.productRating}>
-              <span className={styles.stars}>★★★★☆</span>
-              <span className={styles.reviewCount}>(24 reviews)</span>
-            </div>
-          </div>
-
-          {/* Price section - made smaller */}
-          <div className={styles.priceSection}>
-            <div className={styles.priceDisplay}>
-              <span className={styles.price}>${price.toFixed(2)}</span>
-              <span className={styles.priceNote}>
-                Free Shipping • 30-Day Returns
-              </span>
-            </div>
-            {product.releaseDate && (
-              <div className={styles.releaseInfo}>
-                <span className={styles.releaseLabel}>New Release:</span>
-                <span className={styles.releaseDate}>
-                  {new Date(product.releaseDate).toLocaleDateString("en-US", {
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </span>
+              <div className={styles.featuresGrid}>
+                <div className={styles.feature}>
+                  <span className={styles.featureIcon}>✓</span>
+                  <span className={styles.featureText}>Premium Materials</span>
+                </div>
+                <div className={styles.feature}>
+                  <span className={styles.featureIcon}>✓</span>
+                  <span className={styles.featureText}>
+                    Enhanced Performance
+                  </span>
+                </div>
+                <div className={styles.feature}>
+                  <span className={styles.featureIcon}>✓</span>
+                  <span className={styles.featureText}>
+                    Durable Construction
+                  </span>
+                </div>
+                <div className={styles.feature}>
+                  <span className={styles.featureIcon}>✓</span>
+                  <span className={styles.featureText}>Comfort Fit</span>
+                </div>
               </div>
-            )}
-          </div>
+            </div>
 
-          {/* Color selection (alternative) - made smaller */}
-          {colorOptions.length > 0 && (
-            <div className={styles.colorSection}>
-              <h3 className={styles.sectionTitle}>
-                Color:{" "}
-                <span className={styles.selectedColorName}>
-                  {getColorLabel(selectedColor)}
-                </span>
-              </h3>
-              <div className={styles.colorOptionsGrid}>
-                {colorOptions.map((color, index) => (
-                  <div
-                    key={index}
-                    className={`${styles.colorOptionCard} ${
-                      selectedColor === color.code ? styles.active : ""
-                    }`}
-                    onClick={() => setSelectedColor(color.code)}
-                  >
-                    <div
-                      className={styles.colorOptionSwatch}
-                      style={{ backgroundColor: color.code }}
-                    />
-                    <div className={styles.colorOptionInfo}>
-                      <div className={styles.colorOptionName}>{color.name}</div>
-                      <div className={styles.colorOptionLabel}>
-                        {color.label}
-                      </div>
-                    </div>
+            {/* Specifications */}
+            <div className={styles.specifications}>
+              <h3 className={styles.sectionTitle}>Specifications</h3>
+              <div className={styles.specsGrid}>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>Category</span>
+                  <span className={styles.specValue}>{product.category}</span>
+                </div>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>Type</span>
+                  <span className={styles.specValue}>{product.type}</span>
+                </div>
+                <div className={styles.specItem}>
+                  <span className={styles.specLabel}>Department</span>
+                  <span className={styles.specValue}>{product.department}</span>
+                </div>
+                {product.styleNumber && (
+                  <div className={styles.specItem}>
+                    <span className={styles.specLabel}>Style Number</span>
+                    <span className={styles.specValue}>
+                      {product.styleNumber}
+                    </span>
                   </div>
-                ))}
+                )}
+                {product.globalProductCode && (
+                  <div className={styles.specItem}>
+                    <span className={styles.specLabel}>Product Code</span>
+                    <span className={styles.specValue}>
+                      {product.globalProductCode}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
-          )}
 
-          {/* Product description */}
-          <div className={styles.descriptionSection}>
-            <h3 className={styles.sectionTitle}>Description</h3>
-            <p className={styles.shortDescription}>{product.description}</p>
-            <p className={styles.longDescription}>{longDescription}</p>
+            {/* Action buttons - fixed at bottom on mobile */}
+            <div className={styles.actionSection}>
+              <div className={styles.primaryActions}>
+                <button
+                  className={styles.addToCartButton}
+                  onClick={handleAddToCart}
+                >
+                  <span className={styles.buttonIcon}>🛒</span>
+                  Add to Cart • ${price.toFixed(2)}
+                </button>
+                <button
+                  className={styles.buyNowButton}
+                  onClick={handleAddToCart}
+                >
+                  Buy Now
+                </button>
+              </div>
 
-            <div className={styles.featuresGrid}>
-              <div className={styles.feature}>
-                <span className={styles.featureIcon}>✓</span>
-                <span className={styles.featureText}>Premium Materials</span>
-              </div>
-              <div className={styles.feature}>
-                <span className={styles.featureIcon}>✓</span>
-                <span className={styles.featureText}>Enhanced Performance</span>
-              </div>
-              <div className={styles.feature}>
-                <span className={styles.featureIcon}>✓</span>
-                <span className={styles.featureText}>Durable Construction</span>
-              </div>
-              <div className={styles.feature}>
-                <span className={styles.featureIcon}>✓</span>
-                <span className={styles.featureText}>Comfort Fit</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Specifications */}
-          <div className={styles.specifications}>
-            <h3 className={styles.sectionTitle}>Specifications</h3>
-            <div className={styles.specsGrid}>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Category</span>
-                <span className={styles.specValue}>{product.category}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Type</span>
-                <span className={styles.specValue}>{product.type}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Department</span>
-                <span className={styles.specValue}>{product.department}</span>
-              </div>
-              {product.styleNumber && (
-                <div className={styles.specItem}>
-                  <span className={styles.specLabel}>Style Number</span>
-                  <span className={styles.specValue}>
-                    {product.styleNumber}
+              <div className={styles.secondaryActions}>
+                <button
+                  className={`${styles.wishlistButton} ${
+                    isWishlisted ? styles.active : ""
+                  }`}
+                  onClick={(e) => handleWishlistClick(product, e)}
+                >
+                  <span className={styles.buttonIcon}>
+                    {isWishlisted ? "⭐" : "☆"}
                   </span>
-                </div>
-              )}
-              {product.globalProductCode && (
-                <div className={styles.specItem}>
-                  <span className={styles.specLabel}>Product Code</span>
-                  <span className={styles.specValue}>
-                    {product.globalProductCode}
+                  {isWishlisted ? "Saved" : "Wishlist"}
+                </button>
+                <button
+                  className={`${styles.favoriteButton} ${
+                    isFavorite ? styles.active : ""
+                  }`}
+                  onClick={toggleFavorite}
+                >
+                  <span className={styles.buttonIcon}>
+                    {isFavorite ? "❤️" : "🤍"}
                   </span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Action buttons - fixed at bottom on mobile */}
-          <div className={styles.actionSection}>
-            <div className={styles.primaryActions}>
-              <button
-                className={styles.addToCartButton}
-                onClick={handleAddToCart}
-              >
-                <span className={styles.buttonIcon}>🛒</span>
-                Add to Cart • ${price.toFixed(2)}
-              </button>
-              <button className={styles.buyNowButton} onClick={handleAddToCart}>
-                Buy Now
-              </button>
-            </div>
-
-            <div className={styles.secondaryActions}>
-              <button
-                className={`${styles.wishlistButton} ${
-                  isWishlisted ? styles.active : ""
-                }`}
-                onClick={(e) => handleWishlistClick(product, e)}
-              >
-                <span className={styles.buttonIcon}>
-                  {isWishlisted ? "⭐" : "☆"}
-                </span>
-                {isWishlisted ? "Saved" : "Wishlist"}
-              </button>
-              <button
-                className={`${styles.favoriteButton} ${
-                  isFavorite ? styles.active : ""
-                }`}
-                onClick={toggleFavorite}
-              >
-                <span className={styles.buttonIcon}>
-                  {isFavorite ? "❤️" : "🤍"}
-                </span>
-                {isFavorite ? "Favorited" : "Favorite"}
-              </button>
-              <button className={styles.shareButton}>
-                <span className={styles.buttonIcon}>↗️</span>
-                Share
-              </button>
+                  {isFavorite ? "Favorited" : "Favorite"}
+                </button>
+                <button className={styles.shareButton}>
+                  <span className={styles.buttonIcon}>↗️</span>
+                  Share
+                </button>
+              </div>
             </div>
           </div>
         </div>
