@@ -118,6 +118,7 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
           email,
           password,
         });
+        const data = await response.json();
 
         if (data.token) {
           setSessionToken(data.token);
