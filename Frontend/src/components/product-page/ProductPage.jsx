@@ -26,8 +26,7 @@ const ProductPage = () => {
 
   // Detect which sidebar mode to use
   const isSearchPage = !demographic;
-  const isPetsPage =
-    demographic && demographic.toLowerCase() === "pets";
+  const isPetsPage = demographic && demographic.toLowerCase() === "pets";
 
   let sidebarMode;
   if (isSearchPage) {
@@ -38,11 +37,17 @@ const ProductPage = () => {
     sidebarMode = "sports";
   }
 
+
   // When demographic changes, reset to first page and clear any API error
   useEffect(() => {
     setCurrentPage(1);
     setApiError(false);
   }, [demographic]);
+
+  useEffect(() => {
+  setSelectedCategories([]);
+}, [demographic]);
+
 
   // When filters change, reset pagination back to page 1
   useEffect(() => {
@@ -91,9 +96,7 @@ const ProductPage = () => {
 
   // Slice out only the products for the current page
   const pagedProducts =
-    totalElements === 0
-      ? []
-      : filteredProducts.slice(startIndex - 1, endIndex);
+    totalElements === 0 ? [] : filteredProducts.slice(startIndex - 1, endIndex);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
@@ -151,9 +154,7 @@ const ProductPage = () => {
           </p>
         )}
 
-        {demographic && (
-          <h1 className="ms-5 mt-2 fs-4">Search results</h1>
-        )}
+        {demographic && <h1 className="ms-5 mt-2 fs-4">Search results</h1>}
 
         {totalElements > 0 && (
           <p className={`${styles.summary} ms-5`}>
@@ -170,10 +171,7 @@ const ProductPage = () => {
         </div>
 
         {totalElements > PRODUCTS_PER_PAGE && (
-          <nav
-            className={styles.pagination}
-            aria-label="Product pagination"
-          >
+          <nav className={styles.pagination} aria-label="Product pagination">
             <button
               type="button"
               className={styles.pageButton}
