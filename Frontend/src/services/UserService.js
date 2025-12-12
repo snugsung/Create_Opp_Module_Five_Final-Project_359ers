@@ -1,6 +1,6 @@
-import HttpHelper from '../utils/HttpHelper';
-import * as Constants from '../utils/constants';
-import { getSessionTokenContent } from '../utils/sessionStorageManager';
+import HttpHelper from "../utils/HttpHelper";
+import * as Constants from "../utils/constants";
+import { getSessionTokenContent } from "../utils/sessionStorageManager";
 
 /**
  * Gets the current authenticated user's email from the JWT token
@@ -14,7 +14,7 @@ export const getCurrentUserEmail = () => {
       return decoded.sub; // JWT standard: 'sub' (subject) contains the email
     }
   } catch (error) {
-    console.error('Error getting user email from token:', error);
+    console.error("Error getting user email from token:", error);
   }
   return null;
 };
@@ -26,15 +26,18 @@ export const getCurrentUserEmail = () => {
  */
 export const getUserByEmail = async (email) => {
   try {
-    const response = await HttpHelper(`/users/${email}`, 'GET');
+    const response = await HttpHelper(`/users/${email}`, "GET", null);
 
     if (!response.ok) {
       throw new Error(`Failed to fetch user: ${response.status}`);
     }
 
-    return await response.json();
+    const userData = await response.json();
+    console.log("--- USER PROFILE DATA RECIEVED: ===", userData);
+
+    return userData;
   } catch (error) {
-    console.error('Error fetching user data:', error);
+    console.error("Error fetching user data:", error);
     throw error;
   }
 };
@@ -46,7 +49,7 @@ export const getUserByEmail = async (email) => {
 export const getCurrentUser = async () => {
   const email = getCurrentUserEmail();
   if (!email) {
-    throw new Error('No authenticated user found');
+    throw new Error("No authenticated user found");
   }
 
   return await getUserByEmail(email);

@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import styles from './CheckoutPage.module.css';
-import ReviewOrderWidget from './ReviewOrderWidget';
-import DeliveryAddress from './forms/DeliveryAddress';
-import BillingDetails from './forms/BillingDetails';
-import makePurchase from './CheckoutService';
-import Toast from '../elements/Toast';
-import { getCurrentUser } from '../../services/UserService';
+import styles from "./CheckoutPage.module.css";
+import ReviewOrderWidget from "./ReviewOrderWidget";
+import DeliveryAddress from "./forms/DeliveryAddress";
+import BillingDetails from "./forms/BillingDetails";
+import makePurchase from "./CheckoutService";
+import Toast from "../elements/Toast";
+import { getCurrentUser } from "../../services/UserService";
 
 /**
  * @name CheckoutPage
@@ -23,7 +23,7 @@ const CheckoutPage = () => {
   const [checked, setChecked] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
+  const [toastMessage, setToastMessage] = useState("");
   const [validationErrors, setValidationErrors] = useState({});
 
   const onBillingChange = (e) => {
@@ -41,17 +41,17 @@ const CheckoutPage = () => {
   // Redirect if cart is empty
   useEffect(() => {
     if (cartItems.length === 0) {
-      navigate('/cart');
+      navigate("/cart");
     }
   }, [cartItems, navigate]);
 
   // Check if user is logged in
   useEffect(() => {
-    const token = sessionStorage.getItem('token');
+    const token = sessionStorage.getItem("token");
     if (!token) {
-      setToastMessage('Please log in to complete checkout.');
+      setToastMessage("Please log in to complete checkout.");
       setShowToast(true);
-      setTimeout(() => navigate('/'), 2000);
+      setTimeout(() => navigate("/"), 2000);
     }
   }, [navigate]);
 
@@ -62,20 +62,26 @@ const CheckoutPage = () => {
         const userData = await getCurrentUser();
 
         // Pre-populate delivery address with user's name
-        setDeliveryData(prev => ({
+        setDeliveryData((prev) => ({
           ...prev,
-          firstName: userData.firstName || '',
-          lastName: userData.lastName || ''
+          firstName: userData.firstName || "",
+          lastName: userData.lastName || "",
+          street: userData.address || "",
+          street2: "",
+          city: "",
+          state: "",
+          zip: "",
         }));
 
         // Pre-populate billing email
-        setBillingData(prev => ({
+        setBillingData((prev) => ({
           ...prev,
-          email: userData.email || ''
+          email: userData.email || "",
+          phone: userData.phoneNumber || "",
         }));
       } catch (error) {
         // Silently fail - user can still fill out the form manually
-        console.error('Failed to fetch user data:', error);
+        console.error("Failed to fetch user data:", error);
       }
     };
 
@@ -86,61 +92,69 @@ const CheckoutPage = () => {
     const errors = {};
 
     // Delivery Address Validation
-    if (!deliveryData.firstName?.trim()) errors.firstName = 'First name is required';
-    if (!deliveryData.lastName?.trim()) errors.lastName = 'Last name is required';
-    if (!deliveryData.street?.trim()) errors.street = 'Street address is required';
-    if (!deliveryData.city?.trim()) errors.city = 'City is required';
-    if (!deliveryData.state) errors.state = 'State is required';
+    if (!deliveryData.firstName?.trim())
+      errors.firstName = "First name is required";
+    if (!deliveryData.lastName?.trim())
+      errors.lastName = "Last name is required";
+    if (!deliveryData.street?.trim())
+      errors.street = "Street address is required";
+    if (!deliveryData.city?.trim()) errors.city = "City is required";
+    if (!deliveryData.state) errors.state = "State is required";
     if (!deliveryData.zip?.trim()) {
-      errors.zip = 'Zip code is required';
+      errors.zip = "Zip code is required";
     } else if (!/^\d{5}$/.test(deliveryData.zip.trim())) {
-      errors.zip = 'Zip code must be 5 digits';
+      errors.zip = "Zip code must be 5 digits";
     }
 
     // Billing Details Validation
     if (!billingData.email?.trim()) {
-      errors.email = 'Email is required';
+      errors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(billingData.email)) {
-      errors.email = 'Invalid email format';
+      errors.email = "Invalid email format";
     }
 
     if (!billingData.phone?.trim()) {
-      errors.phone = 'Phone is required';
+      errors.phone = "Phone is required";
     } else if (!/^\d{3}-\d{3}-\d{4}$/.test(billingData.phone.trim())) {
-      errors.phone = 'Phone must be in format: XXX-XXX-XXXX';
+      errors.phone = "Phone must be in format: XXX-XXX-XXXX";
     }
 
     if (!billingData.creditCard?.trim()) {
-      errors.creditCard = 'Credit card is required';
-    } else if (!/^\d{16}$/.test(billingData.creditCard.trim().replace(/\s/g, ''))) {
-      errors.creditCard = 'Credit card must be 16 digits';
+      errors.creditCard = "Credit card is required";
+    } else if (
+      !/^\d{16}$/.test(billingData.creditCard.trim().replace(/\s/g, ""))
+    ) {
+      errors.creditCard = "Credit card must be 16 digits";
     }
 
     if (!billingData.cvv?.trim()) {
-      errors.cvv = 'CVV is required';
+      errors.cvv = "CVV is required";
     } else if (!/^\d{3,4}$/.test(billingData.cvv.trim())) {
-      errors.cvv = 'CVV must be 3 or 4 digits';
+      errors.cvv = "CVV must be 3 or 4 digits";
     }
 
     if (!billingData.expiration?.trim()) {
-      errors.expiration = 'Expiration date is required';
+      errors.expiration = "Expiration date is required";
     } else if (!/^\d{2}\/\d{2}$/.test(billingData.expiration.trim())) {
-      errors.expiration = 'Expiration must be in format: MM/YY';
+      errors.expiration = "Expiration must be in format: MM/YY";
     }
 
     if (!billingData.cardholder?.trim()) {
-      errors.cardholder = 'Cardholder name is required';
+      errors.cardholder = "Cardholder name is required";
     }
 
     // Billing Address Validation (if not using same as delivery)
     if (!checked) {
-      if (!billingData.billingStreet?.trim()) errors.billingStreet = 'Billing street is required';
-      if (!billingData.billingCity?.trim()) errors.billingCity = 'Billing city is required';
-      if (!billingData.billingState) errors.billingState = 'Billing state is required';
+      if (!billingData.billingStreet?.trim())
+        errors.billingStreet = "Billing street is required";
+      if (!billingData.billingCity?.trim())
+        errors.billingCity = "Billing city is required";
+      if (!billingData.billingState)
+        errors.billingState = "Billing state is required";
       if (!billingData.billingZip?.trim()) {
-        errors.billingZip = 'Billing zip is required';
+        errors.billingZip = "Billing zip is required";
       } else if (!/^\d{5}$/.test(billingData.billingZip.trim())) {
-        errors.billingZip = 'Billing zip must be 5 digits';
+        errors.billingZip = "Billing zip must be 5 digits";
       }
     }
 
@@ -151,14 +165,14 @@ const CheckoutPage = () => {
   const handlePay = async () => {
     // Check if cart is empty
     if (!cartItems || cartItems.length === 0) {
-      setToastMessage('Your cart is empty. Please add items before checkout.');
+      setToastMessage("Your cart is empty. Please add items before checkout.");
       setShowToast(true);
       return;
     }
 
     // Validate form
     if (!validateForm()) {
-      setToastMessage('Please fix the errors in the form before submitting.');
+      setToastMessage("Please fix the errors in the form before submitting.");
       setShowToast(true);
       return;
     }
@@ -166,19 +180,19 @@ const CheckoutPage = () => {
     setIsLoading(true);
 
     try {
-      const productData = cartItems.map(item => ({
+      const productData = cartItems.map((item) => ({
         id: item.productId ?? item.id,
-        quantity: item.quantity
+        quantity: item.quantity,
       }));
 
       const deliveryAddress = {
         firstName: deliveryData.firstName.trim(),
         lastName: deliveryData.lastName.trim(),
         street: deliveryData.street.trim(),
-        street2: deliveryData.street2?.trim() || '',
+        street2: deliveryData.street2?.trim() || "",
         city: deliveryData.city.trim(),
         state: deliveryData.state,
-        zip: deliveryData.zip.trim()
+        zip: deliveryData.zip.trim(),
       };
 
       const billingAddress = {};
@@ -190,7 +204,7 @@ const CheckoutPage = () => {
         billingAddress.zip = deliveryAddress.zip;
       } else {
         billingAddress.street = billingData.billingStreet.trim();
-        billingAddress.street2 = billingData.billingStreet2?.trim() || '';
+        billingAddress.street2 = billingData.billingStreet2?.trim() || "";
         billingAddress.city = billingData.billingCity.trim();
         billingAddress.state = billingData.billingState;
         billingAddress.zip = billingData.billingZip.trim();
@@ -199,22 +213,27 @@ const CheckoutPage = () => {
       billingAddress.phone = billingData.phone.trim();
 
       const creditCard = {
-        cardNumber: billingData.creditCard.trim().replace(/\s/g, ''),
+        cardNumber: billingData.creditCard.trim().replace(/\s/g, ""),
         cvv: billingData.cvv.trim(),
         expiration: billingData.expiration.trim(),
-        cardholder: billingData.cardholder.trim()
+        cardholder: billingData.cardholder.trim(),
       };
 
-      await makePurchase(productData, deliveryAddress, billingAddress, creditCard);
+      await makePurchase(
+        productData,
+        deliveryAddress,
+        billingAddress,
+        creditCard
+      );
 
       // Clear cart after successful purchase
       clearCart();
 
       // Navigate to confirmation page
-      navigate('/confirmation');
+      navigate("/confirmation");
     } catch (error) {
-      console.error('Purchase failed:', error);
-      setToastMessage('Failed to complete purchase. Please try again.');
+      console.error("Purchase failed:", error);
+      setToastMessage("Failed to complete purchase. Please try again.");
       setShowToast(true);
     } finally {
       setIsLoading(false);
@@ -263,7 +282,7 @@ const CheckoutPage = () => {
       </div>
       <div className={styles.payNow}>
         <button
-          onClick={() => navigate('/cart')}
+          onClick={() => navigate("/cart")}
           type="button"
           className={styles.cancelButton}
           disabled={isLoading}
@@ -276,7 +295,7 @@ const CheckoutPage = () => {
           className={styles.payButton}
           disabled={isLoading}
         >
-          {isLoading ? 'Processing...' : 'Complete Purchase'}
+          {isLoading ? "Processing..." : "Complete Purchase"}
         </button>
       </div>
     </div>
