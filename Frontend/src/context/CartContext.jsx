@@ -106,7 +106,7 @@ export const CartProvider = ({ children }) => {
       console.error("Failed to reload cart:", err);
       setError("Failed to load cart");
     }
-  }, [BASE_URL]);
+  }, []);
 
   const updateCartItemQuantity = useCallback(
     async (cartItemId, newQty) => {
