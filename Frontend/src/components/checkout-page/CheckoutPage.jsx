@@ -263,6 +263,14 @@ const CheckoutPage = () => {
       </div>
       <div className={styles.payNow}>
         <button
+          onClick={() => navigate('/cart')}
+          type="button"
+          className={styles.cancelButton}
+          disabled={isLoading}
+        >
+          Cancel
+        </button>
+        <button
           onClick={handlePay}
           type="button"
           className={styles.payButton}
