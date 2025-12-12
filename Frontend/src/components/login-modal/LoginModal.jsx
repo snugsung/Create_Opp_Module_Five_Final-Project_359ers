@@ -20,7 +20,10 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [address, setAddress] = useState("");
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const [stateValue, setStateValue] = useState("");
+  const [zipcode, setZipcode] = useState("");
   const [phone, setPhone] = useState("");
   const [profileImage, setProfileImage] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -39,7 +42,10 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
     setFirstName("");
     setLastName("");
     setConfirmPassword("");
-    setAddress("");
+    setStreet("");
+    setCity("");
+    setStateValue("");
+    setZipcode("");
     setPhone("");
     setProfileImage("");
     setError("");
@@ -86,8 +92,19 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
       errors.confirmPassword = "Passwords do not match.";
     }
 
-    if (!address.trim()) {
-      errors.address = "Address is required.";
+    if (!street.trim()) {
+      errors.street = "Street is required.";
+    }
+    if (!city.trim()) {
+      errors.city = "City is required.";
+    }
+    if (!stateValue.trim()) {
+      errors.state = "State is required.";
+    }
+    if (!zipcode.trim()) {
+      errors.zipcode = "Zip code is required.";
+    } else if (!/^\d{5}$/.test(zipcode)) {
+      errors.zipcode = "Zip code must be 5 digits.";
     }
 
     if (!phone.trim()) {
@@ -149,7 +166,10 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
         lastName,
         email,
         password,
-        address,
+        street,
+        city,
+        state: stateValue,
+        zipcode,
         phoneNumber: phone,
         profileImage,
       });
@@ -321,21 +341,133 @@ const LoginModal = ({ onClose, onLoginSuccess }) => {
                     </div>
 
                     <div className={styles.formGroup}>
-                      <label htmlFor='address' className={styles.label}>
-                        Address
+                      <label htmlFor='street' className={styles.label}>
+                        Street
                       </label>
                       <input
                         type="text"
                         className={styles.input}
-                        id='address'
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
+                        id='street'
+                        value={street}
+                        onChange={(e) => setStreet(e.target.value)}
                         disabled={isLoading}
                         required
                       />
-                      {fieldErrors.address && (
+                      {fieldErrors.street && (
                         <div className={styles.fieldError}>
-                          {fieldErrors.address}
+                          {fieldErrors.street}
+                        </div>  
+                      )}  
+                    </div>
+
+                      <div className={styles.formGroup}>
+                      <label htmlFor='city' className={styles.label}>
+                        City
+                      </label>
+                      <input
+                        type="text"
+                        className={styles.input}
+                        id='city'
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        disabled={isLoading}
+                        required
+                      />
+                      {fieldErrors.city && (
+                        <div className={styles.fieldError}>
+                          {fieldErrors.city}
+                        </div>  
+                      )}  
+                    </div>
+
+                      <div className={styles.formGroup}>
+                      <label htmlFor='state' className={styles.label}>
+                        State
+                      </label>
+                      <select
+                        className={styles.input}
+                        id='state'
+                        value={stateValue}
+                        onChange={(e) => setStateValue(e.target.value)}
+                        disabled={isLoading}
+                        required
+                      >
+                        <option value="">Select a state</option>
+                      <option value="AL">Alabama</option>
+	<option value="AK">Alaska</option>
+	<option value="AZ">Arizona</option>
+	<option value="AR">Arkansas</option>
+	<option value="CA">California</option>
+	<option value="CO">Colorado</option>
+	<option value="CT">Connecticut</option>
+	<option value="DE">Delaware</option>
+	<option value="DC">District Of Columbia</option>
+	<option value="FL">Florida</option>
+	<option value="GA">Georgia</option>
+	<option value="HI">Hawaii</option>
+	<option value="ID">Idaho</option>
+	<option value="IL">Illinois</option>
+	<option value="IN">Indiana</option>
+	<option value="IA">Iowa</option>
+	<option value="KS">Kansas</option>
+	<option value="KY">Kentucky</option>
+	<option value="LA">Louisiana</option>
+	<option value="ME">Maine</option>
+	<option value="MD">Maryland</option>
+	<option value="MA">Massachusetts</option>
+	<option value="MI">Michigan</option>
+	<option value="MN">Minnesota</option>
+	<option value="MS">Mississippi</option>
+	<option value="MO">Missouri</option>
+	<option value="MT">Montana</option>
+	<option value="NE">Nebraska</option>
+	<option value="NV">Nevada</option>
+	<option value="NH">New Hampshire</option>
+	<option value="NJ">New Jersey</option>
+	<option value="NM">New Mexico</option>
+	<option value="NY">New York</option>
+	<option value="NC">North Carolina</option>
+	<option value="ND">North Dakota</option>
+	<option value="OH">Ohio</option>
+	<option value="OK">Oklahoma</option>
+	<option value="OR">Oregon</option>
+	<option value="PA">Pennsylvania</option>
+	<option value="RI">Rhode Island</option>
+	<option value="SC">South Carolina</option>
+	<option value="SD">South Dakota</option>
+	<option value="TN">Tennessee</option>
+	<option value="TX">Texas</option>
+	<option value="UT">Utah</option>
+	<option value="VT">Vermont</option>
+	<option value="VA">Virginia</option>
+	<option value="WA">Washington</option>
+	<option value="WV">West Virginia</option>
+	<option value="WI">Wisconsin</option>
+	<option value="WY">Wyoming</option>
+</select>
+                      {fieldErrors.state && (
+                        <div className={styles.fieldError}>
+                          {fieldErrors.state}
+                        </div>  
+                      )}  
+                    </div>
+
+                      <div className={styles.formGroup}>
+                      <label htmlFor='zipcode' className={styles.label}>
+                        Zip Code
+                      </label>
+                      <input
+                        type="text"
+                        className={styles.input}
+                        id='zipcode'
+                        value={zipcode}
+                        onChange={(e) => setZipcode(e.target.value)}
+                        disabled={isLoading}
+                        required
+                      />
+                      {fieldErrors.zipcode && (
+                        <div className={styles.fieldError}>
+                          {fieldErrors.zipcode}
                         </div>  
                       )}  
                     </div>
