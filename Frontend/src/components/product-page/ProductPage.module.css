@@ -1,8 +1,7 @@
 .app {
   display: grid;
-  grid-gap: 15px;
-  grid-template-columns: repeat(5, auto);
-  justify-content: space-evenly;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
   margin: 20px;
 }
 
@@ -99,8 +98,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  line-clamp: 3;         
-  -webkit-line-clamp: 3;  
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 
@@ -116,14 +115,17 @@
 
 /* Outer container for the page layout (content + pagination) */
 .page {
-  min-height: calc(100vh - 200px);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  align-items: start;
 }
 
 /* Main content area that grows to fill space above pagination */
 .content {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Summary text for the current result range (e.g. "Showing 21–40 of 87") */
@@ -148,10 +150,10 @@
 
 /* Styles for the main Previous/Next pagination buttons */
 .pageButton {
-  display: inline-flex;           
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 110px;                
+  min-width: 110px;
   border: none;
   border-radius: 999px;
   padding: 0.5rem 1.25rem;

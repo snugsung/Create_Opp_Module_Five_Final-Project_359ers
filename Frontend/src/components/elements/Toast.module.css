@@ -1,23 +1,26 @@
 .toast {
   position: absolute;
-  bottom: 60px;
-  right: 0;
-  
-
-  background-color: #435C9C; 
-  color: #F8F3E3;           
-  
+  background-color: #435C9C;
+  color: #F8F3E3;
   padding: 8px 12px;
   border-radius: 6px;
-
   font-size: 13px;
   font-weight: 500;
-
   box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-  z-index: 999;
-
-  opacity: 0;
   animation: fade 2s ease forwards;
+  z-index: 9999;
+}
+
+
+.card-inline {
+  bottom: 70px;
+  right: 30px;
+}
+
+
+.modal-inline {
+  bottom: 60px;
+ 
 }
 
 @keyframes fade {

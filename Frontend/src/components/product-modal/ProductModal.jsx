@@ -231,6 +231,7 @@ const ProductModal = ({ product, onClose }) => {
                 show={showToast}
                 message="Added to cart!"
                 onClose={() => setShowToast(false)}
+                 variant="modal-inline"
               />
             </div>
           </div>

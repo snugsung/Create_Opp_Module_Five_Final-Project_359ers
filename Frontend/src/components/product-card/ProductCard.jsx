@@ -18,13 +18,42 @@ import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
 import LoginModal from "../login-modal/LoginModal";
 import "./ProductCard.css";
+import Toast from "../elements/Toast";
+
+const buildSubheader = (product) => {
+  const category = product.category?.trim() || "";
+  const type = product.type?.trim() || "";
+
+  if (!category && !type) {
+    return "";
+  }
+
+  if (!category) {
+    return type;
+  }
+
+  if (!type) {
+    return category;
+  }
+
+  const typeLower = type.toLowerCase();
+  const categoryLower = category.toLowerCase();
+
+  if (typeLower.includes(categoryLower)) {
+    return type;
+  }
+
+  return `${category} ${type}`;
+};
 
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const isLoggedIn = !!sessionStorage.getItem("token");
+  const [showToast, setShowToast] = useState(false);
 
+  const { addToCart } = useCart();
   const { addToWishlist } = useWishlist();
   const handleFavorite = (event) => {
     if (event) {
@@ -35,6 +64,7 @@ const ProductCard = ({ product, showPrice = true }) => {
       setShowLoginModal(true);
       return;
     }
+
     addToWishlist({
       id: product.id,
       productId: product.id,
@@ -46,13 +76,10 @@ const ProductCard = ({ product, showPrice = true }) => {
     });
   };
 
-  const getDepartmentLetter = (department) => {
-    return department?.charAt(0)?.toUpperCase() || "U";
-  };
+  const getDepartmentLetter = (department) =>
+    department?.charAt(0)?.toUpperCase() || "U";
 
   const departmentLetter = getDepartmentLetter(product.department);
-
-  const { addToCart } = useCart();
 
   const onAdd = (event) => {
     if (event) {
@@ -63,7 +90,9 @@ const ProductCard = ({ product, showPrice = true }) => {
       setShowLoginModal(true);
       return;
     }
+
     addToCart(product.id, 1);
+    setShowToast(true);
   };
 
   const handleHeaderClick = () => {
@@ -78,7 +107,7 @@ const ProductCard = ({ product, showPrice = true }) => {
     navigate(`/product/${product.id}`);
   };
 
-  const handleQuickView = (event) => {
+  const handleView = (event) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -118,7 +147,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </IconButton>
               }
               title={product.name}
-              subheader={`${product.department} ${product.category} ${product.type}`}
+              subheader={buildSubheader(product)}
             />
           </div>
 
@@ -126,28 +155,39 @@ const ProductCard = ({ product, showPrice = true }) => {
             <CardMedia
               component="img"
               src={product.image || Constants.PLACEHOLDER_IMAGE}
-              alt={product.category}
+              alt={product.category || product.name}
               className="product-card-img"
             />
           </div>
 
           <div className="clickable-content" onClick={handleContentClick}>
             <CardContent>
-              <Typography variant="body2" color="textSecondary" component="p">
-                {product.description}
-              </Typography>
-              <br />
-              {showPrice && (
-                <Typography variant="body2" color="textSecondary" component="p">
-                  Price: ${product.price || 79.99}
+              <div className="product-card-content">
+                <Typography
+                  variant="body2"
+                  color="textSecondary"
+                  component="p"
+                  className="product-description"
+                >
+                  {product.description}
                 </Typography>
-              )}
+
+                {showPrice && (
+                  <Typography
+                    variant="body2"
+                    component="p"
+                    className="product-price"
+                  >
+                    Price: ${product.price || 79.99}
+                  </Typography>
+                )}
+              </div>
             </CardContent>
           </div>
 
           <CardActions className="new-products-footer" disableSpacing>
-            <button className="quick-view-button" onClick={handleQuickView}>
-              Quick View
+            <button className="view-button" onClick={handleView}>
+              View
             </button>
 
             <IconButton
@@ -161,6 +201,7 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <FavoriteIcon />
             </IconButton>
+
             <IconButton
               aria-label="share"
               className="share-icon"
@@ -171,6 +212,7 @@ const ProductCard = ({ product, showPrice = true }) => {
             >
               <ShareIcon />
             </IconButton>
+
             <IconButton
               aria-label="add to shopping cart"
               className="cart-icon"
@@ -180,6 +222,13 @@ const ProductCard = ({ product, showPrice = true }) => {
             </IconButton>
           </CardActions>
         </Card>
+
+        <Toast
+          show={showToast}
+          message="Added to cart!"
+          onClose={() => setShowToast(false)}
+          variant="card-inline"
+        />
       </div>
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
