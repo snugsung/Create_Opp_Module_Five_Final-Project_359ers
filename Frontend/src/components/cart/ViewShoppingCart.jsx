@@ -1,6 +1,7 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ViewShoppingCart = () => {
   const navigate = useNavigate();
