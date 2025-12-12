@@ -109,6 +109,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  transform: translateX(-45px);
 }
 
 .heroImage {
@@ -118,11 +119,17 @@
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
+.imageColumn {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
 
 .imageColorSelector {
   position: absolute;
   bottom: 1rem;
-  left: 1rem;
+  left: calc(3rem + 15px);
   background: rgba(255, 255, 255, 0.95);
   padding: 1rem 1.5rem;
   border-radius: 12px;
@@ -195,6 +202,7 @@
   display: flex;
   gap: 1rem;
 }
+
 
 .productDetailsPanel {
   padding: 3rem;

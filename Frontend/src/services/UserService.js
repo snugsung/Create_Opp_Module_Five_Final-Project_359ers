@@ -33,11 +33,9 @@ export const getUserByEmail = async (email) => {
     }
 
     const userData = await response.json();
-    console.log("--- USER PROFILE DATA RECIEVED: ===", userData);
 
     return userData;
   } catch (error) {
-    console.error("Error fetching user data:", error);
     throw error;
   }
 };

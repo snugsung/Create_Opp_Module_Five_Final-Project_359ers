@@ -241,88 +241,92 @@ const ProductLandingPage = () => {
       {/* Main content - full width */}
       <main className={styles.landingMain}>
         <div className={styles.productHero}>
-          <div>
-            {/* Large image section */}
-            <div className={styles.imageWrapper}>
-              <img
-                src={imageSrc}
-                alt={product.name}
-                className={styles.heroImage}
-                onError={(e) => {
-                  e.target.src = Constants.PLACEHOLDER_IMAGE;
-                }}
-              />
+          <div className={styles.imageColumn}>
+            <div>
+              {/* Large image section */}
+              <div className={styles.imageWrapper}>
+                <img
+                  src={imageSrc}
+                  alt={product.name}
+                  className={styles.heroImage}
+                  onError={(e) => {
+                    e.target.src = Constants.PLACEHOLDER_IMAGE;
+                  }}
+                />
 
-              {/* Color selection on image overlay */}
-              {colorOptions.length > 0 && (
-                <div className={styles.imageColorSelector}>
-                  <div className={styles.colorSelectorTitle}>Select Color</div>
-                  <div className={styles.colorSelectorOptions}>
-                    {colorOptions.map((color, index) => (
-                      <button
-                        key={index}
-                        className={`${styles.colorSelectorButton} ${
-                          selectedColor === color.code ? styles.selected : ""
-                        }`}
-                        onClick={() => setSelectedColor(color.code)}
-                        style={{ backgroundColor: color.code }}
-                        title={`${color.label}: ${color.name}`}
-                      >
-                        {selectedColor === color.code && (
-                          <span className={styles.checkmark}>✓</span>
-                        )}
-                      </button>
-                    ))}
+                {/* Color selection on image overlay */}
+                {colorOptions.length > 0 && (
+                  <div className={styles.imageColorSelector}>
+                    <div className={styles.colorSelectorTitle}>
+                      Select Color
+                    </div>
+                    <div className={styles.colorSelectorOptions}>
+                      {colorOptions.map((color, index) => (
+                        <button
+                          key={index}
+                          className={`${styles.colorSelectorButton} ${
+                            selectedColor === color.code ? styles.selected : ""
+                          }`}
+                          onClick={() => setSelectedColor(color.code)}
+                          style={{ backgroundColor: color.code }}
+                          title={`${color.label}: ${color.name}`}
+                        >
+                          {selectedColor === color.code && (
+                            <span className={styles.checkmark}>✓</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-
-            {/* Action buttons placed below image */}
-            <div className={styles.imageActionButtons}>
-              <div className={styles.primaryActions}>
-                <button
-                  className={styles.addToCartButton}
-                  onClick={handleAddToCart}
-                >
-                  <span className={styles.buttonIcon}>🛒</span>
-                  Add to Cart • ${price.toFixed(2)}
-                </button>
-                <button
-                  className={styles.buyNowButton}
-                  onClick={handleAddToCart}
-                >
-                  Buy Now
-                </button>
+                )}
               </div>
 
-              <div className={styles.secondaryActions}>
-                <button
-                  className={`${styles.wishlistButton} ${
-                    isWishlisted ? styles.active : ""
-                  }`}
-                  onClick={(e) => handleWishlistClick(product, e)}
-                >
-                  <span className={styles.buttonIcon}>
-                    {isWishlisted ? "⭐" : "☆"}
-                  </span>
-                  {isWishlisted ? "Saved" : "Wishlist"}
-                </button>
-                <button
-                  className={`${styles.favoriteButton} ${
-                    isFavorite ? styles.active : ""
-                  }`}
-                  onClick={toggleFavorite}
-                >
-                  <span className={styles.buttonIcon}>
-                    {isFavorite ? "❤️" : "🤍"}
-                  </span>
-                  {isFavorite ? "Favorited" : "Favorite"}
-                </button>
-                <button className={styles.shareButton}>
-                  <span className={styles.buttonIcon}>↗️</span>
-                  Share
-                </button>
+              {/* Action buttons placed below image */}
+              <div className={styles.imageActionButtons}>
+                <div className={styles.primaryActions}>
+                  <button
+                    className={styles.addToCartButton}
+                    onClick={handleAddToCart}
+                  >
+                    <span className={styles.buttonIcon}>🛒</span>
+                    Add to Cart • ${price.toFixed(2)}
+                  </button>
+                  <button
+                    className={styles.buyNowButton}
+                    onClick={handleAddToCart}
+                  >
+                    Buy Now
+                  </button>
+                </div>
+
+                <div className={styles.secondaryActions}>
+                  <button
+                    className={`${styles.wishlistButton} ${
+                      isWishlisted ? styles.active : ""
+                    }`}
+                    onClick={(e) => handleWishlistClick(product, e)}
+                  >
+                    <span className={styles.buttonIcon}>
+                      {isWishlisted ? "⭐" : "☆"}
+                    </span>
+                    {isWishlisted ? "Saved" : "Wishlist"}
+                  </button>
+                  <button
+                    className={`${styles.favoriteButton} ${
+                      isFavorite ? styles.active : ""
+                    }`}
+                    onClick={toggleFavorite}
+                  >
+                    <span className={styles.buttonIcon}>
+                      {isFavorite ? "❤️" : "🤍"}
+                    </span>
+                    {isFavorite ? "Favorited" : "Favorite"}
+                  </button>
+                  <button className={styles.shareButton}>
+                    <span className={styles.buttonIcon}>↗️</span>
+                    Share
+                  </button>
+                </div>
               </div>
             </div>
           </div>
