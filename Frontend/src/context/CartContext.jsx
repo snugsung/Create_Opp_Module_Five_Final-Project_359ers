@@ -93,25 +93,32 @@ export const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  const reloadCartFromServer = useCallback(async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/cart`, {
+        method: "GET",
+        headers: authHeaders(),
+      });
+      if (!res.ok) throw new Error("Unable to load cart");
+      const data = await res.json();
+      setCartItems(data || []);
+    } catch (err) {
+      console.error("Failed to reload cart:", err);
+      setError("Failed to load cart");
+    }
+  }, [BASE_URL]);
+
   const updateCartItemQuantity = useCallback(
     async (cartItemId, newQty) => {
-      if (!hasToken()) {
-        setError("You must be logged in to modify your cart.");
-        return;
-      }
-
       if (newQty <= 0) {
         return removeFromCart(cartItemId);
       }
 
       try {
-        await api.patch(`/api/cart/items/${String(cartItemId)}`, {});
-
-        setCartItems((prev) =>
-          prev.map((item) =>
-            item.id === cartItemId ? { ...item, quantity: newQty } : item
-          )
-        );
+        await api.patch(`/api/cart/items/${String(cartItemId)}`, {
+          quantity: newQty,
+        });
+        reloadCartFromServer();
       } catch (err) {
         logNetworkError(err, "CartContext updateCartItemQuantity");
         setError(createUserFriendlyError(err));
@@ -132,6 +139,7 @@ export const CartProvider = ({ children }) => {
         updateCartItemQuantity,
         removeFromCart,
         clearCart,
+        reloadCartFromServer,
       }}
     >
       {children}
