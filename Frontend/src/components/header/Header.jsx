@@ -6,10 +6,13 @@ import SearchIcon from "./SearchIcon";
 import WishlistIcon from "./WishlistIcon";
 import CartIcon from "./CartIcon";
 import LoginIcon from "./LoginIcon";
-import LoginModal from '../login-modal/LoginModal';
-import { getSessionTokenContent, clearSessionToken } from '../../utils/sessionStorageManager';
+import LoginModal from "../login-modal/LoginModal";
+import {
+  getSessionTokenContent,
+  clearSessionToken,
+} from "../../utils/sessionStorageManager";
 import { useCart } from "../../context/CartContext";
-
+import { useLoginModal } from "../login-modal/LoginModalContext";
 
 /**
  * @name Header
@@ -18,11 +21,13 @@ import { useCart } from "../../context/CartContext";
  */
 const Header = () => {
   const navigate = useNavigate();
-   const { cartCount } = useCart();
+  const { showLoginModal, showLogin, hideLogin, loginModalMsg } =
+    useLoginModal();
+  const { cartCount } = useCart();
   const [apiError] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
+  const [userFirstName, setUserFirstName] = useState(null);
 
   // Check for existing token on component mount
   useEffect(() => {
@@ -33,8 +38,9 @@ const Header = () => {
         if (decoded.sub) {
           setIsLoggedIn(true);
           setUserEmail(decoded.sub);
+          setUserFirstName(decoded.firstName || null);
         }
-      } catch (error) {
+      } catch {
         // Invalid token, clear it
         clearSessionToken();
       }
@@ -47,7 +53,7 @@ const Header = () => {
       const decoded = JSON.parse(tokenContent);
       setIsLoggedIn(true);
       setUserEmail(decoded.sub);
-      navigate('/');
+      setUserFirstName(decoded.firstName || null);
     }
   };
 
@@ -55,6 +61,15 @@ const Header = () => {
     clearSessionToken();
     setIsLoggedIn(false);
     setUserEmail(null);
+    setUserFirstName(null);
+  };
+
+  const handleCartClick = () => {
+    navigate("/cart");
+  };
+
+  const handleWishlistClick = () => {
+    navigate("/wishlist");
   };
 
   return (
@@ -93,15 +108,15 @@ const Header = () => {
               <UserEmail
                 className="p-1"
                 isLoggedIn={isLoggedIn}
-                userEmail={userEmail}
+                userEmail={userFirstName || userEmail}
               />
               <SearchIcon />
-              <WishlistIcon />
-              <CartIcon cartCount={cartCount} />
+              <WishlistIcon onClick={handleWishlistClick} />
+              <CartIcon cartCount={cartCount} onClick={handleCartClick} />
               <LoginIcon
                 isLoggedIn={isLoggedIn}
-                userEmail={userEmail}
-                onLoginClick={() => setShowLoginModal(true)}
+                userEmail={userFirstName || userEmail}
+                onLoginClick={() => showLogin("Please log in.")}
                 onLogoutClick={handleLogout}
               />
             </div>
@@ -112,8 +127,9 @@ const Header = () => {
       </nav>
       {showLoginModal && (
         <LoginModal
-          onClose={() => setShowLoginModal(false)}
+          onClose={hideLogin}
           onLoginSuccess={handleLoginSuccess}
+          message={loginModalMsg}
         />
       )}
     </>

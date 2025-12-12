@@ -1,0 +1,44 @@
+/* Sidebar container */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  color: black;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 1.5rem;
+}
+
+/* Section titles */
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #435c9c;
+}
+
+/* Category item */
+.item {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  color: #435c9c;
+  cursor: pointer;
+}
+
+/* Checkbox color */
+.item input[type="checkbox"] {
+  accent-color: #435c9c;
+}
+
+/* Hover effect */
+.item:hover {
+  color: #c9a227;
+}
+
+.item:hover input[type="checkbox"] {
+  accent-color: #c9a227;
+}

@@ -1,3 +1,12 @@
+.CartHeader {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family: inherit;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
 .CartTable tbody tr {
   height: auto;
   vertical-align: top; 
@@ -21,9 +30,8 @@ input[type="number"] {
   font-size: 0.9rem;
 }
 
-
-.CartImage {
-  width: 80px;
+.EmtpyCartImg {
+  width: 100px;
   height: auto;
   max-height: 120px;
   object-fit: cover;
@@ -52,8 +60,13 @@ input[type="number"] {
   margin-top: 2rem;
   text-align: center;
   font-size: 1.5rem;
+  font-weight: bold;
   color: #435C9C; 
 }
+.EmptyMessage p {
+  color: #435C9C;
+}
+
 
 .EmptyMessage img {
   max-width: 200px;

@@ -8,6 +8,8 @@ credentials:
 products:
   number: 1000
   load: true
+  pets:
+    number: 250
 
 logging:
   level:

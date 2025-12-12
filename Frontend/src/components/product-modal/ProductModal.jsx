@@ -4,6 +4,7 @@ import * as Constants from "../../utils/constants";
 import styles from "./ProductModal.module.css";
 import AddToCartButton from "../add-to-cart/AddToCartButton";
 import { useCart } from "../../context/CartContext";
+import LoginModal from "../login-modal/LoginModal";
 
 /**
  * ProductModal Component
@@ -25,11 +26,18 @@ const ProductModal = ({ product, onClose }) => {
    *
    * @param {number|string} id - Product ID to add to cart
    */
-  const handleAdd = (product) => {
-  addToCart(product.id, 1);
-  setShowToast(true);
-};
 
+  const isLoggedIn = !!sessionStorage.getItem("token");
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
+  const handleAdd = (product) => {
+    if (!isLoggedIn) {
+      setShowLoginModal(true);
+      return;
+    }
+    addToCart(product.id, 1);
+    setShowToast(true);
+  };
 
   // Disable body scroll while the modal is open
   useEffect(() => {
@@ -223,11 +231,15 @@ const ProductModal = ({ product, onClose }) => {
                 show={showToast}
                 message="Added to cart!"
                 onClose={() => setShowToast(false)}
+                 variant="modal-inline"
               />
             </div>
           </div>
         </div>
       </div>
+      {showLoginModal && (
+        <LoginModal onClose={() => setShowLoginModal(false)} />
+      )}
     </>
   );
 };

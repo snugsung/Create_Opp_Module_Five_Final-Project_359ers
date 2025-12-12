@@ -5,17 +5,12 @@ import {
   useState,
   useCallback,
 } from "react";
+import { api } from "../utils/api";
+import { logNetworkError, createUserFriendlyError } from "../utils/errorLogger";
 
 const CartContext = createContext(null);
 
-const BASE_URL = "http://localhost:8085";
-
-const authHeaders = () => {
-  const token = sessionStorage.getItem("token");
-  return token
-    ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
-    : { "Content-Type": "application/json" };
-};
+const hasToken = () => !!sessionStorage.getItem("token");
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
@@ -24,8 +19,6 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const hasToken = () => !!sessionStorage.getItem("token");
-
   useEffect(() => {
     const initCart = async () => {
       setLoading(true);
@@ -33,21 +26,14 @@ export const CartProvider = ({ children }) => {
 
       try {
         if (hasToken()) {
-          const res = await fetch(`${BASE_URL}/api/cart`, {
-            method: "GET",
-            headers: authHeaders(),
-          });
-
-          if (!res.ok) throw new Error("Unable to load cart");
-
-          const data = await res.json();
+          const data = await api.get("/api/cart");
           setCartItems(data || []);
         } else {
           setCartItems([]);
         }
       } catch (err) {
-        console.error(err);
-        setError("Failed to load cart");
+        logNetworkError(err, "CartContext initCart");
+        setError(createUserFriendlyError(err));
       } finally {
         setLoading(false);
       }
@@ -65,15 +51,10 @@ export const CartProvider = ({ children }) => {
     }
 
     try {
-      const res = await fetch(`${BASE_URL}/api/cart/items`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ productId, quantity: qty }),
+      const serverItem = await api.post("/api/cart/items", {
+        productId,
+        quantity: qty,
       });
-
-      if (!res.ok) throw new Error("Unable to add item to cart");
-
-      const serverItem = await res.json();
 
       setCartItems((prev) => {
         const existing = prev.find(
@@ -87,39 +68,8 @@ export const CartProvider = ({ children }) => {
         return [...prev, serverItem];
       });
     } catch (err) {
-      console.error(err);
-      setError("Failed to add item");
-    }
-  }, []);
-
-  const updateCartItemQuantity = useCallback(async (cartItemId, newQty) => {
-    if (!hasToken()) {
-      setError("You must be logged in to modify your cart.");
-      return;
-    }
-
-    if (newQty <= 0) {
-      return removeFromCart(cartItemId);
-    }
-
-    try {
-      const res = await fetch(`${BASE_URL}/api/cart/items/${cartItemId}`, {
-        method: "PATCH",
-        headers: authHeaders(),
-        body: JSON.stringify({ quantity: newQty }),
-      });
-
-      if (!res.ok && res.status !== 204)
-        throw new Error("Unable to update item");
-
-      setCartItems((prev) =>
-        prev.map((item) =>
-          item.id === cartItemId ? { ...item, quantity: newQty } : item
-        )
-      );
-    } catch (err) {
-      console.error(err);
-      setError("Failed to update item");
+      logNetworkError(err, "CartContext addToCart");
+      setError(createUserFriendlyError(err));
     }
   }, []);
 
@@ -130,15 +80,12 @@ export const CartProvider = ({ children }) => {
     }
 
     try {
-      await fetch(`${BASE_URL}/api/cart/items/${cartItemId}`, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
+      await api.delete(`/api/cart/items/${cartItemId}`);
 
       setCartItems((prev) => prev.filter((item) => item.id !== cartItemId));
     } catch (err) {
-      console.error(err);
-      setError("Failed to remove item");
+      logNetworkError(err, "CartContext removeFromCart");
+      setError(createUserFriendlyError(err));
     }
   }, []);
 
@@ -146,10 +93,45 @@ export const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  const reloadCartFromServer = useCallback(async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/cart`, {
+        method: "GET",
+        headers: authHeaders(),
+      });
+      if (!res.ok) throw new Error("Unable to load cart");
+      const data = await res.json();
+      setCartItems(data || []);
+    } catch (err) {
+      console.error("Failed to reload cart:", err);
+      setError("Failed to load cart");
+    }
+  }, []);
+
+  const updateCartItemQuantity = useCallback(
+    async (cartItemId, newQty) => {
+      if (newQty <= 0) {
+        return removeFromCart(cartItemId);
+      }
+
+      try {
+        await api.patch(`/api/cart/items/${String(cartItemId)}`, {
+          quantity: newQty,
+        });
+        reloadCartFromServer();
+      } catch (err) {
+        logNetworkError(err, "CartContext updateCartItemQuantity");
+        setError(createUserFriendlyError(err));
+      }
+    },
+    [removeFromCart, setCartItems, setError]
+  );
+
   return (
     <CartContext.Provider
       value={{
         cartItems,
+        setCartItems,
         cartCount,
         loading,
         error,
@@ -157,10 +139,10 @@ export const CartProvider = ({ children }) => {
         updateCartItemQuantity,
         removeFromCart,
         clearCart,
+        reloadCartFromServer,
       }}
     >
-      {" "}
-      {children}{" "}
+      {children}
     </CartContext.Provider>
   );
 };
