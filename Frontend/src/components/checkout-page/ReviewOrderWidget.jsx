@@ -1,6 +1,6 @@
 import { useCart } from "../../context/CartContext";
 import OrderItem from './OrderItem';
-import { getSubtotal } from './ReviewOrderWidgetService';
+import { getSubtotal, getSalesTax, getTotal } from './ReviewOrderWidgetService';
 import styles from './ReviewOrderWidget.module.css';
 
 /**
@@ -10,7 +10,7 @@ import styles from './ReviewOrderWidget.module.css';
  */
 const ReviewOrderWidget = () => {
   const {
-     cartItems
+    cartItems
   } = useCart();
   return (
     <>
@@ -26,6 +26,8 @@ const ReviewOrderWidget = () => {
             title={title}
             description={desc}
             quantity={item.quantity}
+            image={item.image}
+            className={styles.orderItem}
           />
         );
       })}
@@ -36,6 +38,23 @@ const ReviewOrderWidget = () => {
         </div>
         <div className={styles.price}>
           <p>{getSubtotal(cartItems)}</p>
+        </div>
+      </div>
+      <div className={styles.subtotal}>
+        <div>
+          <p>Sales Tax (4.5%)</p>
+        </div>
+        <div className={styles.price}>
+          <p>{getSalesTax(cartItems)}</p>
+        </div>
+      </div>
+      <hr />
+      <div className={styles.total}>
+        <div>
+          <p><strong>Total</strong></p>
+        </div>
+        <div className={styles.price}>
+          <p><strong>{getTotal(cartItems)}</strong></p>
         </div>
       </div>
     </>

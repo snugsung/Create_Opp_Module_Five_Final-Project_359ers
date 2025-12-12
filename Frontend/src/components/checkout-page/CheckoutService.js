@@ -1,23 +1,41 @@
-import { api } from '../../utils/api'; 
-import { logNetworkError } from '../../utils/errorLogger'; 
+import { api } from "../../utils/api";
+import { logNetworkError } from "../../utils/errorLogger";
 
 /**
  *
- * @name makePayment
+ * @name makePurchase
  * @description sends a purchase request
- * @param {*} cartContents items to purchase
+ * @param {*} products items to purchase
+ * @param {*} deliveryAddress delivery address
+ * @param {*} billingAddress billing address
+ * @param {*} creditCard credit card information
  * @returns payment confirmation response
  */
-export default async function makePurchase(products, deliveryAddress, billingAddress, creditCard) {
+export default async function makePurchase(
+  products,
+  deliveryAddress,
+  billingAddress,
+  creditCard
+) {
   try {
-    await api.post('/purchases', {
+    const response = await HttpHelper(Constants.PURCHASE_ENDPOINT, "POST", {
       products,
       deliveryAddress,
       billingAddress,
-      creditCard
+      creditCard,
     });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Purchase failed: ${response.status} - ${errorText}`);
+    }
+
+    // Backend returns NO_CONTENT (204), no need to parse JSON
+    return { success: true };
   } catch (error) {
-    logNetworkError(error, 'makePurchase');
-    throw error; 
+    /* eslint-disable no-console */
+    console.error("Failed to purchase:", error);
+    /* eslint-enable no-console */
+    throw error; // Re-throw so CheckoutPage can handle it
   }
 }

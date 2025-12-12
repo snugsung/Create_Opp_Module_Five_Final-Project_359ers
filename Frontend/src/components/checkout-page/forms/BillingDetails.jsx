@@ -7,23 +7,22 @@ import styles from './DeliveryAddress.module.css';
  * @description Allows entry of Billing Details
  * @return component
  */
-const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
+const BillingDetails = ({ onChange, billingData, useShippingForBilling, errors = {} }) => {
   const usStates = ['Alabama', 'Alaska', 'American Samoa', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Federated States of Micronesia', 'Florida', 'Georgia', 'Guam', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Marshall Islands', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Northern Mariana Islands', 'Ohio', 'Oklahoma', 'Oregon', 'Palau', 'Pennsylvania', 'Puerto Rico', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virgin Island', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 
   return (
-
     <div className={styles.deliveryAddress}>
       {!useShippingForBilling && (
         <>
-
           <FormItem
             placeholder="e.g. 123 Sesame Street"
             type="text"
             id="billingStreet"
             label="Street"
             onChange={onChange}
-            value={billingData.billingStreet}
+            value={billingData.billingStreet || ''}
           />
+          {errors.billingStreet && <p className={styles.errorText}>{errors.billingStreet}</p>}
 
           <FormItem
             placeholder="e.g. Unit #1"
@@ -31,7 +30,7 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
             id="billingStreet2"
             label="Street 2 (Optional)"
             onChange={onChange}
-            value={billingData.billingStreet2}
+            value={billingData.billingStreet2 || ''}
           />
 
           <FormItem
@@ -39,16 +38,18 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
             id="billingCity"
             label="City"
             onChange={onChange}
-            value={billingData.billingCity}
+            value={billingData.billingCity || ''}
           />
+          {errors.billingCity && <p className={styles.errorText}>{errors.billingCity}</p>}
 
           <FormItemDropdown
             id="billingState"
             label="State"
             onChange={onChange}
-            value={billingData.billingState}
+            value={billingData.billingState || ''}
             options={usStates}
           />
+          {errors.billingState && <p className={styles.errorText}>{errors.billingState}</p>}
 
           <FormItem
             placeholder="e.g. 12345"
@@ -56,8 +57,9 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
             id="billingZip"
             label="Zip"
             onChange={onChange}
-            value={billingData.billingZip}
+            value={billingData.billingZip || ''}
           />
+          {errors.billingZip && <p className={styles.errorText}>{errors.billingZip}</p>}
         </>
       )}
       <FormItem
@@ -66,8 +68,9 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
         id="email"
         label="Email"
         onChange={onChange}
-        value={billingData.email}
+        value={billingData.email || ''}
       />
+      {errors.email && <p className={styles.errorText}>{errors.email}</p>}
 
       <FormItem
         placeholder="e.g. 555-555-5555"
@@ -75,8 +78,9 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
         id="phone"
         label="Phone"
         onChange={onChange}
-        value={billingData.phone}
+        value={billingData.phone || ''}
       />
+      {errors.phone && <p className={styles.errorText}>{errors.phone}</p>}
 
       <FormItem
         placeholder="e.g. 1234567812345678"
@@ -84,8 +88,9 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
         id="creditCard"
         label="Credit Card"
         onChange={onChange}
-        value={billingData.creditCard}
+        value={billingData.creditCard || ''}
       />
+      {errors.creditCard && <p className={styles.errorText}>{errors.creditCard}</p>}
 
       <FormItem
         placeholder="e.g. 555"
@@ -93,8 +98,9 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
         id="cvv"
         label="CVV"
         onChange={onChange}
-        value={billingData.cvv}
+        value={billingData.cvv || ''}
       />
+      {errors.cvv && <p className={styles.errorText}>{errors.cvv}</p>}
 
       <FormItem
         placeholder="e.g. 05/21"
@@ -102,18 +108,19 @@ const BillingDetails = ({ onChange, billingData, useShippingForBilling }) => {
         id="expiration"
         label="Expiration"
         onChange={onChange}
-        value={billingData.expiration}
+        value={billingData.expiration || ''}
       />
+      {errors.expiration && <p className={styles.errorText}>{errors.expiration}</p>}
 
       <FormItem
         type="text"
         id="cardholder"
         label="Cardholder Name"
         onChange={onChange}
-        value={billingData.cardholder}
+        value={billingData.cardholder || ''}
       />
+      {errors.cardholder && <p className={styles.errorText}>{errors.cardholder}</p>}
     </div>
-
   );
 };
 

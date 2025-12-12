@@ -1,8 +1,10 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ViewShoppingCart = () => {
+  const navigate = useNavigate();
   const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
   const isLoggedIn = !!sessionStorage.getItem("token");
 
@@ -135,6 +137,16 @@ const ViewShoppingCart = () => {
               </td>
               <td colSpan="2">
                 <strong>${getCartTotal().toFixed(2)}</strong>
+              </td>
+            </tr>
+            <tr>
+              <td colSpan="5" className="text-center">
+                <button
+                  className={styles.CheckoutButton}
+                  onClick={() => navigate("/checkout")}
+                >
+                  Proceed to Checkout
+                </button>
               </td>
             </tr>
           </tbody>
