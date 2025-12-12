@@ -58,6 +58,7 @@ public class AuthServiceImpl implements AuthService {
         JWT.create()
             .withIssuer(ISSUER)
             .withClaim(ROLES_ATTRIBUTE, user.getRole())
+                .withClaim("firstName", user.getFirstName())
             .withSubject(email)
             .withIssuedAt(new Date())
             .sign(algorithm);
