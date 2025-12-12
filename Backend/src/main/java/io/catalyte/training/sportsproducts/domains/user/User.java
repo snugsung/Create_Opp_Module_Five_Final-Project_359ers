@@ -23,7 +23,10 @@ public class User {
   String role;
   String firstName;
   String lastName;
-  String address;
+  String street;
+  String city;
+  String state;
+  String zipcode;
   String phoneNumber;
   String profileImage;
 
@@ -104,12 +107,37 @@ public class User {
     this.lastName = lastName;
   }
 
-  public String getAddress() {
-    return address;
+
+  public String getStreet() {
+    return street;
   }
 
-  public void setAddress(String address) {
-    this.address = address;
+  public void setStreet(String street) {
+    this.street = street;
+  }
+
+  public String getCity() {
+    return city;
+  }
+
+  public void setCity(String city) {
+    this.city = city;
+  }
+
+  public String getState() {
+    return state;
+  }
+
+  public void setState(String state) {
+    this.state = state;
+  }
+
+  public String getZipcode() {
+    return zipcode;
+  }
+
+  public void setZipcode(String zipcode) {
+    this.zipcode = zipcode;
   }
 
   public String getPhoneNumber() {
@@ -137,7 +165,10 @@ public class User {
         ", role='" + role + '\'' +
         ", firstName='" + firstName + '\'' +
         ", lastName='" + lastName + '\'' +
-        ", address='" + address + '\'' +
+        ", street='" + street + '\'' +
+            ", city='" + city + '\'' +
+            ", state='" + state + '\'' +
+            ", zipcode='" + zipcode + '\'' +
             ", phoneNumber='" + phoneNumber + '\'' +
             ", profileImage='" + profileImage + '\'' +
         '}';
