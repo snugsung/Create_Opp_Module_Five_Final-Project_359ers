@@ -231,7 +231,7 @@ const CheckoutPage = () => {
 
       <div className={`${styles.step} ${styles.order}`}>
         <h3 className={styles.title}>1. Review Order</h3>
-        <ReviewOrderWidget />
+        <ReviewOrderWidget deliveryState={deliveryData.state} />
       </div>
       <div className={`${styles.step} ${styles.delivery}`}>
         <h3 className={styles.title}>2. Delivery Address</h3>
