@@ -23,7 +23,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { showLoginModal, showLogin, hideLogin, loginModalMsg } =
     useLoginModal();
-  const { cartCount } = useCart();
+  const { cartCount, clearCart } = useCart();
   const [apiError] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
@@ -59,6 +59,7 @@ const Header = () => {
 
   const handleLogout = () => {
     clearSessionToken();
+    clearCart();
     setIsLoggedIn(false);
     setUserEmail(null);
     setUserFirstName(null);
