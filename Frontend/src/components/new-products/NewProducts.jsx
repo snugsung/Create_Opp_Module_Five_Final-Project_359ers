@@ -21,8 +21,13 @@ const NewProducts = () => {
 
         const allProducts = await response.json();
 
+        // Filter out Pets department so New Products shows only sports items
+        const sportsOnlyProducts = allProducts.filter(
+          (product) => product.department !== "Pets"
+        );
+
         // Sort newest first
-        const sortedProducts = [...allProducts].sort(
+        const sortedProducts = [...sportsOnlyProducts].sort(
           (a, b) => new Date(b.releaseDate) - new Date(a.releaseDate)
         );
 
@@ -60,11 +65,7 @@ const NewProducts = () => {
 
   // Error display
   if (apiError) {
-    return (
-      <div className={styles.error}>
-        {Constants.API_ERROR}
-      </div>
-    );
+    return <div className={styles.error}>{Constants.API_ERROR}</div>;
   }
 
   // Hide section if no products

@@ -1,6 +1,6 @@
 package io.catalyte.training.sportsproducts.domains.cart;
 
-import javax.persistence.criteria.CriteriaBuilder;
+import java.math.BigDecimal;
 
 public class CartItemDTO {
     private Long id;
@@ -8,7 +8,7 @@ public class CartItemDTO {
     private Integer quantity;
     private String name;
     private String image;
-
+    private BigDecimal price;
 
     public CartItemDTO() {}
 
@@ -17,7 +17,16 @@ public class CartItemDTO {
         this.productId = productId;
         this.quantity = quantity;
         this.name = name;
-        this.image= image;
+        this.image = image;
+    }
+
+    public CartItemDTO(Long id, Long productId, Integer quantity, String name, String image, BigDecimal price) {
+        this.id = id;
+        this.productId = productId;
+        this.quantity = quantity;
+        this.name = name;
+        this.image = image;
+        this.price = price;
     }
 
     public Long getId () {
@@ -38,5 +47,9 @@ public class CartItemDTO {
 
     public String getImage() {
         return image;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
     }
 }

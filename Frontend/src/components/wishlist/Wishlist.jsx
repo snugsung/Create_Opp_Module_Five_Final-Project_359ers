@@ -5,6 +5,7 @@ import { useCart } from "../../context/CartContext";
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const isLoggedIn = !!sessionStorage.getItem("token");
 
   // Fallback price OLY for display
   const getSafePrice = (item) => item.price ?? 79.99;
@@ -16,13 +17,17 @@ const Wishlist = () => {
       {wishlist.items.length === 0 ? (
         <div className={styles.EmptyList}>
           <img
-            src="/images/wishlist-svgrepo-com (1).svg"
+            src="/images/heart-svgrepo-com (1).svg"
             alt="Empty Wishlist"
             className={styles.EmptyImage}
           />
-          <strong className={styles.EmptyMessage}>
-            Add products to your Wishlist to get started!
-          </strong>
+          {isLoggedIn ? (
+            <p>Add products to your cart to get started!</p>
+          ) : (
+            <p>
+              Oh no! Your wishlist is empty. Log in to add to your wishlist.
+            </p>
+          )}
         </div>
       ) : (
         <table className="table table-striped table-bordered table-hover">

@@ -2,10 +2,17 @@ package io.catalyte.training.sportsproducts.domains.user;
 
 import static io.catalyte.training.sportsproducts.constants.Paths.USERS_PATH;
 
+import io.catalyte.training.sportsproducts.auth.AuthService;
+import io.catalyte.training.sportsproducts.auth.AuthToken;
+import io.catalyte.training.sportsproducts.auth.Credential;
 import org.apache.logging.log4j.*;
 import org.springframework.beans.factory.annotation.*;
 import org.springframework.http.*;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import javax.validation.Valid;
 
 /**
  * Rest controller for the user entity
@@ -16,11 +23,14 @@ public class UserController {
 
   Logger logger = LogManager.getLogger(UserController.class);
 
-  @Autowired
-  private final UserServiceImpl userService;
 
-  public UserController(UserServiceImpl userService) {
+  private final UserServiceImpl userService;
+  private final AuthService authService;
+
+  @Autowired
+  public UserController(UserServiceImpl userService, AuthService authService) {
     this.userService = userService;
+    this.authService = authService;
   }
 
   // METHODS
@@ -28,13 +38,36 @@ public class UserController {
   /**
    * Controller method for registering a new user (no authentication required)
    *
-   * @param user User to create
-   * @return User
+   * @param request registration data
+   * @return AuthToken
    */
   @PostMapping()
-  public ResponseEntity<User> createUser(@RequestBody User user) {
+  public ResponseEntity<AuthToken> createUser(@Valid @RequestBody RegisterRequestDTO request) {
     logger.info("Request received for createUser");
-    return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
+
+    User user = new User();
+    user.setFirstName(request.getFirstName());
+    user.setLastName(request.getLastName());
+    user.setEmail(request.getEmail());
+
+    user.setStreet(request.getStreet());
+    user.setCity(request.getCity());
+    user.setState(request.getState());
+    user.setZipcode(request.getZipcode());
+    user.setPhoneNumber(request.getPhoneNumber());
+    user.setProfileImage(request.getProfileImage());
+
+    user.setPassword(request.getPassword());
+
+    userService.createUser(user);
+
+    Credential cred = new Credential();
+    cred.setEmail(request.getEmail());
+    cred.setPassword(request.getPassword());
+
+    AuthToken token = authService.login(cred);
+
+    return new ResponseEntity<>(token, HttpStatus.CREATED);
   }
 
   /**
