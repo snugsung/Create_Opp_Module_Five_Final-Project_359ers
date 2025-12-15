@@ -16,6 +16,7 @@ import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import ErrorBoundary from "../error/ErrorBoundary";
+import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
 
 function App() {
   return (
@@ -62,6 +63,7 @@ function App() {
                       element={<ProductPage />}
                     />
                   </Routes>
+                  <ScrollToTopButton/>
                 </main>
                 <Footer />
               </WishlistProvider>
