@@ -129,7 +129,7 @@ const CheckoutPage = () => {
           zip: "",
         }));
 
-        // Keep email/phone stored for backend use even if you don’t show them
+        // Keep email/phone stored for backend use even if not shown in UI 
         setBillingData((prev) => ({
           ...prev,
           email: userData.email || "",
