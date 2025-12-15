@@ -1,5 +1,5 @@
-import React from 'react';
-import styles from './FormItem.module.css';
+import React from "react";
+import styles from "./FormItem.module.css";
 
 /**
  * @name FormItem
@@ -7,23 +7,29 @@ import styles from './FormItem.module.css';
  * @return component
  */
 const FormItem = ({
-  onChange, value, id, label, placeholder, type
+  onChange,
+  value,
+  id,
+  label,
+  placeholder,
+  type,
+  disabled = false,
+  containerClassName = "",
+  inputClassName = ""
 }) => (
-
-  <div>
+  <div className={`${styles.formItem} ${containerClassName}`}>
     <label className={styles.label} htmlFor={id}>
       {label}
-      <div>
-        <input
-          className={styles.input}
-          id={id}
-          onChange={onChange}
-          placeholder={placeholder}
-          type={type}
-          value={value}
-        />
-      </div>
     </label>
+    <input
+      className={`${styles.input} ${inputClassName}`}
+      id={id}
+      onChange={onChange}
+      placeholder={placeholder}
+      type={type}
+      value={value}
+      disabled={disabled}
+    />
   </div>
 );
 
