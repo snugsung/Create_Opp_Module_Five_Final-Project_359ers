@@ -1,0 +1,35 @@
+.banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 98%;
+    max-width: 100%;
+    height: 180px;
+    cursor: pointer;
+    margin: 30px auto;
+    border-radius: 12px;
+    padding: 0;
+    background-color: #fdfdfd;
+    background-image: url('public/images/image_a147fa.jpg');
+    background-repeat: repeat-x;
+    background-size: auto;
+    background-position: top center;
+    border: none;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.banner h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #D4A034;
+    text-shadow: 1px 1px 5px rgba(156, 246, 53, 0.47);
+    transition: transform 0.2s ease-in-out;
+    padding-top: 40px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+.banner:hover h2 {
+    transform: scale(1.05);
+}
+
+
+

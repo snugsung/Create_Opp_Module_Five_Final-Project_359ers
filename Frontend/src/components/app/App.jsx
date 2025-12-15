@@ -15,6 +15,7 @@ import ViewShoppingCart from "../cart/ViewShoppingCart";
 import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
+import GiftGuideBanner from "../gift-guide/GiftGuideBanner";
 import ErrorBoundary from "../error/ErrorBoundary";
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
                       element={
                         <>
                           <Slideshow />
+                          <GiftGuideBanner />
                           <NewProducts />
                           <PopularProducts />
                         </>
