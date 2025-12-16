@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom';
-import styles from './CartIcon.module.css';
+import { useNavigate } from "react-router-dom";
+import styles from "./CartIcon.module.css";
 
 /**
  * @name CartIcon
@@ -8,8 +8,9 @@ import styles from './CartIcon.module.css';
  */
 const CartIcon = ({ cartCount }) => {
   const navigate = useNavigate();
+
   return (
-     <div
+    <div
       className="d-flex flex-column align-items-center headerIconWrapper"
       style={{ position: "relative" }}
     >
@@ -22,15 +23,12 @@ const CartIcon = ({ cartCount }) => {
       >
         <i className="bi bi-cart3"></i>
 
-     {/* Badge (only if cartCount > 0) */}
+        {/* Badge (only if cartCount > 0) */}
         {cartCount > 0 && (
-          <span
-             className={styles.badge}
-          >
-            {cartCount}
-          </span>
+          <span className={styles.badge}>{cartCount}</span>
         )}
       </button>
+
       <span className="headerIconLabel">Cart</span>
     </div>
   );
