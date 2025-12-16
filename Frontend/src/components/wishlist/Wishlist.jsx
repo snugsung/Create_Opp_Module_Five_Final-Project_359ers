@@ -22,13 +22,7 @@ const Wishlist = () => {
             alt="Empty Wishlist"
             className={styles.EmptyImage}
           />
-          {isLoggedIn ? (
-            <p>Add products to your cart to get started!</p>
-          ) : (
-            <p>
-              Oh no! Your wishlist is empty. Log in to add to your wishlist.
-            </p>
-          )}
+          <p>Add products to your wishlist to get started!</p>
         </div>
       ) : (
         <table className="table table-striped table-bordered table-hover">

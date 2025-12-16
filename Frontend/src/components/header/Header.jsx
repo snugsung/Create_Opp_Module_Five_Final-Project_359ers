@@ -9,10 +9,11 @@ import LoginIcon from "./LoginIcon";
 import LoginModal from "../login-modal/LoginModal";
 import {
   getSessionTokenContent,
-  clearSessionToken,
+  clearSessionToken
 } from "../../utils/sessionStorageManager";
 import { useCart } from "../../context/CartContext";
 import { useLoginModal } from "../login-modal/LoginModalContext";
+import { useWishlist } from "../wishlist/WishlistContext";
 
 /**
  * @name Header
@@ -26,9 +27,10 @@ const Header = () => {
     showLogin,
     hideLogin,
     loginModalMsg,
-    runPostLoginAction,
+    runPostLoginAction
   } = useLoginModal();
   const { cartCount, clearCart } = useCart();
+  const { clearWishlist, loadWishlistForUser } = useWishlist();
   const [apiError] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
@@ -59,27 +61,63 @@ const Header = () => {
       setIsLoggedIn(true);
       setUserEmail(decoded.sub);
       setUserFirstName(decoded.firstName || null);
+      loadWishlistForUser(decoded.sub);
     }
-
-    // If the login was triggered by a protected action (cart/wishlist),
-    // execute that action now that we are authenticated.
     runPostLoginAction();
+  };
+
+  const redirectIfOnProtectedPage = () => {
+    const path = window.location.pathname;
+    if (path === "/cart" || path === "/wishlist") {
+      navigate("/", { replace: true });
+    }
   };
 
   const handleLogout = () => {
     clearSessionToken();
     clearCart();
+    clearWishlist();
     setIsLoggedIn(false);
     setUserEmail(null);
     setUserFirstName(null);
+
+    // If user log outs while on a protected page, redirect to home 
+    redirectIfOnProtectedPage();
   };
 
   const handleCartClick = () => {
+    const tokenContent = getSessionTokenContent();
+
+    if (!tokenContent) {
+      showLogin("Please log in to view your cart.", () => navigate("/cart"));
+      return;
+    }
+
     navigate("/cart");
   };
 
   const handleWishlistClick = () => {
+    const tokenContent = getSessionTokenContent();
+
+    if (!tokenContent) {
+      showLogin("Please log in to view your wishlist.", () =>
+        navigate("/wishlist")
+      );
+      return;
+    }
+
     navigate("/wishlist");
+  };
+
+  const handleCloseLoginModal = () => {
+    const tokenContent = getSessionTokenContent();
+
+    hideLogin();
+
+    // Only redirect home when they close/click off without logging in
+    if (!tokenContent) {
+      navigate("/", { replace: true });
+    }
   };
 
   return (
@@ -138,7 +176,7 @@ const Header = () => {
 
       {showLoginModal && (
         <LoginModal
-          onClose={hideLogin}
+          onClose={handleCloseLoginModal}
           onLoginSuccess={handleLoginSuccess}
           message={loginModalMsg}
         />

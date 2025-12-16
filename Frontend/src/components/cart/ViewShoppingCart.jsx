@@ -11,7 +11,6 @@ const ViewShoppingCart = () => {
     updateCartItemQuantity,
     setCartItemQuantityLocal,
   } = useCart();
-  const isLoggedIn = !!sessionStorage.getItem("token");
 
   const [localQuantities, setLocalQuantities] = useState({});
 
@@ -131,7 +130,7 @@ const ViewShoppingCart = () => {
     updateCartItemQuantity(item.id, qty);
   };
 
-  // Cart total that matches what the user is currently seeing
+  // Cart total 
   const cartTotalDisplay = useMemo(() => {
     return cartItems.reduce((sum, item) => {
       const qty = Number(localQuantities[item.id] ?? item.quantity) || 0;
@@ -151,11 +150,7 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          {isLoggedIn ? (
-            <p>Add products to your cart to get started!</p>
-          ) : (
-            <p>Oh no! Your cart is empty. Log in to start adding products.</p>
-          )}
+          <p>Add products to your cart to get started!</p>
         </div>
       ) : (
         <table
