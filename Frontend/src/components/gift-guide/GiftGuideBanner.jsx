@@ -1,14 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import Styles from "./GiftGuideBanner.module.css";
+
+import styles from "./GiftGuideBanner.module.css";
 
 const GiftGuideBanner = () => {
   const navigate = useNavigate();
   const QUIZ_PATH = "/gift-guide-quiz";
 
-  const handleClick = () => navigate(QUIZ_PATH);
+  const handleBannerClick = () => {
+    navigate("/gift-guide-quiz");
+  };
 
   return (
-    <div onClick={handleClick} className={Styles.banner}>
+    <div onClick={handleBannerClick} className={styles.banner}>
       <h2>Take our Gift Guide Quiz!</h2>
     </div>
   );

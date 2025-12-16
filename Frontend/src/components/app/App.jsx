@@ -16,6 +16,7 @@ import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import GiftGuideBanner from "../gift-guide/GiftGuideBanner";
+import GiftGuideQuizPage from "../gift-guide/GiftGuideQuizPage";
 import ErrorBoundary from "../error/ErrorBoundary";
 
 function App() {
@@ -40,6 +41,11 @@ function App() {
                           <PopularProducts />
                         </>
                       }
+                    />
+                    <Route
+                      exact
+                      path="/gift-guide-quiz"
+                      element={<GiftGuideQuizPage />}
                     />
                     <Route
                       exact
