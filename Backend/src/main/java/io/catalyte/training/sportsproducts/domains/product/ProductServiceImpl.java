@@ -3,6 +3,8 @@ package io.catalyte.training.sportsproducts.domains.product;
 import io.catalyte.training.sportsproducts.exceptions.ResourceNotFound;
 import io.catalyte.training.sportsproducts.exceptions.ServerError;
 import java.util.List;
+import java.util.Map;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +60,43 @@ public class ProductServiceImpl implements ProductService {
       logger.error(e.getMessage());
       throw new ServerError(e.getMessage());
     }
+  }
+
+  /**
+   * @param answers
+   * @return
+   */
+  @Override
+  public Product getRecommendation(Map<String, String> answers) {
+    String category = answers.get("category");
+    String budget = answers.get("budget");
+
+    List<Product> allProducts = productRepository.findAll();
+    return allProducts.stream()
+            .filter(p -> p.getCategory().equalsIgnoreCase(category))
+            .filter(p -> {
+              double price = p.getPrice().doubleValue();
+
+              switch (budget.toLowerCase()) {
+                case "low":
+                  return price < 25.00;
+                case "medium":
+                  return price >= 25.00 && price < 50.00;
+                case "high":
+                  return price >= 50.00 && price < 100.00;
+                case "premium":
+                  return price >= 100.00;
+                default:
+                  return true;
+              }
+            })
+            .findAny()
+            .orElseGet(() ->
+                    allProducts.stream()
+                            .filter(p -> p.getCategory().equalsIgnoreCase(category))
+                            .findFirst()
+                            .orElse(allProducts.isEmpty() ? null : allProducts.get(0))
+            );
   }
 
   @Override
