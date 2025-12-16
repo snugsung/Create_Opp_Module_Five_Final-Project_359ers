@@ -2,13 +2,14 @@
 .controlNext {
   width: 55px;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.15);
+
   transition: background-color 0.3s ease;
 }
 
 .controlPrev:hover,
 .controlNext:hover {
-  background-color: #8CA3D4;
+  background-color: rgba(140, 163, 212, 0.26);
 }
 
 .iconOverride {
@@ -32,7 +33,7 @@
 }
 
 .captionText2 {
-  color:#ffffff;
+  color: #ffffff;
   font-family: "Montserrat", sans-serif;
   font-weight: 700;
 }
