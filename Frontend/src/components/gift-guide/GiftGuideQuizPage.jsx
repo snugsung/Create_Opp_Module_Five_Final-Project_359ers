@@ -48,20 +48,20 @@ const QUIZ_DATA = [
   },
   {
     id: 3,
-    question: "What sport activity do they love most?",
+    question: "What are they most interested in?",
     key: "Category",
     choices: [
-      { text: "Running", value: "Running" },
-      { text: "Basketball", value: "Basketball" },
-      { text: "Football", value: "Football" },
-      { text: "Soccer", value: "Soccer" },
-      { text: "Baseball", value: "Baseball" },
-      { text: "Hockey", value: "Hockey" },
-      { text: "Golf", value: "Golf" },
-      { text: "Skateboarding", value: "Skateboarding" },
-      { text: "Boxing", value: "Boxing" },
-      { text: "Weightlifting", value: "Weightlifting" },
-      { text: "Not sure / Surprise me", value: "Surprise" },
+      //   { text: "Running", value: "Running" },
+      //   { text: "Basketball", value: "Basketball" },
+      //   { text: "Football", value: "Football" },
+      //   { text: "Soccer", value: "Soccer" },
+      //   { text: "Baseball", value: "Baseball" },
+      //   { text: "Hockey", value: "Hockey" },
+      //   { text: "Golf", value: "Golf" },
+      //   { text: "Skateboarding", value: "Skateboarding" },
+      //   { text: "Boxing", value: "Boxing" },
+      //   { text: "Weightlifting", value: "Weightlifting" },
+      //   { text: "Not sure / Surprise me", value: "Surprise" },
     ],
   },
   {
@@ -119,11 +119,16 @@ const GiftGuideQuizPage = () => {
   const currentQuestionData = QUIZ_DATA[currentQuestion];
 
   const handleAnswer = async (key, value) => {
+    let nextQuestion = currentQuestion + 1;
     const newAnswers = { ...answers, [key]: value };
     setAnswers(newAnswers);
 
-    if (currentQuestion < QUIZ_DATA.length - 1) {
-      setCurrentQuestion((prev) => prev + 1);
+    if (key === "Department" && value === "Pets") {
+      nextQuestion = 2; // Index 2 is the 3rd question (Category)
+    }
+
+    if (nextQuestion < QUIZ_DATA.length) {
+      setCurrentQuestion(nextQuestion);
     } else {
       setIsLoading(true);
       try {
@@ -152,52 +157,14 @@ const GiftGuideQuizPage = () => {
           const product = await response.json();
           setProductResult(product);
           setIsModalOpen(true);
-        } else {
-          console.log("No product found in  the database.");
         }
       } catch (error) {
-        console.error("Connection to Spring Boot failed:", error);
+        console.error("Connection failed:", error);
       } finally {
         setIsLoading(false);
       }
     }
   };
-
-  //   const generateResult = (finalAnswers) => {
-  //     const isPetGift = finalAnswers.Department === "Pets";
-  //     let finalType, finalCategory;
-
-  //     if (isPetGift) {
-  //       //PET PATH
-  //       finalType = getRandomItem(finalAnswers.Type);
-  //       finalCategory = finalType;
-  //     } else {
-  //       //HUMAN PATH
-  //       finalType = getRandomItem(finalAnswers.Type);
-  //       finalCategory =
-  //         finalAnswers.Category === "Surprise"
-  //           ? getRandomItem(categories)
-  //           : finalAnswers.Category;
-  //     }
-  //     const adjective = getRandomItem(adjectives);
-  //     const department = isPetGift ? "Pet" : finalAnswers.Department;
-  //     let productName;
-
-  //     if (isPetGift) {
-  //       productName = `${adjective} Pet ${finalType}`;
-  //     } else {
-  //       const departmentLabel = finalAnswers.Department + "'s";
-  //       productName = `${adjective} ${departmentLabel} ${finalCategory} ${finalType}`;
-  //     }
-
-  //     return {
-  //       name: productName,
-  //       budget: finalAnswers.Budget,
-  //       department: department,
-  //       category: finalCategory,
-  //       price: finalAnswers.Budget,
-  //     };
-  //   };
 
   const getImagePath = (category) => {
     if (category === "Surprise") {
@@ -259,20 +226,29 @@ const GiftGuideQuizPage = () => {
             Q{currentQuestionData.id}: {currentQuestionData.question}
           </h2>
           <div className={styles.choicesContainer}>
-            {currentQuestionData.choices.map((choice, index) => (
-              <button
-                key={index}
-                className={styles.choiceButton}
-                onClick={() =>
-                  handleAnswer(currentQuestionData.key, choice.value)
-                }
-              >
-                {choice.text}
-              </button>
-            ))}
+            {(currentQuestionData.key === "Category"
+              ? answers.Department === "Pets"
+                ? petsCategories
+                : categories
+              : currentQuestionData.choices
+            ).map((choice, index) => {
+              const label = typeof choice === "string" ? choice : choice.text;
+              const val = typeof choice === "string" ? choice : choice.value;
+
+              return (
+                <button
+                  key={index}
+                  className={styles.choiceButton}
+                  onClick={() => handleAnswer(currentQuestionData.key, val)}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
+
       {isLoading && (
         <div className={styles.loadingContainer}>
           <h2>Searching our warehouse...</h2>
