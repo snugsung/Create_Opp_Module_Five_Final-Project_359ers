@@ -42,8 +42,7 @@ const ViewShoppingCart = () => {
     });
   }, [cartItems]);
 
-  // Clears any pending timers on unmount so we don't call updates after navigation
-  // IMPORTANT: We flush pending saves first so quantity persists if user navigates away quickly
+  // Clears any pending timers on unmount so updates aren't called after navigation
   useEffect(() => {
     return () => {
       const timers = saveTimersRef.current;
@@ -132,7 +131,7 @@ const ViewShoppingCart = () => {
     updateCartItemQuantity(item.id, qty);
   };
 
-  // Cart total that matches what the user is currently seeing/typing
+  // Cart total that matches what the user is currently seeing
   const cartTotalDisplay = useMemo(() => {
     return cartItems.reduce((sum, item) => {
       const qty = Number(localQuantities[item.id] ?? item.quantity) || 0;
@@ -214,8 +213,6 @@ const ViewShoppingCart = () => {
                 </tr>
               );
             })}
-
-            {/* Cart Total row aligned under the Total column for symmetry */}
             <tr className={styles.CartTotalRow}>
               <td />
               <td />

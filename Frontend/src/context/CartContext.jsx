@@ -29,7 +29,7 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Loads the cart from the server using the same api helper used elsewhere
+  // Loads the cart from the server
   const reloadCartFromServer = useCallback(async () => {
     try {
       if (!hasToken()) {
@@ -108,12 +108,12 @@ export const CartProvider = ({ children }) => {
         return;
       }
 
-      // Optimistically update UI so totals update immediately
+      // Update UI so totals update immediately
       setCartItems((prev) => prev.filter((item) => item.id !== cartItemId));
 
       try {
         await api.delete(`/api/cart/items/${cartItemId}`);
-        // Re-sync with server truth so it persists across navigation
+        // Re-sync with server so it persists across navigation
         await reloadCartFromServer();
       } catch (err) {
         logNetworkError(err, "CartContext removeFromCart");
@@ -140,25 +140,22 @@ export const CartProvider = ({ children }) => {
     );
   }, []);
 
-  // Tries multiple backend shapes so we don't "snap back" after reloadCartFromServer
   const persistQuantityToServer = useCallback(async (cartItemId, qty) => {
     const id = String(cartItemId);
 
-    // Most common: PATCH /api/cart/items/{id} with { quantity }
+    // PATCH /api/cart/items/{id} with { quantity }
     try {
       await api.patch(`/api/cart/items/${id}`, { quantity: qty });
       return;
     } catch (err) {
-      // If PATCH isn't supported or route differs, try fallbacks.
       const status = err?.status;
 
       // Only attempt fallbacks for "method/route/body" type failures
-      // (Still safe to attempt for other statuses, but this keeps logs cleaner.)
       if (![0, 400, 404, 405, 415].includes(status)) {
         throw err;
       }
 
-      // Fallback 1: PUT /api/cart/items/{id} with { quantity }
+      // PUT /api/cart/items/{id} with { quantity }
       try {
         await api.put(`/api/cart/items/${id}`, { quantity: qty });
         return;
@@ -168,8 +165,7 @@ export const CartProvider = ({ children }) => {
           throw err2;
         }
 
-        // Fallback 2: PUT /api/cart/items with { id, quantity }
-        // Some backends use an UpdateCartItem DTO posted/put to the collection route.
+        // PUT /api/cart/items with { id, quantity }
         await api.put("/api/cart/items", { id: cartItemId, quantity: qty });
       }
     }
@@ -189,7 +185,7 @@ export const CartProvider = ({ children }) => {
         return removeFromCart(cartItemId);
       }
 
-      // Optimistically update UI so totals update immediately
+      // Update UI so totals update immediately
       setCartItems((prev) =>
         prev.map((item) =>
           item.id === cartItemId ? { ...item, quantity: qty } : item
@@ -206,7 +202,7 @@ export const CartProvider = ({ children }) => {
         logNetworkError(err, "CartContext updateCartItemQuantity");
         setError(createUserFriendlyError(err));
 
-        // Re-sync (may revert UI, but reflects server truth on failure)
+        // Re-sync
         await reloadCartFromServer();
       }
     },
