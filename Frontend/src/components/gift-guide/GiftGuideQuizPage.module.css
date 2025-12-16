@@ -13,7 +13,8 @@
 
 .quizPageContainer p {
     font-size: 1.1rem;
-    color: #666;
+    font-weight: bold;
+    color: #6e7f58;
     margin-bottom: 40px;
 }
 .questionCard {
@@ -28,7 +29,7 @@
 .questionCard h2 {
     font-size: 1.5rem;
     margin-bottom: 25px;
-    color: #333;
+    color: #435C9C;
 }
 /* --- Choices/Button Styles --- */
 .choicesContainer {
