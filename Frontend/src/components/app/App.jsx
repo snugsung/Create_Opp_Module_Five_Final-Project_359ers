@@ -17,6 +17,9 @@ import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import ErrorBoundary from "../error/ErrorBoundary";
 import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
+import HolidayDecoration from "../holidayDecoration/HolidayDecoration";
+
+
 
 function App() {
   return (
@@ -64,6 +67,7 @@ function App() {
                     />
                   </Routes>
                   <ScrollToTopButton/>
+               <HolidayDecoration />
                 </main>
                 <Footer />
               </WishlistProvider>

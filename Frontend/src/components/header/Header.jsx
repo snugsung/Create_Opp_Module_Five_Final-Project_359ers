@@ -13,6 +13,10 @@ import {
 } from "../../utils/sessionStorageManager";
 import { useCart } from "../../context/CartContext";
 import { useLoginModal } from "../login-modal/LoginModalContext";
+import "./Header.css";
+import Lottie from "lottie-react";
+import santaHatAnimation from "../../assets/lottie/christmas-hat.json";
+
 
 /**
  * @name Header
@@ -79,15 +83,26 @@ const Header = () => {
         <div className="container-fluid">
           {/* Logo + brand */}
           <a className="navbar-brand p-1 fs-2" href="/">
-            <img
-              src="/359sports_logo.svg"
-              width="72"
-              height="72"
-              className="p-1"
-              alt="359sports logo"
-            />
-            359sports
-          </a>
+  <img
+    src="/359sports_logo.svg"
+    width="72"
+    height="72"
+    className="p-1"
+    alt="359sports logo"
+  />
+
+  <span className="logo-text">
+    359sport
+    <span className="logo-s-wrapper">
+  <span className="logo-s-letter">s</span>
+  <span className="santa-hat">
+    <Lottie animationData={santaHatAnimation} loop />
+  </span>
+</span>
+
+  </span>
+</a>
+
 
           {/* Centered departments */}
           <ul className="navbar-nav position-absolute start-50 translate-middle-x mb-2 mb-lg-0">
