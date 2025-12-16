@@ -3,6 +3,8 @@ import ProductCard from "../product-card/ProductCard";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import styles from "./NewProducts.module.css";
+import Lottie from "lottie-react";
+import snowAnimation from "../../assets/lottie/let-it-snow.json";
 
 const NewProducts = () => {
   // Component state
@@ -76,6 +78,10 @@ const NewProducts = () => {
   // Render UI
   return (
     <section className={styles.section}>
+      <div className={styles.snowLayer}>
+        <Lottie animationData={snowAnimation} />
+      </div>
+
       <div className={styles.header}>
         <h2 className={styles.title}>New Products</h2>
       </div>

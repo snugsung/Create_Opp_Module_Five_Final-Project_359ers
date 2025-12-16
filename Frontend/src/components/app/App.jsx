@@ -1,5 +1,6 @@
 import styles from "./App.module.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+
 import ProductPage from "../product-page/ProductPage";
 import CheckoutPage from "../checkout-page/CheckoutPage";
 import ConfirmationPage from "../confirmation-page/ConfirmationPage";
@@ -19,60 +20,59 @@ import ErrorBoundary from "../error/ErrorBoundary";
 import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
 import HolidayDecoration from "../holidayDecoration/HolidayDecoration";
 
-
-
 function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+function AppContent() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
   return (
     <LoginModalProvider>
       <ErrorBoundary>
         <CartProvider>
-          <BrowserRouter>
-            <div className={styles.appRoot}>
-              <WishlistProvider>
-                <Header />
-                <main className={styles.mainContent}>
-                  <Routes>
-                    {/* Home page – slideshow + featured product sections */}
-                    <Route
-                      path="/"
-                      element={
-                        <>
-                          <Slideshow />
-                          <NewProducts />
-                          <PopularProducts />
-                        </>
-                      }
-                    />
-                    <Route
-                      exact
-                      path="/product/:id"
-                      element={<ProductLandingPage />}
-                    />
-                    <Route exact path="/cart" element={<ViewShoppingCart />} />
-                    <Route exact path="/wishlist" element={<Wishlist />} />
-                    <Route exact path="/checkout" element={<CheckoutPage />} />
-                    <Route
-                      exact
-                      path="/confirmation"
-                      element={<ConfirmationPage />}
-                    />
+          <div className={styles.appRoot}>
+            <WishlistProvider>
+              <Header />
 
-                    {/* Search results page */}
-                    <Route path="/search" element={<SearchResultsPage />} />
+              <main className={styles.mainContent}>
+                <Routes>
+                  <Route
+                    path="/"
+                    element={
+                      <>
+                        <Slideshow />
+                        <NewProducts />
+                        <PopularProducts />
+                      </>
+                    }
+                  />
 
-                    {/* Department product pages */}
-                    <Route
-                      path="/departments/:demographic"
-                      element={<ProductPage />}
-                    />
-                  </Routes>
-                  <ScrollToTopButton/>
-               <HolidayDecoration />
-                </main>
-                <Footer />
-              </WishlistProvider>
-            </div>
-          </BrowserRouter>
+                  <Route path="/product/:id" element={<ProductLandingPage />} />
+                  <Route path="/cart" element={<ViewShoppingCart />} />
+                  <Route path="/wishlist" element={<Wishlist />} />
+                  <Route path="/checkout" element={<CheckoutPage />} />
+                  <Route path="/confirmation" element={<ConfirmationPage />} />
+                  <Route path="/search" element={<SearchResultsPage />} />
+                  <Route
+                    path="/departments/:demographic"
+                    element={<ProductPage />}
+                  />
+                </Routes>
+
+                <ScrollToTopButton />
+
+                {!isHomePage && <HolidayDecoration />}
+              </main>
+
+              <Footer />
+            </WishlistProvider>
+          </div>
         </CartProvider>
       </ErrorBoundary>
     </LoginModalProvider>
