@@ -1,13 +1,14 @@
 import { useWishlist } from "./WishlistContext";
 import styles from "./Wishlist.module.css";
 import { useCart } from "../../context/CartContext";
+import { useLoginModal } from "../login-modal/LoginModalContext";
 
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const { showLogin } = useLoginModal();
   const isLoggedIn = !!sessionStorage.getItem("token");
 
-  // Fallback price OLY for display
   const getSafePrice = (item) => item.price ?? 79.99;
 
   return (
@@ -62,6 +63,15 @@ const Wishlist = () => {
                         if (!productId) {
                           return;
                         }
+
+                        if (!isLoggedIn) {
+                          showLogin("Please log in to continue.", () => {
+                            addToCart(productId, 1);
+                            removeFromWishlist(item.id);
+                          });
+                          return;
+                        }
+
                         addToCart(productId, 1);
                         removeFromWishlist(item.id);
                       }}

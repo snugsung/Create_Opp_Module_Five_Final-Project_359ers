@@ -16,9 +16,9 @@ import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../wishlist/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import ProductModal from "../product-modal/ProductModal";
-import LoginModal from "../login-modal/LoginModal";
 import "./ProductCard.css";
 import Toast from "../elements/Toast";
+import { useLoginModal } from "../login-modal/LoginModalContext";
 
 const buildSubheader = (product) => {
   const category = product.category?.trim() || "";
@@ -49,19 +49,32 @@ const buildSubheader = (product) => {
 const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const isLoggedIn = !!sessionStorage.getItem("token");
   const [showToast, setShowToast] = useState(false);
 
   const { addToCart } = useCart();
   const { addToWishlist } = useWishlist();
+  const { showLogin } = useLoginModal();
+
   const handleFavorite = (event) => {
     if (event) {
       event.stopPropagation();
       event.preventDefault();
     }
     if (!isLoggedIn) {
-      setShowLoginModal(true);
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the wishlist
+      showLogin("Please log in to continue.", () => {
+        addToWishlist({
+          id: product.id,
+          productId: product.id,
+          title: product.name,
+          price: product.price,
+          image: product.image,
+          description: product.description,
+          quantity: 1,
+        });
+      });
       return;
     }
 
@@ -87,7 +100,12 @@ const ProductCard = ({ product, showPrice = true }) => {
       event.preventDefault();
     }
     if (!isLoggedIn) {
-      setShowLoginModal(true);
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the cart
+      showLogin("Please log in to continue.", () => {
+        addToCart(product.id, 1);
+        setShowToast(true);
+      });
       return;
     }
 
@@ -230,11 +248,9 @@ const ProductCard = ({ product, showPrice = true }) => {
           variant="card-inline"
         />
       </div>
+
       {showModal && (
         <ProductModal product={product} onClose={handleCloseModal} />
-      )}
-      {showLoginModal && (
-        <LoginModal onClose={() => setShowLoginModal(false)} />
       )}
     </>
   );

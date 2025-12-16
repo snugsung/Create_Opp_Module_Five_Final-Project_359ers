@@ -21,8 +21,13 @@ import { useLoginModal } from "../login-modal/LoginModalContext";
  */
 const Header = () => {
   const navigate = useNavigate();
-  const { showLoginModal, showLogin, hideLogin, loginModalMsg } =
-    useLoginModal();
+  const {
+    showLoginModal,
+    showLogin,
+    hideLogin,
+    loginModalMsg,
+    runPostLoginAction,
+  } = useLoginModal();
   const { cartCount, clearCart } = useCart();
   const [apiError] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -55,6 +60,10 @@ const Header = () => {
       setUserEmail(decoded.sub);
       setUserFirstName(decoded.firstName || null);
     }
+
+    // If the login was triggered by a protected action (cart/wishlist),
+    // execute that action now that we are authenticated.
+    runPostLoginAction();
   };
 
   const handleLogout = () => {
@@ -117,7 +126,7 @@ const Header = () => {
               <LoginIcon
                 isLoggedIn={isLoggedIn}
                 userEmail={userFirstName || userEmail}
-                onLoginClick={() => showLogin("Please log in.")}
+                onLoginClick={() => showLogin()}
                 onLogoutClick={handleLogout}
               />
             </div>
@@ -126,6 +135,7 @@ const Header = () => {
           {apiError && <span>Api Error</span>}
         </div>
       </nav>
+
       {showLoginModal && (
         <LoginModal
           onClose={hideLogin}
