@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import LoginModal from "../login-modal/LoginModal";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import { useWishlist } from "../wishlist/WishlistContext";
 import styles from "./ProductLandingPage.module.css";
+import { useLoginModal } from "../login-modal/LoginModalContext";
 
 /**
  * ProductLandingPage Component
@@ -20,8 +20,9 @@ const ProductLandingPage = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { addToWishlist } = useWishlist();
-  const [showLoginModal, setShowLoginModal] = useState(false);
+  const { showLogin } = useLoginModal();
   const isLoggedIn = !!sessionStorage.getItem("token");
+
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -157,10 +158,16 @@ const ProductLandingPage = () => {
 
   const handleAddToCart = () => {
     if (!product) return;
-    if (!sessionStorage.getItem("token")) {
-      setShowLoginModal(true);
+
+    if (!isLoggedIn) {
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the cart
+      showLogin("Please log in to continue.", () => {
+        addToCart(product.id, 1);
+      });
       return;
     }
+
     addToCart(product.id, 1);
     alert(`${product.name} added to cart!`);
   };
@@ -200,7 +207,20 @@ const ProductLandingPage = () => {
     }
 
     if (!isLoggedIn) {
-      setShowLoginModal(true);
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the wishlist
+      showLogin("Please log in to continue.", () => {
+        addToWishlist({
+          id: product.id,
+          productId: product.id,
+          title: product.name,
+          price: product.price,
+          image: product.image,
+          description: product.description,
+          quantity: 1,
+        });
+        setIsWishlisted(true);
+      });
       return;
     }
 
@@ -347,7 +367,7 @@ const ProductLandingPage = () => {
               </div>
             </div>
 
-            {/* Price section - made smaller */}
+            {/* Price section */}
             <div className={styles.priceSection}>
               <div className={styles.priceDisplay}>
                 <span className={styles.price}>${price.toFixed(2)}</span>
@@ -368,7 +388,7 @@ const ProductLandingPage = () => {
               )}
             </div>
 
-            {/* Color selection (alternative) - made smaller */}
+            {/* Color selection */}
             {colorOptions.length > 0 && (
               <div className={styles.colorSection}>
                 <h3 className={styles.sectionTitle}>
@@ -483,9 +503,6 @@ const ProductLandingPage = () => {
           </button>
         </div>
       </footer>
-      {showLoginModal && (
-        <LoginModal onClose={() => setShowLoginModal(false)} />
-      )}
     </div>
   );
 };
