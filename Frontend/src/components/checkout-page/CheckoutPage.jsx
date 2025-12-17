@@ -231,7 +231,9 @@ const CheckoutPage = () => {
 
     try {
       const productData = cartItems.map((item) => ({
-        id: item.productId ?? item.id,
+        product: {
+          id: item.productId ?? item.id,
+        },
         quantity: item.quantity,
       }));
 
