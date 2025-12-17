@@ -45,6 +45,7 @@ function App() {
                       path="/product/:id"
                       element={<ProductLandingPage />}
                     />
+
                     <Route
                       exact
                       path="/cart"
@@ -54,6 +55,7 @@ function App() {
                         </ProtectedRoute>
                       }
                     />
+
                     <Route
                       exact
                       path="/wishlist"
@@ -63,7 +65,17 @@ function App() {
                         </ProtectedRoute>
                       }
                     />
-                    <Route exact path="/checkout" element={<CheckoutPage />} />
+
+                    <Route
+                      exact
+                      path="/checkout"
+                      element={
+                        <ProtectedRoute suppressModal={true}>
+                          <CheckoutPage />
+                        </ProtectedRoute>
+                      }
+                    />
+
                     <Route
                       exact
                       path="/confirmation"

@@ -68,7 +68,7 @@ const Header = () => {
 
   const redirectIfOnProtectedPage = () => {
     const path = window.location.pathname;
-    if (path === "/cart" || path === "/wishlist") {
+    if (path === "/cart" || path === "/wishlist" || path === "/checkout") {
       navigate("/", { replace: true });
     }
   };
@@ -81,7 +81,7 @@ const Header = () => {
     setUserEmail(null);
     setUserFirstName(null);
 
-    // If user log outs while on a protected page, redirect to home 
+    // If user logs out while on a protected page, kick them back home immediately
     redirectIfOnProtectedPage();
   };
 
@@ -114,7 +114,7 @@ const Header = () => {
 
     hideLogin();
 
-    // Only redirect home when they close/click off without logging in
+    // Only redirect to home when user closes/clicks off without logging in
     if (!tokenContent) {
       navigate("/", { replace: true });
     }
