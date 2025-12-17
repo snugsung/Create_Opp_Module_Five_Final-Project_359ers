@@ -16,6 +16,8 @@ import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import ErrorBoundary from "../error/ErrorBoundary";
+import CollectionPage from "../collection-page/Collectionpage";
+import CollectionBanner from "../banner/Banner";
 
 function App() {
   return (
@@ -35,6 +37,7 @@ function App() {
                         <>
                           <Slideshow />
                           <NewProducts />
+                          <CollectionBanner />
                           <PopularProducts />
                         </>
                       }
@@ -46,6 +49,7 @@ function App() {
                     />
                     <Route exact path="/cart" element={<ViewShoppingCart />} />
                     <Route exact path="/wishlist" element={<Wishlist />} />
+                    <Route path="/collection/:side" element={<CollectionPage />} />
                     <Route exact path="/checkout" element={<CheckoutPage />} />
                     <Route
                       exact
