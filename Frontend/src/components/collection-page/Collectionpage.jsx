@@ -9,7 +9,7 @@ const GIFTS_ITEMS = [
     name: "Left Collection Trainer",
     description: "Lightweight trainers for everyday workouts.",
     price: 89.99,
-    image: "/images/running1.webp", // update to real image later
+    image: "/images/running1.webp", 
     category: "Shoes",
     type: "Trainers",
     department: "Men",
