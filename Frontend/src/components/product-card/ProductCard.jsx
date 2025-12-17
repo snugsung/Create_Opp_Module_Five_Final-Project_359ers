@@ -50,43 +50,57 @@ const ProductCard = ({ product, showPrice = true }) => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const isLoggedIn = !!sessionStorage.getItem("token");
+
   const [showToast, setShowToast] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
 
   const { addToCart } = useCart();
   const { addToWishlist } = useWishlist();
   const { showLogin } = useLoginModal();
+
+  const triggerToast = (message) => {
+    setToastMsg(message);
+    setShowToast(true);
+  };
 
   const handleFavorite = (event) => {
     if (event) {
       event.stopPropagation();
       event.preventDefault();
     }
-    if (!isLoggedIn) {
-      // If user is not logged in, show the login modal and
-      // after successful login, add the item to the wishlist
-      showLogin("Please log in to continue.", () => {
-        addToWishlist({
-          id: product.id,
-          productId: product.id,
-          title: product.name,
-          price: product.price,
-          image: product.image,
-          description: product.description,
-          quantity: 1,
-        });
-      });
-      return;
-    }
 
-    addToWishlist({
+    const wishlistPayload = {
       id: product.id,
       productId: product.id,
       title: product.name,
       price: product.price,
       image: product.image,
       description: product.description,
-      quantity: 1,
-    });
+      quantity: 1
+    };
+
+    if (!isLoggedIn) {
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the wishlist
+      showLogin("Please log in to continue.", () => {
+        const result = addToWishlist(wishlistPayload);
+
+        if (result === "duplicate") {
+          triggerToast("You already have this item in your wishlist!");
+        } else if (result === "added") {
+          triggerToast("Added to wishlist!");
+        }
+      });
+      return;
+    }
+
+    const result = addToWishlist(wishlistPayload);
+
+    if (result === "duplicate") {
+      triggerToast("You already have this item in your wishlist!");
+    } else if (result === "added") {
+      triggerToast("Added to wishlist!");
+    }
   };
 
   const getDepartmentLetter = (department) =>
@@ -99,18 +113,19 @@ const ProductCard = ({ product, showPrice = true }) => {
       event.stopPropagation();
       event.preventDefault();
     }
+
     if (!isLoggedIn) {
       // If user is not logged in, show the login modal and
       // after successful login, add the item to the cart
       showLogin("Please log in to continue.", () => {
         addToCart(product.id, 1);
-        setShowToast(true);
+        triggerToast("Added to cart!");
       });
       return;
     }
 
     addToCart(product.id, 1);
-    setShowToast(true);
+    triggerToast("Added to cart!");
   };
 
   const handleHeaderClick = () => {
@@ -140,9 +155,7 @@ const ProductCard = ({ product, showPrice = true }) => {
   return (
     <>
       <div className="new-products-card">
-        <Card
-          style={{ height: "100%", display: "flex", flexDirection: "column" }}
-        >
+        <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>
           <div className="clickable-header" onClick={handleHeaderClick}>
             <CardHeader
               avatar={
@@ -153,7 +166,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                     width: 40,
                     height: 40,
                     fontSize: "1rem",
-                    fontWeight: "bold",
+                    fontWeight: "bold"
                   }}
                 >
                   {departmentLetter}
@@ -191,11 +204,7 @@ const ProductCard = ({ product, showPrice = true }) => {
                 </Typography>
 
                 {showPrice && (
-                  <Typography
-                    variant="body2"
-                    component="p"
-                    className="product-price"
-                  >
+                  <Typography variant="body2" component="p" className="product-price">
                     Price: ${product.price || 79.99}
                   </Typography>
                 )}
@@ -243,15 +252,13 @@ const ProductCard = ({ product, showPrice = true }) => {
 
         <Toast
           show={showToast}
-          message="Added to cart!"
+          message={toastMsg}
           onClose={() => setShowToast(false)}
           variant="card-inline"
         />
       </div>
 
-      {showModal && (
-        <ProductModal product={product} onClose={handleCloseModal} />
-      )}
+      {showModal && <ProductModal product={product} onClose={handleCloseModal} />}
     </>
   );
 };
