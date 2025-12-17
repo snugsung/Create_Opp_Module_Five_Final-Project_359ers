@@ -40,12 +40,15 @@ function App() {
                         </>
                       }
                     />
+
+                    {/* Single product landing page */}
                     <Route
                       exact
                       path="/product/:id"
                       element={<ProductLandingPage />}
                     />
 
+                    {/* Shopping cart page */}
                     <Route
                       exact
                       path="/cart"
@@ -56,6 +59,7 @@ function App() {
                       }
                     />
 
+                    {/* Wishlist page */}
                     <Route
                       exact
                       path="/wishlist"
@@ -66,6 +70,7 @@ function App() {
                       }
                     />
 
+                    {/* Checkout page */}
                     <Route
                       exact
                       path="/checkout"
@@ -76,6 +81,7 @@ function App() {
                       }
                     />
 
+                    {/* Order confirmation page */}
                     <Route
                       exact
                       path="/confirmation"
