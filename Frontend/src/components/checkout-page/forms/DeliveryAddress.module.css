@@ -1,7 +1,7 @@
 .deliveryAddress {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1em
+  gap: 1em;
 }
 
 .label {
@@ -15,4 +15,15 @@
   margin-top: 0.25rem;
   margin-bottom: 0.5rem;
   font-weight: 500;
+}
+
+.paymentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  align-items: start;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
 }

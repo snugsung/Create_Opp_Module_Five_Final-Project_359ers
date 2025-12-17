@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router-dom';
-
 /**
  * @name LoginIcon
  * @description Login icon button with label or displays user info with logout
@@ -10,7 +8,6 @@ import { useNavigate } from 'react-router-dom';
  * @return component
  */
 const LoginIcon = ({ isLoggedIn, userEmail, onLoginClick, onLogoutClick }) => {
-  const navigate = useNavigate();
   if (isLoggedIn) {
     // Logged in state: show email + logout
     return (
@@ -22,7 +19,6 @@ const LoginIcon = ({ isLoggedIn, userEmail, onLoginClick, onLogoutClick }) => {
           onClick={(e) => {
             e.preventDefault();
             onLogoutClick();
-            navigate('/');
           }}
         >
           <i className="bi bi-person"></i>

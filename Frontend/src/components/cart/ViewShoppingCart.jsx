@@ -1,21 +1,88 @@
 import styles from "./ViewShoppingCart.module.css";
 import { useCart } from "../../context/CartContext";
-import { useState } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 const ViewShoppingCart = () => {
   const navigate = useNavigate();
-  const { cartItems, removeFromCart, updateCartItemQuantity } = useCart();
-  const isLoggedIn = !!sessionStorage.getItem("token");
+  const {
+    cartItems,
+    removeFromCart,
+    updateCartItemQuantity,
+    setCartItemQuantityLocal,
+  } = useCart();
 
   const [localQuantities, setLocalQuantities] = useState({});
 
+  // Stores per-item debounce timers so we don't spam PATCH on every keystroke
+  const saveTimersRef = useRef({});
+
+  // Tracks the latest local quantity values so we can flush saves on unmount/navigation
+  const latestQuantitiesRef = useRef({});
+
+  useEffect(() => {
+    latestQuantitiesRef.current = localQuantities;
+  }, [localQuantities]);
+
+  // Keeps the input field values consistent if cartItems updates from server/context changes
+  useEffect(() => {
+    setLocalQuantities((prev) => {
+      const next = { ...prev };
+
+      cartItems.forEach((item) => {
+        if (next[item.id] === undefined) next[item.id] = item.quantity;
+      });
+
+      Object.keys(next).forEach((id) => {
+        if (!cartItems.some((ci) => String(ci.id) === String(id))) delete next[id];
+      });
+
+      return next;
+    });
+  }, [cartItems]);
+
+  // Clears any pending timers on unmount so updates aren't called after navigation
+  useEffect(() => {
+    return () => {
+      const timers = saveTimersRef.current;
+
+      Object.keys(timers).forEach((itemId) => {
+        clearTimeout(timers[itemId]);
+
+        const raw = latestQuantitiesRef.current[itemId];
+        const qty = Number(raw);
+
+        if (Number.isFinite(qty) && qty > 0) {
+          // Flush the last intended quantity to the server
+          updateCartItemQuantity(itemId, qty);
+        }
+      });
+
+      saveTimersRef.current = {};
+    };
+  }, [updateCartItemQuantity]);
+
   const getSafePrice = (item) => item.price ?? 79.99;
-  const getItemTotal = (item) => getSafePrice(item) * item.quantity;
-  const getCartTotal = () =>
-    cartItems.reduce((sum, item) => sum + getItemTotal(item), 0);
+
   const removeItem = (item) => {
-    removeFromCart(item.id, item.productId);
+    removeFromCart(item.id);
+    setLocalQuantities((prev) => {
+      const copy = { ...prev };
+      delete copy[item.id];
+      return copy;
+    });
+  };
+
+  // Schedules a server save for this item after a short delay
+  const scheduleServerSave = (itemId, qty) => {
+    if (saveTimersRef.current[itemId]) {
+      clearTimeout(saveTimersRef.current[itemId]);
+    }
+
+    saveTimersRef.current[itemId] = setTimeout(() => {
+      updateCartItemQuantity(itemId, qty);
+      delete saveTimersRef.current[itemId];
+    }, 400);
   };
 
   const handleQtyChange = (item, value) => {
@@ -23,36 +90,54 @@ const ViewShoppingCart = () => {
       setLocalQuantities((prev) => ({ ...prev, [item.id]: "" }));
       return;
     }
+
     const qty = Number(value);
     if (isNaN(qty)) return;
+
     if (qty <= 0) {
-      removeFromCart(item.id);
-      setLocalQuantities((prev) => {
-        const copy = { ...prev };
-        delete copy[item.id];
-        return copy;
-      });
-    } else {
-      setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
-      updateCartItemQuantity(item.id, qty);
+      removeItem(item);
+      return;
     }
+
+    setLocalQuantities((prev) => ({ ...prev, [item.id]: qty }));
+
+    // Update context immediately so cart badge/count updates right away
+    setCartItemQuantityLocal(item.id, qty);
+
+    // Persist shortly after user stops typing
+    scheduleServerSave(item.id, qty);
   };
 
   const handleQtyBlur = (item) => {
-    let qty = localQuantities[item.id];
-    if (qty === "" || isNaN(Number(qty))) {
-      qty = 0;
-    }
-    updateCartQty(item, qty);
-  };
+    const raw = localQuantities[item.id];
+    const qty = Number(raw);
 
-  const updateCartQty = (item, newQty) => {
-    if (newQty <= 0) {
-      removeItem(item.id);
+    if (raw === "" || isNaN(qty)) {
+      setLocalQuantities((prev) => ({ ...prev, [item.id]: item.quantity }));
       return;
     }
-    updateCartItemQuantity(item.id, item.productId, newQty);
+
+    if (qty <= 0) {
+      removeItem(item);
+      return;
+    }
+
+    if (saveTimersRef.current[item.id]) {
+      clearTimeout(saveTimersRef.current[item.id]);
+      delete saveTimersRef.current[item.id];
+    }
+
+    updateCartItemQuantity(item.id, qty);
   };
+
+  // Cart total 
+  const cartTotalDisplay = useMemo(() => {
+    return cartItems.reduce((sum, item) => {
+      const qty = Number(localQuantities[item.id] ?? item.quantity) || 0;
+      const price = Number(getSafePrice(item));
+      return sum + price * qty;
+    }, 0);
+  }, [cartItems, localQuantities]);
 
   return (
     <div className="container">
@@ -65,11 +150,7 @@ const ViewShoppingCart = () => {
             alt="Empty Cart"
             className={styles.EmptyCartImg}
           />
-          {isLoggedIn ? (
-            <p>Add products to your cart to get started!</p>
-          ) : (
-            <p>Oh no! Your cart is empty. Log in to start adding products.</p>
-          )}
+          <p>Add products to your cart to get started!</p>
         </div>
       ) : (
         <table
@@ -87,6 +168,7 @@ const ViewShoppingCart = () => {
           <tbody>
             {cartItems.map((item) => {
               const price = getSafePrice(item);
+              const displayQty = localQuantities[item.id] ?? item.quantity;
 
               return (
                 <tr key={item.id}>
@@ -105,20 +187,15 @@ const ViewShoppingCart = () => {
                   <td>
                     <input
                       type="number"
-                      value={localQuantities[item.id] ?? item.quantity}
+                      value={displayQty}
                       min="0"
                       step="1"
                       onChange={(e) => handleQtyChange(item, e.target.value)}
                       onBlur={() => handleQtyBlur(item)}
                     />
                   </td>
-                  <td>${price.toFixed(2)}</td>
-                  <td>
-                    $
-                    {(
-                      price * (localQuantities[item.id] ?? item.quantity)
-                    ).toFixed(2)}
-                  </td>
+                  <td>${Number(price).toFixed(2)}</td>
+                  <td>${(Number(price) * (Number(displayQty) || 0)).toFixed(2)}</td>
 
                   <td>
                     <button
@@ -131,14 +208,18 @@ const ViewShoppingCart = () => {
                 </tr>
               );
             })}
-            <tr>
-              <td colSpan="4" className="text-end">
+            <tr className={styles.CartTotalRow}>
+              <td />
+              <td />
+              <td />
+              <td className={styles.CartTotalCell}>
                 <strong>Cart Total</strong>
               </td>
-              <td colSpan="2">
-                <strong>${getCartTotal().toFixed(2)}</strong>
+              <td className={styles.CartTotalCell}>
+                <strong>${cartTotalDisplay.toFixed(2)}</strong>
               </td>
             </tr>
+
             <tr>
               <td colSpan="5" className="text-center">
                 <button
@@ -155,4 +236,5 @@ const ViewShoppingCart = () => {
     </div>
   );
 };
+
 export default ViewShoppingCart;

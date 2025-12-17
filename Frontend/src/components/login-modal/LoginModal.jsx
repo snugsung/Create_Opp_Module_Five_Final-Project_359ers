@@ -1,27 +1,27 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useCart } from "../../context/CartContext";
 import HttpHelper from "../../utils/HttpHelper";
-import {
-  logNetworkError,
-  createUserFriendlyError,
-} from "../../utils/errorLogger";
+import { logNetworkError, createUserFriendlyError } from "../../utils/errorLogger";
 import { setSessionToken } from "../../utils/sessionStorageManager";
 import styles from "./LoginModal.module.css";
 
 /**
  * @name LoginModal
- * @description Modal component for user login
+ * @description Modal component for user login/signup
  * @param {Function} onClose - Callback function to close the modal
- * @param {Function} onLoginSuccess - Callback function called after successful login
+ * @param {Function} onLoginSuccess - Callback function called after successful login/signup
+ * @param {string} message - message shown in login mode (e.g.,"Please log in to continue")
  * @return component
  */
 const LoginModal = ({ onClose, onLoginSuccess, message }) => {
+  // Controls which form the modal displays
+  const [mode, setMode] = useState("login");
+
+  // Shared fields used by both login + signup
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { reloadCartFromServer } = useCart();
-  const [mode, setMode] = useState("login");
+
+  // Signup-only fields used to create a new user
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -31,16 +31,46 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
   const [zipcode, setZipcode] = useState("");
   const [phone, setPhone] = useState("");
   const [profileImage, setProfileImage] = useState("");
+
+  // Stores per-field validation messages
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // Disable body scroll while the modal is open
+  // Stores top-level errors (bad credentials, server message, network issues, etc.)
+  const [error, setError] = useState("");
+
+  // Disables UI / prevents double submits while requests are in flight
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Used to sync the authenticated user's cart after login/signup
+  const { reloadCartFromServer } = useCart();
+
+  // Used only to decide when to show the password requirements hint
+  const [passwordFocused, setPasswordFocused] = useState(false);
+
+  // Used to focus the email field when the modal opens
+  const emailInputRef = useRef(null);
+
+  // Modal behavior: lock background scroll, focus input, allow ESC to close, cleanup on unmount
   useEffect(() => {
     document.body.style.overflow = "hidden";
+    emailInputRef.current?.focus();
+
+    const onKeyDown = (e) => {
+      // Prevent closing mid-request so the user can't interrupt auth flow accidentally
+      if (e.key === "Escape" && !isLoading) {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = "auto";
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [onClose, isLoading]);
 
+  // Clears all fields + errors so switching modes doesn't carry stale input/validation
   const resetForm = () => {
     setEmail("");
     setPassword("");
@@ -55,27 +85,27 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
     setProfileImage("");
     setError("");
     setFieldErrors({});
+    setPasswordFocused(false);
   };
 
+  // Switch to login mode and reset inputs/errors
   const switchToLogin = () => {
     setMode("login");
     resetForm();
   };
 
+  // Switch to signup mode and reset inputs/errors
   const switchToSignup = () => {
     setMode("signup");
     resetForm();
   };
 
+  // Validates signup fields and populates fieldErrors for inline display
   const validateSignup = () => {
     const errors = {};
 
-    if (!firstName.trim()) {
-      errors.firstName = "First name is required.";
-    }
-    if (!lastName.trim()) {
-      errors.lastName = "Last name is required.";
-    }
+    if (!firstName.trim()) errors.firstName = "First name is required.";
+    if (!lastName.trim()) errors.lastName = "Last name is required.";
 
     if (!email.trim()) {
       errors.email = "Email is required.";
@@ -98,15 +128,10 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
       errors.confirmPassword = "Passwords do not match.";
     }
 
-    if (!street.trim()) {
-      errors.street = "Street is required.";
-    }
-    if (!city.trim()) {
-      errors.city = "City is required.";
-    }
-    if (!stateValue.trim()) {
-      errors.state = "State is required.";
-    }
+    if (!street.trim()) errors.street = "Street is required.";
+    if (!city.trim()) errors.city = "City is required.";
+    if (!stateValue.trim()) errors.state = "State is required.";
+
     if (!zipcode.trim()) {
       errors.zipcode = "Zip code is required.";
     } else if (!/^\d{5}$/.test(zipcode)) {
@@ -122,6 +147,8 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
+
+  // Handles both login + signup submissions based on the current mode
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -130,15 +157,19 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
 
     try {
       if (mode === "login") {
-        const response = await HttpHelper("/login", "POST", {
-          email,
-          password,
-        }); // Check for non-200 status codes first
+        // Login request
+        const response = await HttpHelper("/login", "POST", { email, password });
+
+        // Handle backend errors (non-2xx)
         if (!response.ok) {
-          const errorData = await response.json();
-          setError(
-            errorData.message || "Login failed. Please check your credentials."
-          );
+          // Always show user-friendly auth error on 401/403 
+          if (response.status === 401 || response.status === 403) {
+            setError("Invalid email or password.");
+          } else {
+            const errorData = await response.json().catch(() => ({}));
+            setError(errorData.message || "Login failed. Please try again.");
+          }
+
           setIsLoading(false);
           return;
         }
@@ -146,27 +177,28 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
         const data = await response.json();
 
         if (data.token) {
+          // Persist auth token so future API calls are authenticated
           setSessionToken(data.token);
+
+          // Ensure cart reflects the authenticated user immediately
           await reloadCartFromServer();
 
           setIsLoading(false);
-          if (onLoginSuccess) {
-            onLoginSuccess();
-          }
+          if (onLoginSuccess) onLoginSuccess();
           onClose();
         } else {
-          // Fallback error if token is missing but response was successful
           setError("Login failed. No token received.");
           setIsLoading(false);
         }
       } else {
-        // START of ELSE (SIGNUP) BLOCK
+        // Validate signup client-side before sending the request
         const isValid = validateSignup();
         if (!isValid) {
           setIsLoading(false);
           return;
         }
 
+        // Signup request (creating user and expecting auto-login token)
         const response = await HttpHelper("/users", "POST", {
           firstName,
           lastName,
@@ -174,14 +206,15 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
           password,
           street,
           city,
-          state: stateValue,
+          state: stateValue, // backend expects "state"
           zipcode,
-          phoneNumber: phone,
+          phoneNumber: phone, // backend expects "phoneNumber"
           profileImage,
         });
 
+        // Handle backend errors (non-2xx)
         if (!response.ok) {
-          const errorData = await response.json();
+          const errorData = await response.json().catch(() => ({}));
           setError(
             errorData.message ||
               "Signup failed. Please check your information and try again."
@@ -197,43 +230,50 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
           await reloadCartFromServer();
 
           setIsLoading(false);
-          if (onLoginSuccess) {
-            onLoginSuccess();
-          }
-          onClose(); // Close modal after successful signup
+          if (onLoginSuccess) onLoginSuccess();
+          onClose();
         } else {
-          // Fallback error if token is missing but response was successful
-          setError(
-            "Signup successful, but failed to receive authentication token."
-          );
+          setError("Signup successful, but failed to receive authentication token.");
           setIsLoading(false);
         }
-      } // END of ELSE SIGNUP BLOCK
+      }
     } catch (err) {
+      // Logs the raw error for debugging + sets a user-friendly message for the UI
       logNetworkError(err, "LoginModal handleSubmit");
       setError(createUserFriendlyError(err));
       setIsLoading(false);
     }
   };
 
+  // Only show password hint in signup mode when user is interacting or has typed something
+  const showSignupPasswordHint = mode === "signup" && (passwordFocused || password.length > 0);
+
   return (
-    <div className={styles.overlay} onClick={onClose}>
+    // Clicking the dark overlay closes the modal (disabled while loading)
+    <div className={styles.overlay} onClick={!isLoading ? onClose : undefined}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
-          <h5 className={styles.title}>
-            {mode === "login" ? "Login" : "Sign Up"}
-          </h5>
+          <h5 className={styles.title}>{mode === "login" ? "Login" : "Sign Up"}</h5>
           <button
             className={styles.closeButton}
             onClick={onClose}
             disabled={isLoading}
             aria-label="Close"
+            type="button"
           >
             &times;
           </button>
         </div>
+
         <div className={styles.body}>
+          {/* Helper message that only shows on login */}
+          {mode === "login" && message && (
+            <div className={styles.message}>{message}</div>
+          )}
+
+          {/* Main form shared by login + signup */}
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            {/* Signup-only fields */}
             {mode === "signup" && (
               <>
                 <div className={styles.formGroup}>
@@ -242,7 +282,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="text"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.firstName ? styles.inputError : ""
+                    }`}
                     id="firstName"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
@@ -250,9 +292,7 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.firstName && (
-                    <div className={styles.fieldError}>
-                      {fieldErrors.firstName}
-                    </div>
+                    <div className={styles.fieldError}>{fieldErrors.firstName}</div>
                   )}
                 </div>
 
@@ -262,7 +302,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="text"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.lastName ? styles.inputError : ""
+                    }`}
                     id="lastName"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
@@ -270,21 +312,23 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.lastName && (
-                    <div className={styles.fieldError}>
-                      {fieldErrors.lastName}
-                    </div>
+                    <div className={styles.fieldError}>{fieldErrors.lastName}</div>
                   )}
                 </div>
               </>
             )}
 
+            {/* Email field (autofocused on mount) */}
             <div className={styles.formGroup}>
               <label htmlFor="email" className={styles.label}>
                 Email Address
               </label>
               <input
+                ref={emailInputRef}
                 type="email"
-                className={styles.input}
+                className={`${styles.input} ${
+                  fieldErrors.email ? styles.inputError : ""
+                }`}
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -296,29 +340,38 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
               )}
             </div>
 
+            {/* Password field + optional requirements hint */}
             <div className={styles.formGroup}>
               <label htmlFor="password" className={styles.label}>
                 Password
               </label>
               <input
                 type="password"
-                className={styles.input}
+                className={`${styles.input} ${
+                  fieldErrors.password ? styles.inputError : ""
+                }`}
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                onFocus={() => setPasswordFocused(true)}
+                onBlur={() => setPasswordFocused(false)}
                 disabled={isLoading}
                 required
               />
 
-              <small className={styles.passwordHint}>
-                Password must be at least 8 characters, and include at least one
-                uppercase letter and one number.
-              </small>
+              {showSignupPasswordHint && (
+                <small className={styles.passwordHint}>
+                  Password must be at least 8 characters, and include at least one
+                  uppercase letter and one number.
+                </small>
+              )}
+
               {fieldErrors.password && (
                 <div className={styles.fieldError}>{fieldErrors.password}</div>
               )}
             </div>
 
+            {/* Signup-only fields: confirm + address + phone + profile image */}
             {mode === "signup" && (
               <>
                 <div className={styles.formGroup}>
@@ -327,7 +380,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="password"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.confirmPassword ? styles.inputError : ""
+                    }`}
                     id="confirmPassword"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -347,7 +402,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="text"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.street ? styles.inputError : ""
+                    }`}
                     id="street"
                     value={street}
                     onChange={(e) => setStreet(e.target.value)}
@@ -355,9 +412,7 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.street && (
-                    <div className={styles.fieldError}>
-                      {fieldErrors.street}
-                    </div>
+                    <div className={styles.fieldError}>{fieldErrors.street}</div>
                   )}
                 </div>
 
@@ -367,7 +422,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="text"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.city ? styles.inputError : ""
+                    }`}
                     id="city"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
@@ -384,7 +441,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     State
                   </label>
                   <select
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.state ? styles.inputError : ""
+                    }`}
                     id="state"
                     value={stateValue}
                     onChange={(e) => setStateValue(e.target.value)}
@@ -455,7 +514,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="text"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.zipcode ? styles.inputError : ""
+                    }`}
                     id="zipcode"
                     value={zipcode}
                     onChange={(e) => setZipcode(e.target.value)}
@@ -463,9 +524,7 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.zipcode && (
-                    <div className={styles.fieldError}>
-                      {fieldErrors.zipcode}
-                    </div>
+                    <div className={styles.fieldError}>{fieldErrors.zipcode}</div>
                   )}
                 </div>
 
@@ -475,7 +534,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                   </label>
                   <input
                     type="tel"
-                    className={styles.input}
+                    className={`${styles.input} ${
+                      fieldErrors.phone ? styles.inputError : ""
+                    }`}
                     id="phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -499,26 +560,19 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     onChange={(e) => setProfileImage(e.target.value)}
                     disabled={isLoading}
                   />
-                  {fieldErrors.profileImage && (
-                    <div className={styles.fieldError}>
-                      {fieldErrors.profileImage}
-                    </div>
-                  )}
                 </div>
               </>
             )}
 
+            {/* General error area for server/network errors */}
             {error && (
               <div className={styles.error} role="alert">
                 {error}
               </div>
             )}
 
-            <button
-              type="submit"
-              className={styles.button}
-              disabled={isLoading}
-            >
+            {/* Submit button label changes based on mode + loading state */}
+            <button type="submit" className={styles.button} disabled={isLoading}>
               {isLoading
                 ? mode === "login"
                   ? "Logging in..."
@@ -528,32 +582,33 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                 : "Sign up"}
             </button>
           </form>
-          {/* Toggle between login and signup */}
+
+          {/* Toggle between login and signup modes */}
           <div className={styles.toggleWrapper}>
             {mode === "login" ? (
-              <>
-                <p>Don't have an account?</p>
+              <p className={styles.toggleText}>
+                Don&apos;t have an account?{" "}
                 <button
                   type="button"
-                  className={styles.toggleButton}
+                  className={styles.toggleLink}
                   onClick={switchToSignup}
                   disabled={isLoading}
                 >
                   Sign up
                 </button>
-              </>
+              </p>
             ) : (
-              <>
-                <p> Already have an account?</p>
+              <p className={styles.toggleText}>
+                Already have an account?{" "}
                 <button
                   type="button"
-                  className={styles.toggleButton}
+                  className={styles.toggleLink}
                   onClick={switchToLogin}
                   disabled={isLoading}
                 >
                   Log in
                 </button>
-              </>
+              </p>
             )}
           </div>
         </div>
