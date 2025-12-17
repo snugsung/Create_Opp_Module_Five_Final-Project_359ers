@@ -17,6 +17,7 @@ import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import ErrorBoundary from "../error/ErrorBoundary";
 import ProtectedRoute from "../protected-routes/ProtectedRoute";
+import ErrorPage from "../error/ErrorPage"; 
 
 function App() {
   return (
@@ -96,6 +97,11 @@ function App() {
                       path="/departments/:demographic"
                       element={<ProductPage />}
                     />
+
+                    {/* Error Page */}
+                    <Route path="/error/:code" element={<ErrorPage />} />
+                    <Route path="*" element={<ErrorPage code={404} />} />
+
                   </Routes>
                 </main>
                 <Footer />

@@ -162,8 +162,13 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
 
         // Handle backend errors (non-2xx)
         if (!response.ok) {
-          // Always show user-friendly auth error on 401/403 
-          if (response.status === 401 || response.status === 403) {
+          // Always show user-friendly auth error on 400/401/403
+          // (backend may return 400 for validation failures)
+          if (
+            response.status === 400 ||
+            response.status === 401 ||
+            response.status === 403
+          ) {
             setError("Invalid email or password.");
           } else {
             const errorData = await response.json().catch(() => ({}));
@@ -206,9 +211,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
           password,
           street,
           city,
-          state: stateValue, // backend expects "state"
+          state: stateValue, 
           zipcode,
-          phoneNumber: phone, // backend expects "phoneNumber"
+          phoneNumber: phone, 
           profileImage,
         });
 
@@ -233,12 +238,15 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
           if (onLoginSuccess) onLoginSuccess();
           onClose();
         } else {
-          setError("Signup successful, but failed to receive authentication token.");
+          setError(
+            "Signup successful, but failed to receive authentication token."
+          );
           setIsLoading(false);
         }
       }
     } catch (err) {
       // Logs the raw error for debugging + sets a user-friendly message for the UI
+      // With the updated HttpHelper, this catch should only be network/unexpected errors
       logNetworkError(err, "LoginModal handleSubmit");
       setError(createUserFriendlyError(err));
       setIsLoading(false);
@@ -246,7 +254,8 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
   };
 
   // Only show password hint in signup mode when user is interacting or has typed something
-  const showSignupPasswordHint = mode === "signup" && (passwordFocused || password.length > 0);
+  const showSignupPasswordHint =
+    mode === "signup" && (passwordFocused || password.length > 0);
 
   return (
     // Clicking the dark overlay closes the modal (disabled while loading)
@@ -292,7 +301,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.firstName && (
-                    <div className={styles.fieldError}>{fieldErrors.firstName}</div>
+                    <div className={styles.fieldError}>
+                      {fieldErrors.firstName}
+                    </div>
                   )}
                 </div>
 
@@ -312,7 +323,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.lastName && (
-                    <div className={styles.fieldError}>{fieldErrors.lastName}</div>
+                    <div className={styles.fieldError}>
+                      {fieldErrors.lastName}
+                    </div>
                   )}
                 </div>
               </>
@@ -524,7 +537,9 @@ const LoginModal = ({ onClose, onLoginSuccess, message }) => {
                     required
                   />
                   {fieldErrors.zipcode && (
-                    <div className={styles.fieldError}>{fieldErrors.zipcode}</div>
+                    <div className={styles.fieldError}>
+                      {fieldErrors.zipcode}
+                    </div>
                   )}
                 </div>
 
