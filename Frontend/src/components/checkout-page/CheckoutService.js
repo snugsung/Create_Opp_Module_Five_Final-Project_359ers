@@ -1,5 +1,5 @@
-import { api } from "../../utils/api";
-import { logNetworkError } from "../../utils/errorLogger";
+import HttpHelper from "../../utils/HttpHelper";
+import * as Constants from "../../utils/constants";
 
 /**
  *
