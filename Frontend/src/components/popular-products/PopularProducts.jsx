@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import * as Constants from "../../utils/constants";
+import { useNavigate } from "react-router-dom";
 import HttpHelper from "../../utils/HttpHelper";
-import styles from './PopularProducts.module.css';
+import { redirectToError } from "../../utils/errorRedirect";
+import styles from "./PopularProducts.module.css";
 
 const PopularProducts = () => {
   const [products, setProducts] = useState([]);
-  const [apiError, setApiError] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchPopularProducts();
@@ -13,28 +14,22 @@ const PopularProducts = () => {
 
   const fetchPopularProducts = async () => {
     try {
-      const response = await HttpHelper('/products', 'GET');
-      
-      if (response.ok) {
-        const allProducts = await response.json();
-        const popularProducts = allProducts.slice(0, 4);
-        setProducts(popularProducts);
-      } else {
-        throw new Error(Constants.API_ERROR);
+      const response = await HttpHelper("/products", "GET");
+
+      // Redirect to error page if API response is not OK
+      if (!response.ok) {
+        redirectToError(navigate, response);
+        return;
       }
+
+      const allProducts = await response.json();
+      const popularProducts = allProducts.slice(0, 4);
+      setProducts(popularProducts);
     } catch (error) {
-      setApiError(true);
-      console.error('Error fetching popular products:', error);
+      // Redirect to error page for network failures (backend down)
+      redirectToError(navigate, error);
     }
   };
-
-  if (apiError) {
-    return (
-      <div className="alert alert-danger mb-3">
-        {Constants.API_ERROR}
-      </div>
-    );
-  }
 
   if (products.length === 0) {
     return null;
@@ -43,12 +38,8 @@ const PopularProducts = () => {
   return (
     <section className={styles.section}>
       <div className={styles.header}>
-        <h2 className={styles.title}>
-          What's Hot
-        </h2>
-        <p className={styles.subtitle}>
-          Trending This Week
-        </p>
+        <h2 className={styles.title}>What&apos;s Hot</h2>
+        <p className={styles.subtitle}>Trending This Week</p>
       </div>
 
       <div className={styles.productsGrid}>
@@ -62,27 +53,22 @@ const PopularProducts = () => {
 
 const HotProductCard = ({ product, index }) => {
   const featuredImages = [
-    "/images/womens-running-shoe-featured.webp",  
-    "/images/kids-boxing-gloves-featured.webp",    
-    "/images/mens-ice-skates-featured.webp",      
-    "/images/mens-golf-clubs-featured.webp"      
+    "/images/womens-running-shoe-featured.webp",
+    "/images/kids-boxing-gloves-featured.webp",
+    "/images/mens-ice-skates-featured.webp",
+    "/images/mens-golf-clubs-featured.webp",
   ];
 
   const featuredTitles = [
     "AirGlide Women's Pro",
-    "Junior Champ Gloves", 
+    "Junior Champ Gloves",
     "BladeMaster Ice Skates",
-    "Precision Pro Clubs"
+    "Precision Pro Clubs",
   ];
 
-  const featuredCategories = [
-    "Running",
-    "Boxing", 
-    "Hockey",
-    "Golf"
-  ];
+  const featuredCategories = ["Running", "Boxing", "Hockey", "Golf"];
 
-  const imageUrl = featuredImages[index] || '/images/placeholder.webp';
+  const imageUrl = featuredImages[index] || "/images/placeholder.webp";
   const productTitle = featuredTitles[index] || product.name;
   const displayCategory = featuredCategories[index] || product.category;
 
@@ -94,27 +80,17 @@ const HotProductCard = ({ product, index }) => {
           alt={`${product.demographic} ${displayCategory} - ${productTitle}`}
           className={styles.productImage}
         />
-     
-        <span className={styles.rankingBadge}>
-          #{index + 1}
-        </span>
+
+        <span className={styles.rankingBadge}>#{index + 1}</span>
 
         <div className={styles.overlay}>
           <div className={styles.productInfo}>
-            <span className={styles.demographic}>
-              {product.demographic}
-            </span>
-            <h3 className={styles.productTitle}>
-              {productTitle}
-            </h3>
-            <span className={styles.category}>
-              {displayCategory}
-            </span>
+            <span className={styles.demographic}>{product.demographic}</span>
+            <h3 className={styles.productTitle}>{productTitle}</h3>
+            <span className={styles.category}>{displayCategory}</span>
           </div>
-          
-          <button className={styles.viewButton}>
-            Shop Now
-          </button>
+
+          <button className={styles.viewButton}>Shop Now</button>
         </div>
       </div>
     </div>

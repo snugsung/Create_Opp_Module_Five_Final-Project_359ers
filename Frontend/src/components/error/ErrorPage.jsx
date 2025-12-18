@@ -9,7 +9,11 @@ const ErrorPage = ({ code: codeProp }) => {
   const code = useMemo(() => {
     const raw = codeProp ?? params.code;
     const n = Number(raw);
-    return Number.isFinite(n) && n > 0 ? n : 500;
+
+    if (!Number.isFinite(n)) return 500;
+
+    const isValidHttpStatus = n >= 400 && n <= 599;
+    return isValidHttpStatus ? n : 500;
   }, [codeProp, params.code]);
 
   const copy = useMemo(() => {
@@ -19,25 +23,25 @@ const ErrorPage = ({ code: codeProp }) => {
           title: "404",
           subtitle: "Page Not Found",
           body: "Sorry, we don't sell lip gloss here.",
-          imageSrc: "/images/lip-gloss.png",
-          imageAlt: "Lip gloss",
+          imageSrc: "/images/404.png",
+          imageAlt: "404: Not Found"
         };
       case 403:
         return {
           title: "403",
           subtitle: "Forbidden",
           body: "You’re not allowed in this locker room.",
-          imageSrc: "/images/lip-gloss.png",
-          imageAlt: "Lip gloss",
+          imageSrc: "/images/403.png",
+          imageAlt: "403: Forbidden"
         };
       case 500:
       default:
         return {
           title: String(code),
-          subtitle: "Whoops. That one went out of bounds.",
-          body: "Our server pulled something. Give it another shot.",
-          imageSrc: "/images/lip-gloss.png",
-          imageAlt: "Lip gloss",
+          subtitle: "Internal Server Error.",
+          body: "Give it another shot.",
+          imageSrc: "/images/503.png",
+          imageAlt: "500: Server Error"
         };
     }
   }, [code]);

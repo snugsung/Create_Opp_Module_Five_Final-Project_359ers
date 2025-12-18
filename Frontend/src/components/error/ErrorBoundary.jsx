@@ -101,8 +101,8 @@ class ErrorBoundary extends Component {
 
             {/* Error imag */}
             <img
-              src="/images/lip-gloss.png"
-              alt="Lip gloss"
+              src="/images/404.png"
+              alt="404: Not Found"
               style={{
                 width: "min(360px, 100%)",
                 margin: "18px auto 22px",
