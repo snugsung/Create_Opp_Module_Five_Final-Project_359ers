@@ -225,6 +225,7 @@ public class Product {
     return "Product{" +
         "id=" + id +
         ", name='" + name + '\'' +
+        ", price='"+ price + '\'' +
         ", description='" + description + '\'' +
         ", department='" + department + '\'' +
         ", category='" + category + '\'' +
