@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
-import ProductCard from "../product-card/ProductCard";
+import { useNavigate, useParams } from "react-router-dom";
+import ProductCard from "../product-card/ProductCard"; 
 import styles from "./ProductPage.module.css";
-import * as Constants from "../../utils/constants";
+import * as Constants from "../../utils/constants"; 
 import fetchProducts from "./ProductPageService";
-import FiltersSidebar from "../filters/FiltersSidebar";
+import FiltersSidebar from "../filters/FiltersSidebar"; 
 
 const PRODUCTS_PER_PAGE = 20;
 const PAGE_WINDOW_SIZE = 5;
@@ -16,6 +16,7 @@ const PAGE_WINDOW_SIZE = 5;
  */
 const ProductPage = () => {
   const { demographic } = useParams();
+  const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
   const [apiError, setApiError] = useState(false);
@@ -37,7 +38,6 @@ const ProductPage = () => {
     sidebarMode = "sports";
   }
 
-
   // When demographic changes, reset to first page and clear any API error
   useEffect(() => {
     setCurrentPage(1);
@@ -45,9 +45,8 @@ const ProductPage = () => {
   }, [demographic]);
 
   useEffect(() => {
-  setSelectedCategories([]);
-}, [demographic]);
-
+    setSelectedCategories([]);
+  }, [demographic]);
 
   // When filters change, reset pagination back to page 1
   useEffect(() => {
@@ -56,8 +55,9 @@ const ProductPage = () => {
 
   // Fetch all products for the selected department (or all)
   useEffect(() => {
-    fetchProducts(demographic, setProducts, setApiError);
-  }, [demographic]);
+    // Pass navigate so the service can redirect to /error/:code instead of showing inline "oops"
+    fetchProducts(demographic, setProducts, setApiError, navigate);
+  }, [demographic, navigate]);
 
   /**
    * Handler for when the FiltersSidebar changes the selected categories.
@@ -76,9 +76,7 @@ const ProductPage = () => {
       return products;
     }
 
-    return products.filter((product) =>
-      selectedCategories.includes(product.category)
-    );
+    return products.filter((product) => selectedCategories.includes(product.category));
   }, [products, selectedCategories]);
 
   // Total number of filtered results

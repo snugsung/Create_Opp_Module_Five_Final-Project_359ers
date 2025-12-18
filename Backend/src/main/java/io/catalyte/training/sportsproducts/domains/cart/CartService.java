@@ -4,11 +4,11 @@ import java.util.List;
 
 public interface CartService {
 
-    List<CartItemDTO> getCurrentUserCart ();
+  List<CartItemDTO> getCurrentUserCart ();
 
-    CartItemDTO addItem(AddCartItem request);
+  CartItemDTO addItem(AddCartItem request);
 
-    CartItemDTO updateItem(Long cartItemId, UpdateCartItem request);
+  CartItemDTO updateItem(Long cartItemId, UpdateCartItem request);
 
-    void deleteItem(Long cartItemId);
+  void deleteItem(Long cartItemId);
 }

@@ -7,17 +7,13 @@ const Toast = ({ show, message, onClose, variant = "default" }) => {
 
     const timer = setTimeout(() => onClose(), 2000);
     return () => clearTimeout(timer);
-  }, [show]);
+  }, [show, onClose]);
 
   if (!show) return null;
 
   const variantClass = styles[variant] || "";
 
-  return (
-    <div className={`${styles.toast} ${variantClass}`}>
-      {message}
-    </div>
-  );
+  return <div className={`${styles.toast} ${variantClass}`}>{message}</div>;
 };
 
 export default Toast;

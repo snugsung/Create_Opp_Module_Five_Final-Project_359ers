@@ -9,10 +9,11 @@ import LoginIcon from "./LoginIcon";
 import LoginModal from "../login-modal/LoginModal";
 import {
   getSessionTokenContent,
-  clearSessionToken,
+  clearSessionToken
 } from "../../utils/sessionStorageManager";
 import { useCart } from "../../context/CartContext";
 import { useLoginModal } from "../login-modal/LoginModalContext";
+import { useWishlist } from "../wishlist/WishlistContext";
 
 /**
  * @name Header
@@ -21,9 +22,15 @@ import { useLoginModal } from "../login-modal/LoginModalContext";
  */
 const Header = () => {
   const navigate = useNavigate();
-  const { showLoginModal, showLogin, hideLogin, loginModalMsg } =
-    useLoginModal();
+  const {
+    showLoginModal,
+    showLogin,
+    hideLogin,
+    loginModalMsg,
+    runPostLoginAction
+  } = useLoginModal();
   const { cartCount, clearCart } = useCart();
+  const { clearWishlist, loadWishlistForUser } = useWishlist();
   const [apiError] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
@@ -54,23 +61,63 @@ const Header = () => {
       setIsLoggedIn(true);
       setUserEmail(decoded.sub);
       setUserFirstName(decoded.firstName || null);
+      loadWishlistForUser(decoded.sub);
+    }
+    runPostLoginAction();
+  };
+
+  const redirectIfOnProtectedPage = () => {
+    const path = window.location.pathname;
+    if (path === "/cart" || path === "/wishlist" || path === "/checkout") {
+      navigate("/", { replace: true });
     }
   };
 
   const handleLogout = () => {
     clearSessionToken();
     clearCart();
+    clearWishlist();
     setIsLoggedIn(false);
     setUserEmail(null);
     setUserFirstName(null);
+
+    // If user logs out while on a protected page, kick them back home immediately
+    redirectIfOnProtectedPage();
   };
 
   const handleCartClick = () => {
+    const tokenContent = getSessionTokenContent();
+
+    if (!tokenContent) {
+      showLogin("Please log in to view your cart.", () => navigate("/cart"));
+      return;
+    }
+
     navigate("/cart");
   };
 
   const handleWishlistClick = () => {
+    const tokenContent = getSessionTokenContent();
+
+    if (!tokenContent) {
+      showLogin("Please log in to view your wishlist.", () =>
+        navigate("/wishlist")
+      );
+      return;
+    }
+
     navigate("/wishlist");
+  };
+
+  const handleCloseLoginModal = () => {
+    const tokenContent = getSessionTokenContent();
+
+    hideLogin();
+
+    // Only redirect to home when user closes/clicks off without logging in
+    if (!tokenContent) {
+      navigate("/", { replace: true });
+    }
   };
 
   return (
@@ -117,7 +164,7 @@ const Header = () => {
               <LoginIcon
                 isLoggedIn={isLoggedIn}
                 userEmail={userFirstName || userEmail}
-                onLoginClick={() => showLogin("Please log in.")}
+                onLoginClick={() => showLogin()}
                 onLogoutClick={handleLogout}
               />
             </div>
@@ -126,9 +173,10 @@ const Header = () => {
           {apiError && <span>Api Error</span>}
         </div>
       </nav>
+
       {showLoginModal && (
         <LoginModal
-          onClose={hideLogin}
+          onClose={handleCloseLoginModal}
           onLoginSuccess={handleLoginSuccess}
           message={loginModalMsg}
         />

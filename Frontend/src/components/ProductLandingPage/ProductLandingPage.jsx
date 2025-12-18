@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import LoginModal from "../login-modal/LoginModal";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
 import { useWishlist } from "../wishlist/WishlistContext";
 import styles from "./ProductLandingPage.module.css";
+import { useLoginModal } from "../login-modal/LoginModalContext";
+import { redirectToError } from "../../utils/errorRedirect";
 
 /**
  * ProductLandingPage Component
@@ -20,7 +21,7 @@ const ProductLandingPage = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { addToWishlist } = useWishlist();
-  const [showLoginModal, setShowLoginModal] = useState(false);
+  const { showLogin } = useLoginModal();
   const isLoggedIn = !!sessionStorage.getItem("token");
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -41,37 +42,48 @@ const ProductLandingPage = () => {
 
         const response = await HttpHelper(endpoint, "GET");
 
+        // Redirect to ErrorPage for any non-OK HTTP response (404/500/etc.)
         if (!response.ok) {
-          if (response.status === 404) {
-            throw new Error(`Product with ID ${id} not found`);
-          }
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          redirectToError(navigate, response);
+          return;
         }
 
         const data = await response.json();
 
         if (!data) {
-          throw new Error("No product data returned");
+          // If backend returned no data, treat as server-side issue
+          redirectToError(navigate, { status: 500 });
+          return;
         }
 
         setProduct(data);
         setSelectedColor(data.primaryColorCode || "#000000");
       } catch (err) {
         console.error("Error:", err);
-        setError(err.message || "Failed to load product");
+
+        // Redirect to ErrorPage for network failures (backend down) or unexpected errors
+        redirectToError(navigate, err);
+
+        // Keep state consistent in case component is still mounted briefly
+        setError(err?.message || "Failed to load product");
         setProduct(null);
       } finally {
         setLoading(false);
       }
     };
 
+    // Validate the id from the route
     if (id && !isNaN(parseInt(id))) {
       fetchProduct();
     } else {
+      // Invalid ID -> treat like a 404
+      redirectToError(navigate, { status: 404 });
+
+      // Keep local state consistent if the component renders momentarily
       setError("Invalid product ID");
       setLoading(false);
     }
-  }, [id]);
+  }, [id, navigate]);
 
   // Generate a longer description
   const generateLongDescription = (product) => {
@@ -157,10 +169,16 @@ const ProductLandingPage = () => {
 
   const handleAddToCart = () => {
     if (!product) return;
-    if (!sessionStorage.getItem("token")) {
-      setShowLoginModal(true);
+
+    if (!isLoggedIn) {
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the cart
+      showLogin("Please log in to continue.", () => {
+        addToCart(product.id, 1);
+      });
       return;
     }
+
     addToCart(product.id, 1);
     alert(`${product.name} added to cart!`);
   };
@@ -200,7 +218,20 @@ const ProductLandingPage = () => {
     }
 
     if (!isLoggedIn) {
-      setShowLoginModal(true);
+      // If user is not logged in, show the login modal and
+      // after successful login, add the item to the wishlist
+      showLogin("Please log in to continue.", () => {
+        addToWishlist({
+          id: product.id,
+          productId: product.id,
+          title: product.name,
+          price: product.price,
+          image: product.image,
+          description: product.description,
+          quantity: 1,
+        });
+        setIsWishlisted(true);
+      });
       return;
     }
 
@@ -238,6 +269,7 @@ const ProductLandingPage = () => {
           </button>
         </div>
       </header>
+
       {/* Main content - full width */}
       <main className={styles.landingMain}>
         <div className={styles.productHero}>
@@ -257,9 +289,7 @@ const ProductLandingPage = () => {
                 {/* Color selection on image overlay */}
                 {colorOptions.length > 0 && (
                   <div className={styles.imageColorSelector}>
-                    <div className={styles.colorSelectorTitle}>
-                      Select Color
-                    </div>
+                    <div className={styles.colorSelectorTitle}>Select Color</div>
                     <div className={styles.colorSelectorOptions}>
                       {colorOptions.map((color, index) => (
                         <button
@@ -335,9 +365,7 @@ const ProductLandingPage = () => {
           <div className={styles.productDetailsPanel}>
             <div className={styles.productHeader}>
               <div className={styles.productBadges}>
-                <span className={styles.departmentBadge}>
-                  {product.department}
-                </span>
+                <span className={styles.departmentBadge}>{product.department}</span>
                 <span className={styles.typeBadge}>{product.type}</span>
               </div>
               <h1 className={styles.productTitle}>{product.name}</h1>
@@ -347,7 +375,7 @@ const ProductLandingPage = () => {
               </div>
             </div>
 
-            {/* Price section - made smaller */}
+            {/* Price section */}
             <div className={styles.priceSection}>
               <div className={styles.priceDisplay}>
                 <span className={styles.price}>${price.toFixed(2)}</span>
@@ -368,7 +396,7 @@ const ProductLandingPage = () => {
               )}
             </div>
 
-            {/* Color selection (alternative) - made smaller */}
+            {/* Color selection */}
             {colorOptions.length > 0 && (
               <div className={styles.colorSection}>
                 <h3 className={styles.sectionTitle}>
@@ -391,12 +419,8 @@ const ProductLandingPage = () => {
                         style={{ backgroundColor: color.code }}
                       />
                       <div className={styles.colorOptionInfo}>
-                        <div className={styles.colorOptionName}>
-                          {color.name}
-                        </div>
-                        <div className={styles.colorOptionLabel}>
-                          {color.label}
-                        </div>
+                        <div className={styles.colorOptionName}>{color.name}</div>
+                        <div className={styles.colorOptionLabel}>{color.label}</div>
                       </div>
                     </div>
                   ))}
@@ -417,15 +441,11 @@ const ProductLandingPage = () => {
                 </div>
                 <div className={styles.feature}>
                   <span className={styles.featureIcon}>✓</span>
-                  <span className={styles.featureText}>
-                    Enhanced Performance
-                  </span>
+                  <span className={styles.featureText}>Enhanced Performance</span>
                 </div>
                 <div className={styles.feature}>
                   <span className={styles.featureIcon}>✓</span>
-                  <span className={styles.featureText}>
-                    Durable Construction
-                  </span>
+                  <span className={styles.featureText}>Durable Construction</span>
                 </div>
                 <div className={styles.feature}>
                   <span className={styles.featureIcon}>✓</span>
@@ -450,20 +470,18 @@ const ProductLandingPage = () => {
                   <span className={styles.specLabel}>Department</span>
                   <span className={styles.specValue}>{product.department}</span>
                 </div>
+
                 {product.styleNumber && (
                   <div className={styles.specItem}>
                     <span className={styles.specLabel}>Style Number</span>
-                    <span className={styles.specValue}>
-                      {product.styleNumber}
-                    </span>
+                    <span className={styles.specValue}>{product.styleNumber}</span>
                   </div>
                 )}
+
                 {product.globalProductCode && (
                   <div className={styles.specItem}>
                     <span className={styles.specLabel}>Product Code</span>
-                    <span className={styles.specValue}>
-                      {product.globalProductCode}
-                    </span>
+                    <span className={styles.specValue}>{product.globalProductCode}</span>
                   </div>
                 )}
               </div>
@@ -471,6 +489,7 @@ const ProductLandingPage = () => {
           </div>
         </div>
       </main>
+
       {/* Full-width footer for related products */}
       <footer className={styles.landingFooter}>
         <div className={styles.footerContent}>
@@ -483,9 +502,6 @@ const ProductLandingPage = () => {
           </button>
         </div>
       </footer>
-      {showLoginModal && (
-        <LoginModal onClose={() => setShowLoginModal(false)} />
-      )}
     </div>
   );
 };

@@ -16,6 +16,8 @@ import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
 import ErrorBoundary from "../error/ErrorBoundary";
+import ProtectedRoute from "../protected-routes/ProtectedRoute";
+import ErrorPage from "../error/ErrorPage"; 
 
 function App() {
   return (
@@ -39,14 +41,48 @@ function App() {
                         </>
                       }
                     />
+
+                    {/* Single product landing page */}
                     <Route
                       exact
                       path="/product/:id"
                       element={<ProductLandingPage />}
                     />
-                    <Route exact path="/cart" element={<ViewShoppingCart />} />
-                    <Route exact path="/wishlist" element={<Wishlist />} />
-                    <Route exact path="/checkout" element={<CheckoutPage />} />
+
+                    {/* Shopping cart page */}
+                    <Route
+                      exact
+                      path="/cart"
+                      element={
+                        <ProtectedRoute message="Please log in to view your cart.">
+                          <ViewShoppingCart />
+                        </ProtectedRoute>
+                      }
+                    />
+
+                    {/* Wishlist page */}
+                    <Route
+                      exact
+                      path="/wishlist"
+                      element={
+                        <ProtectedRoute message="Please log in to view your wishlist.">
+                          <Wishlist />
+                        </ProtectedRoute>
+                      }
+                    />
+
+                    {/* Checkout page */}
+                    <Route
+                      exact
+                      path="/checkout"
+                      element={
+                        <ProtectedRoute suppressModal={true}>
+                          <CheckoutPage />
+                        </ProtectedRoute>
+                      }
+                    />
+
+                    {/* Order confirmation page */}
                     <Route
                       exact
                       path="/confirmation"
@@ -61,6 +97,11 @@ function App() {
                       path="/departments/:demographic"
                       element={<ProductPage />}
                     />
+
+                    {/* Error Page */}
+                    <Route path="/error/:code" element={<ErrorPage />} />
+                    <Route path="*" element={<ErrorPage code={404} />} />
+
                   </Routes>
                 </main>
                 <Footer />
