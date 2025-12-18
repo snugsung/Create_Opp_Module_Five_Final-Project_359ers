@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
   useCallback,
+  useMemo,
 } from "react";
 import { api } from "../utils/api";
 import { logNetworkError, createUserFriendlyError } from "../utils/errorLogger";
@@ -16,8 +17,32 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
+  // Derived cart total that updates any time cartItems changes (add/remove/update qty)
+  const cartTotal = useMemo(() => {
+    return cartItems.reduce((sum, item) => {
+      const price = Number(item.price ?? 79.99);
+      const qty = Number(item.quantity ?? 0);
+      return sum + price * qty;
+    }, 0);
+  }, [cartItems]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Loads the cart from the server
+  const reloadCartFromServer = useCallback(async () => {
+    try {
+      if (!hasToken()) {
+        setCartItems([]);
+        return;
+      }
+      const data = await api.get("/api/cart");
+      setCartItems(data || []);
+    } catch (err) {
+      logNetworkError(err, "CartContext reloadCartFromServer");
+      setError(createUserFriendlyError(err));
+    }
+  }, []);
 
   useEffect(() => {
     const initCart = async () => {
@@ -61,8 +86,11 @@ export const CartProvider = ({ children }) => {
           (item) => item.productId === serverItem.productId
         );
         if (existing) {
+          // Merge to prevent losing UI fields if the server response is a skinny DTO
           return prev.map((item) =>
-            item.productId === serverItem.productId ? serverItem : item
+            item.productId === serverItem.productId
+              ? { ...item, ...serverItem }
+              : item
           );
         }
         return [...prev, serverItem];
@@ -73,58 +101,112 @@ export const CartProvider = ({ children }) => {
     }
   }, []);
 
-  const removeFromCart = useCallback(async (cartItemId) => {
-    if (!hasToken()) {
-      setError("You must be logged in to modify your cart.");
-      return;
-    }
+  const removeFromCart = useCallback(
+    async (cartItemId) => {
+      if (!hasToken()) {
+        setError("You must be logged in to modify your cart.");
+        return;
+      }
 
-    try {
-      await api.delete(`/api/cart/items/${cartItemId}`);
-
+      // Update UI so totals update immediately
       setCartItems((prev) => prev.filter((item) => item.id !== cartItemId));
-    } catch (err) {
-      logNetworkError(err, "CartContext removeFromCart");
-      setError(createUserFriendlyError(err));
-    }
-  }, []);
+
+      try {
+        await api.delete(`/api/cart/items/${cartItemId}`);
+        // Re-sync with server so it persists across navigation
+        await reloadCartFromServer();
+      } catch (err) {
+        logNetworkError(err, "CartContext removeFromCart");
+        setError(createUserFriendlyError(err));
+        await reloadCartFromServer();
+      }
+    },
+    [reloadCartFromServer]
+  );
 
   const clearCart = () => {
     setCartItems([]);
   };
 
-  const reloadCartFromServer = useCallback(async () => {
+  // Updates cartItems immediately so cartCount/header badge updates right away
+  const setCartItemQuantityLocal = useCallback((cartItemId, newQty) => {
+    const qty = Number(newQty);
+    if (!Number.isFinite(qty)) return;
+
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === cartItemId ? { ...item, quantity: qty } : item
+      )
+    );
+  }, []);
+
+  const persistQuantityToServer = useCallback(async (cartItemId, qty) => {
+    const id = String(cartItemId);
+
+    // PATCH /api/cart/items/{id} with { quantity }
     try {
-      const res = await fetch(`${BASE_URL}/api/cart`, {
-        method: "GET",
-        headers: authHeaders(),
-      });
-      if (!res.ok) throw new Error("Unable to load cart");
-      const data = await res.json();
-      setCartItems(data || []);
+      await api.patch(`/api/cart/items/${id}`, { quantity: qty });
+      return;
     } catch (err) {
-      console.error("Failed to reload cart:", err);
-      setError("Failed to load cart");
+      const status = err?.status;
+
+      // Only attempt fallbacks for "method/route/body" type failures
+      if (![0, 400, 404, 405, 415].includes(status)) {
+        throw err;
+      }
+
+      // PUT /api/cart/items/{id} with { quantity }
+      try {
+        await api.put(`/api/cart/items/${id}`, { quantity: qty });
+        return;
+      } catch (err2) {
+        const status2 = err2?.status;
+        if (![0, 400, 404, 405, 415].includes(status2)) {
+          throw err2;
+        }
+
+        // PUT /api/cart/items with { id, quantity }
+        await api.put("/api/cart/items", { id: cartItemId, quantity: qty });
+      }
     }
   }, []);
 
   const updateCartItemQuantity = useCallback(
     async (cartItemId, newQty) => {
-      if (newQty <= 0) {
+      if (!hasToken()) {
+        setError("You must be logged in to modify your cart.");
+        return;
+      }
+
+      const qty = Number(newQty);
+      if (!Number.isFinite(qty)) return;
+
+      if (qty <= 0) {
         return removeFromCart(cartItemId);
       }
 
+      // Update UI so totals update immediately
+      setCartItems((prev) =>
+        prev.map((item) =>
+          item.id === cartItemId ? { ...item, quantity: qty } : item
+        )
+      );
+
       try {
-        await api.patch(`/api/cart/items/${String(cartItemId)}`, {
-          quantity: newQty,
-        });
-        reloadCartFromServer();
+        // Persist quantity change (with fallbacks for PATCH/PUT differences)
+        await persistQuantityToServer(cartItemId, qty);
+
+        // Always re-fetch server cart so updated values persist across navigation
+        await reloadCartFromServer();
       } catch (err) {
         logNetworkError(err, "CartContext updateCartItemQuantity");
         setError(createUserFriendlyError(err));
+
+        // Re-sync
+        await reloadCartFromServer();
       }
     },
-    [removeFromCart, setCartItems, setError]
+    [removeFromCart, reloadCartFromServer, persistQuantityToServer]
   );
 
   return (
@@ -133,9 +215,11 @@ export const CartProvider = ({ children }) => {
         cartItems,
         setCartItems,
         cartCount,
+        cartTotal,
         loading,
         error,
         addToCart,
+        setCartItemQuantityLocal,
         updateCartItemQuantity,
         removeFromCart,
         clearCart,

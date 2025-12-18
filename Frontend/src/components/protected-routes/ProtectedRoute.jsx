@@ -1,19 +1,39 @@
 import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { getSessionTokenContent } from "../../utils/sessionStorageManager";
 import { useLoginModal } from "../login-modal/LoginModalContext";
-import { useNavigate } from "react-router-dom";
 
-const ProtectedRoute = ({ children, message }) => {
+const ProtectedRoute = ({ children, message, suppressModal = false }) => {
   const tokenContent = getSessionTokenContent();
   const { showLogin } = useLoginModal();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     if (!tokenContent) {
-      showLogin(message);
-      navigate("/", { replace: true });
+      if (suppressModal) {
+        if (location.pathname !== "/") {
+          navigate("/", { replace: true });
+        }
+        return;
+      }
+
+      showLogin(message, () => {
+        navigate(location.pathname, { replace: true });
+      });
+
+      if (location.pathname !== "/") {
+        navigate("/", { replace: true });
+      }
     }
-  }, [tokenContent, message, showLogin, navigate]);
+  }, [
+    tokenContent,
+    suppressModal,
+    message,
+    showLogin,
+    navigate,
+    location.pathname
+  ]);
 
   if (!tokenContent) {
     return null;

@@ -21,8 +21,8 @@ public class CartServiceImpl implements CartService {
     private final ProductRepository productRepository;
 
     public CartServiceImpl(CartItemRepository cartItemRepository,
-                           UserService userService,
-                           ProductRepository productRepository) {
+        UserService userService,
+        ProductRepository productRepository) {
         this.cartItemRepository = cartItemRepository;
         this.userService = userService;
         this.productRepository = productRepository;
@@ -32,14 +32,14 @@ public class CartServiceImpl implements CartService {
     public List<CartItemDTO> getCurrentUserCart() {
         User user = getCurrentUser();
         return cartItemRepository.findByUser(user)
-                .stream()
-                .map(item -> {
-                    Product product = productRepository
-                            .findById(item.getProductId())
-                            .orElse(null);
-                    return CartItemMapper.toDTO(item, product);
-                })
-                .collect(Collectors.toList());
+            .stream()
+            .map(item -> {
+                Product product = productRepository
+                    .findById(item.getProductId())
+                    .orElse(null);
+                return CartItemMapper.toDTO(item, product);
+            })
+            .collect(Collectors.toList());
     }
 
     @Override
@@ -51,12 +51,12 @@ public class CartServiceImpl implements CartService {
         }
 
         int qtyToAdd = (request.getQuantity() == null || request.getQuantity() <= 0)
-                ? 1
-                : request.getQuantity();
+            ? 1
+            : request.getQuantity();
 
         CartItem existing = cartItemRepository
-                .findByUserAndProductId(user, request.getProductId())
-                .orElse(null);
+            .findByUserAndProductId(user, request.getProductId())
+            .orElse(null);
 
         CartItem saved;
         if (existing != null) {
@@ -68,8 +68,8 @@ public class CartServiceImpl implements CartService {
         }
 
         Product product = productRepository
-                .findById(saved.getProductId())
-                .orElse(null);
+            .findById(saved.getProductId())
+            .orElse(null);
 
         return CartItemMapper.toDTO(saved, product);
 
@@ -80,7 +80,7 @@ public class CartServiceImpl implements CartService {
         User user = getCurrentUser();
 
         CartItem item = cartItemRepository.findById(CartItemId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
 
         if (!item.getUser().getId().equals(user.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cannot modify another user's cart");
@@ -95,8 +95,8 @@ public class CartServiceImpl implements CartService {
         CartItem saved = cartItemRepository.save(item);
 
         Product product = productRepository
-                .findById(saved.getProductId())
-                .orElse(null);
+            .findById(saved.getProductId())
+            .orElse(null);
 
         return CartItemMapper.toDTO(saved, product);
     }
@@ -106,7 +106,7 @@ public class CartServiceImpl implements CartService {
         User user = getCurrentUser();
 
         CartItem item = cartItemRepository.findById(cartItemId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
 
         if (!item.getUser().getId().equals(user.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cannot delete another user's cart item");

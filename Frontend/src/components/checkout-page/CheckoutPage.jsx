@@ -34,9 +34,65 @@ const CheckoutPage = () => {
     setDeliveryData({ ...deliveryData, [e.target.id]: e.target.value });
   };
 
-  const handleCheck = () => {
-    setChecked(!checked);
+  // Helper fuunction to copy delivery fields into billing fields
+  const syncBillingFromDelivery = (delivery) => {
+    setBillingData((prev) => ({
+      ...prev,
+      billingFirstName: delivery.firstName || "",
+      billingLastName: delivery.lastName || "",
+      billingStreet: delivery.street || "",
+      billingStreet2: delivery.street2 || "",
+      billingCity: delivery.city || "",
+      billingState: delivery.state || "",
+      billingZip: delivery.zip || "",
+    }));
   };
+
+  // Helper function to clear only the billing address fields 
+  const clearBillingAddressFields = () => {
+    setBillingData((prev) => ({
+      ...prev,
+      billingFirstName: "",
+      billingLastName: "",
+      billingStreet: "",
+      billingStreet2: "",
+      billingCity: "",
+      billingState: "",
+      billingZip: "",
+    }));
+  };
+
+  const handleCheck = () => {
+    setChecked((prevChecked) => {
+      const nextChecked = !prevChecked;
+
+      if (nextChecked) {
+        // On => populate from delivery
+        syncBillingFromDelivery(deliveryData);
+      } else {
+        // Off => clear billing address fields
+        clearBillingAddressFields();
+      }
+
+      return nextChecked;
+    });
+  };
+
+  // Keep billing synced if delivery changes while checked
+  useEffect(() => {
+    if (checked) {
+      syncBillingFromDelivery(deliveryData);
+    }
+  }, [
+    checked,
+    deliveryData.firstName,
+    deliveryData.lastName,
+    deliveryData.street,
+    deliveryData.street2,
+    deliveryData.city,
+    deliveryData.state,
+    deliveryData.zip,
+  ]);
 
   // Redirect if cart is empty
   useEffect(() => {
@@ -73,7 +129,7 @@ const CheckoutPage = () => {
           zip: "",
         }));
 
-        // Pre-populate billing email
+        // Keep email/phone stored for backend use even if not shown in UI 
         setBillingData((prev) => ({
           ...prev,
           email: userData.email || "",
@@ -106,19 +162,7 @@ const CheckoutPage = () => {
       errors.zip = "Zip code must be 5 digits";
     }
 
-    // Billing Details Validation
-    if (!billingData.email?.trim()) {
-      errors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(billingData.email)) {
-      errors.email = "Invalid email format";
-    }
-
-    if (!billingData.phone?.trim()) {
-      errors.phone = "Phone is required";
-    } else if (!/^\d{3}-\d{3}-\d{4}$/.test(billingData.phone.trim())) {
-      errors.phone = "Phone must be in format: XXX-XXX-XXXX";
-    }
-
+    // Payment Validation
     if (!billingData.creditCard?.trim()) {
       errors.creditCard = "Credit card is required";
     } else if (
@@ -143,8 +187,14 @@ const CheckoutPage = () => {
       errors.cardholder = "Cardholder name is required";
     }
 
-    // Billing Address Validation (if not using same as delivery)
+    // Billing Address Validation
+    // If checked, it’s derived from delivery so delivery validation is enough.
+    // If not checked, validate billing fields.
     if (!checked) {
+      if (!billingData.billingFirstName?.trim())
+        errors.billingFirstName = "First name is required";
+      if (!billingData.billingLastName?.trim())
+        errors.billingLastName = "Last name is required";
       if (!billingData.billingStreet?.trim())
         errors.billingStreet = "Billing street is required";
       if (!billingData.billingCity?.trim())
@@ -181,36 +231,41 @@ const CheckoutPage = () => {
 
     try {
       const productData = cartItems.map((item) => ({
-        id: item.productId ?? item.id,
+        product: {
+          id: item.productId ?? item.id,
+        },
         quantity: item.quantity,
       }));
 
       const deliveryAddress = {
         firstName: deliveryData.firstName.trim(),
         lastName: deliveryData.lastName.trim(),
-        street: deliveryData.street.trim(),
-        street2: deliveryData.street2?.trim() || "",
-        city: deliveryData.city.trim(),
-        state: deliveryData.state,
-        zip: deliveryData.zip.trim(),
+        deliveryStreet: deliveryData.street.trim(),
+        deliveryStreet2: deliveryData.street2?.trim() || "",
+        deliveryCity: deliveryData.city.trim(),
+        deliveryState: deliveryData.state,
+        deliveryZip: parseInt(deliveryData.zip.trim(), 10),
       };
 
       const billingAddress = {};
+
       if (checked) {
-        billingAddress.street = deliveryAddress.street;
-        billingAddress.street2 = deliveryAddress.street2;
-        billingAddress.city = deliveryAddress.city;
-        billingAddress.state = deliveryAddress.state;
-        billingAddress.zip = deliveryAddress.zip;
+        billingAddress.billingStreet = deliveryAddress.deliveryStreet;
+        billingAddress.billingStreet2 = deliveryAddress.deliveryStreet2;
+        billingAddress.billingCity = deliveryAddress.deliveryCity;
+        billingAddress.billingState = deliveryAddress.deliveryState;
+        billingAddress.billingZip = deliveryAddress.deliveryZip;
       } else {
-        billingAddress.street = billingData.billingStreet.trim();
-        billingAddress.street2 = billingData.billingStreet2?.trim() || "";
-        billingAddress.city = billingData.billingCity.trim();
-        billingAddress.state = billingData.billingState;
-        billingAddress.zip = billingData.billingZip.trim();
+        billingAddress.billingStreet = (billingData.billingStreet || "").trim();
+        billingAddress.billingStreet2 = (billingData.billingStreet2 || "").trim();
+        billingAddress.billingCity = (billingData.billingCity || "").trim();
+        billingAddress.billingState = billingData.billingState;
+        billingAddress.billingZip = parseInt((billingData.billingZip || "0"), 10);
       }
-      billingAddress.email = billingData.email.trim();
-      billingAddress.phone = billingData.phone.trim();
+
+      // Still recorded/sent to backend even if not shown in UI
+      billingAddress.email = (billingData.email || "").trim();
+      billingAddress.phone = (billingData.phone || "").trim();
 
       const creditCard = {
         cardNumber: billingData.creditCard.trim().replace(/\s/g, ""),
@@ -248,38 +303,58 @@ const CheckoutPage = () => {
         onClose={() => setShowToast(false)}
       />
 
-      <div className={`${styles.step} ${styles.order}`}>
-        <h3 className={styles.title}>1. Review Order</h3>
-        <ReviewOrderWidget deliveryState={deliveryData.state} />
-      </div>
-      <div className={`${styles.step} ${styles.delivery}`}>
-        <h3 className={styles.title}>2. Delivery Address</h3>
-        <DeliveryAddress
-          onChange={onDeliveryChange}
-          deliveryData={deliveryData}
-          errors={validationErrors}
-        />
-        <label htmlFor="useSame" className={styles.sameAddressText}>
-          <div className={styles.useSameAddress}>
-            <input
-              id="useSame"
-              onChange={handleCheck}
-              type="checkbox"
-              checked={checked}
+      <div className={styles.checkoutLayout}>
+        <div className={styles.leftColumn}>
+          <div className={styles.topRow}>
+            <div className={`${styles.step} ${styles.delivery}`}>
+              <h3 className={styles.title}>Delivery Address</h3>
+              <DeliveryAddress
+                onChange={onDeliveryChange}
+                deliveryData={deliveryData}
+                errors={validationErrors}
+              />
+            </div>
+
+            <div className={`${styles.step} ${styles.billing}`}>
+              <h3 className={styles.title}>Billing Address</h3>
+
+              <BillingDetails
+                onChange={onBillingChange}
+                billingData={billingData}
+                useShippingForBilling={checked}
+                errors={validationErrors}
+                mode="billing"
+              />
+
+              <label htmlFor="useSame" className={styles.sameAddressText}>
+                <input
+                  id="useSame"
+                  onChange={handleCheck}
+                  type="checkbox"
+                  checked={checked}
+                />
+                Same as delivery address
+              </label>
+            </div>
+          </div>
+
+          <div className={`${styles.step} ${styles.payment}`}>
+            <h3 className={styles.title}>Payment Information</h3>
+            <BillingDetails
+              onChange={onBillingChange}
+              billingData={billingData}
+              errors={validationErrors}
+              mode="payment"
             />
           </div>
-          Same Billing Address
-        </label>
+        </div>
+
+        <div className={`${styles.step} ${styles.order}`}>
+          <h3 className={styles.title}>Review Order</h3>
+          <ReviewOrderWidget deliveryState={deliveryData.state} />
+        </div>
       </div>
-      <div className={`${styles.step} ${styles.payment}`}>
-        <h3 className={styles.title}>3. Billing Details</h3>
-        <BillingDetails
-          onChange={onBillingChange}
-          billingData={billingData}
-          useShippingForBilling={checked}
-          errors={validationErrors}
-        />
-      </div>
+
       <div className={styles.payNow}>
         <button
           onClick={() => navigate("/cart")}

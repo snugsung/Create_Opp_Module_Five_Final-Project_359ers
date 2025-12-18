@@ -1,7 +1,13 @@
+import { useEffect } from "react";
 import { useCart } from "../../context/CartContext";
-import OrderItem from './OrderItem';
-import { getSubtotal, getSalesTax, getTotal, getTaxRate } from './ReviewOrderWidgetService';
-import styles from './ReviewOrderWidget.module.css';
+import OrderItem from "./OrderItem";
+import {
+  getSubtotal,
+  getSalesTax,
+  getTotal,
+  getTaxRate,
+} from "./ReviewOrderWidgetService";
+import styles from "./ReviewOrderWidget.module.css";
 
 /**
  * @name ReviewOrderWidget
@@ -9,9 +15,13 @@ import styles from './ReviewOrderWidget.module.css';
  * @return component
  */
 const ReviewOrderWidget = ({ deliveryState }) => {
-  const {
-    cartItems
-  } = useCart();
+  const { cartItems, reloadCartFromServer } = useCart();
+
+  // Ensure checkout always reflects the latest persisted cart state
+  useEffect(() => {
+    reloadCartFromServer();
+  }, [reloadCartFromServer]);
+
   return (
     <>
       {cartItems.map((item) => {
@@ -31,7 +41,9 @@ const ReviewOrderWidget = ({ deliveryState }) => {
           />
         );
       })}
+
       <hr />
+
       <div className={styles.subtotal}>
         <div>
           <p>Subtotal</p>
@@ -40,6 +52,7 @@ const ReviewOrderWidget = ({ deliveryState }) => {
           <p>{getSubtotal(cartItems)}</p>
         </div>
       </div>
+
       <div className={styles.subtotal}>
         <div>
           <p>Sales Tax ({getTaxRate(deliveryState)}%)</p>
@@ -48,13 +61,19 @@ const ReviewOrderWidget = ({ deliveryState }) => {
           <p>{getSalesTax(cartItems, deliveryState)}</p>
         </div>
       </div>
+
       <hr />
+
       <div className={styles.total}>
         <div>
-          <p><strong>Total</strong></p>
+          <p>
+            <strong>Total</strong>
+          </p>
         </div>
         <div className={styles.price}>
-          <p><strong>{getTotal(cartItems, deliveryState)}</strong></p>
+          <p>
+            <strong>{getTotal(cartItems, deliveryState)}</strong>
+          </p>
         </div>
       </div>
     </>

@@ -22,7 +22,6 @@
   vertical-align: middle; 
 }
 
-
 input[type="number"] {
   width: 40px; 
   padding: 0.25rem; 
@@ -30,16 +29,17 @@ input[type="number"] {
   font-size: 0.9rem;
 }
 
-.EmtpyCartImg {
+.EmptyCartImg {
   width: 100px;
   height: auto;
   max-height: 120px;
   object-fit: cover;
   border-radius: 5px;
 }
+
 .RemoveButton,
 .AddButton {
-  background-color: #1A2A6C; /* darkest blue in your scheme */
+  background-color: #1A2A6C; 
   color: white;
   border: none;
   padding: 0.4rem 0.8rem;
@@ -67,7 +67,6 @@ input[type="number"] {
   color: #435C9C;
 }
 
-
 .EmptyMessage img {
   max-width: 200px;
   margin-bottom: 1rem;
@@ -90,4 +89,14 @@ input[type="number"] {
 .CheckoutButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(67, 92, 156, 0.3);
+}
+
+.CartTotalRow td {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.CartTotalCell {
+  text-align: center;
+  vertical-align: middle;
 }

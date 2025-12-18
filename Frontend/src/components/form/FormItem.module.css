@@ -1,12 +1,33 @@
-.input {
-  margin-top: .5em;
+.formItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   width: 100%;
-  padding: .5em;
-  box-sizing: border-box;
 }
 
 .label {
   font-weight: 700;
   color: #666666;
-  margin-bottom: .5em;
+  margin: 0;
+}
+
+.input {
+  width: 100%;
+  padding: 0.6em;
+  box-sizing: border-box;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  height: 44px;
+  font-size: 1rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8ca3d4;
+  box-shadow: 0 0 0 3px rgba(140, 163, 212, 0.25);
+}
+
+.input:disabled {
+  background: #f3f3f3;
+  cursor: not-allowed;
 }
