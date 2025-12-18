@@ -136,25 +136,6 @@ const ProductLandingPage = () => {
       ].filter((color) => color.code && color.code !== "#ffffff")
     : [];
 
-  // Generate price
-  const getPrice = () => {
-    let basePrice = 79.99;
-    if (product) {
-      const category = product.category?.toLowerCase();
-      if (category === "golf") basePrice = 129.99;
-      else if (category === "soccer") basePrice = 89.99;
-      else if (category === "basketball") basePrice = 99.99;
-      else if (category === "hockey") basePrice = 149.99;
-      else if (category === "football") basePrice = 109.99;
-      else if (category === "running") basePrice = 119.99;
-      else if (category === "baseball") basePrice = 79.99;
-      else if (category === "skateboarding") basePrice = 69.99;
-      else if (category === "boxing") basePrice = 59.99;
-      else if (category === "weightlifting") basePrice = 89.99;
-    }
-    return basePrice;
-  };
-
   const handleAddToCart = () => {
     if (!product) return;
     if (!sessionStorage.getItem("token")) {
@@ -191,7 +172,7 @@ const ProductLandingPage = () => {
 
   const imageSrc = product.image || Constants.PLACEHOLDER_IMAGE;
   const longDescription = generateLongDescription(product);
-  const price = getPrice();
+  const price = product?.price || 0.0; //Get price from backend
 
   const handleWishlistClick = (product, event) => {
     if (event) {
@@ -289,7 +270,7 @@ const ProductLandingPage = () => {
                     onClick={handleAddToCart}
                   >
                     <span className={styles.buttonIcon}>🛒</span>
-                    Add to Cart • ${price.toFixed(2)}
+                    Add to Cart • ${Number(price).toFixed(2)}
                   </button>
                   <button
                     className={styles.buyNowButton}

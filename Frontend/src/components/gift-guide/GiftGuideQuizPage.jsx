@@ -1,12 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./GiftGuideQuizPage.module.css";
-import { CATEGORY_IMAGES } from "../../utils/constants";
 
 const QUIZ_DATA = [
   {
     id: 1,
     question: "Who are you shopping for?",
-    key: "Department",
+    key: "department",
     choices: [
       { text: "Men", value: "Men" },
       { text: "Women", value: "Women" },
@@ -17,7 +17,7 @@ const QUIZ_DATA = [
   {
     id: 2,
     question: "What type of gift are you looking for?",
-    key: "Type",
+    key: "type",
     choices: [
       {
         text: "Clothing",
@@ -49,25 +49,13 @@ const QUIZ_DATA = [
   {
     id: 3,
     question: "What are they most interested in?",
-    key: "Category",
-    choices: [
-      //   { text: "Running", value: "Running" },
-      //   { text: "Basketball", value: "Basketball" },
-      //   { text: "Football", value: "Football" },
-      //   { text: "Soccer", value: "Soccer" },
-      //   { text: "Baseball", value: "Baseball" },
-      //   { text: "Hockey", value: "Hockey" },
-      //   { text: "Golf", value: "Golf" },
-      //   { text: "Skateboarding", value: "Skateboarding" },
-      //   { text: "Boxing", value: "Boxing" },
-      //   { text: "Weightlifting", value: "Weightlifting" },
-      //   { text: "Not sure / Surprise me", value: "Surprise" },
-    ],
+    key: "category",
+    choices: [],
   },
   {
     id: 4,
     question: "What's your budget range?",
-    key: "Budget",
+    key: "budget",
     choices: [
       { text: "Under $25", value: "low" },
       { text: "$25–$50", value: "medium" },
@@ -77,7 +65,6 @@ const QUIZ_DATA = [
   },
 ];
 
-const types = ["Pant", "Short", "Jacket", "Hoodie", "Tank Top"];
 const categories = [
   "Golf",
   "Soccer",
@@ -91,25 +78,11 @@ const categories = [
   "Weightlifting",
 ];
 const petsCategories = ["Food", "Toys", "Accessories", "Health"];
-const adjectives = [
-  "Lightweight",
-  "Slim",
-  "Shock Absorbing",
-  "Exotic",
-  "Elastic",
-  "Fashionable",
-  "Trendy",
-  "Next Gen",
-  "Colorful",
-  "Comfortable",
-  "Water Resistant",
-  "Wicking",
-  "Heavy Duty",
-];
+
 const randomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const getRandomItem = randomItem;
 
 const GiftGuideQuizPage = () => {
+  const navigate = useNavigate();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -119,12 +92,13 @@ const GiftGuideQuizPage = () => {
   const currentQuestionData = QUIZ_DATA[currentQuestion];
 
   const handleAnswer = async (key, value) => {
-    let nextQuestion = currentQuestion + 1;
     const newAnswers = { ...answers, [key]: value };
     setAnswers(newAnswers);
 
-    if (key === "Department" && value === "Pets") {
-      nextQuestion = 2; // Index 2 is the 3rd question (Category)
+    let nextQuestion = currentQuestion + 1;
+
+    if (key === "department" && value === "Pets") {
+      nextQuestion = 2; //If Fur Babies is selected, skips to Pets categories
     }
 
     if (nextQuestion < QUIZ_DATA.length) {
@@ -138,18 +112,15 @@ const GiftGuideQuizPage = () => {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              department:
-                newAnswers.Department === "Pets"
-                  ? "Pet"
-                  : newAnswers.Department,
+              department: newAnswers.department,
               category:
-                newAnswers.Category === "Surprise"
+                newAnswers.category === "Surprise"
                   ? randomItem(categories)
-                  : newAnswers.Category,
-              type: Array.isArray(newAnswers.Type)
-                ? randomItem(newAnswers.Type)
-                : newAnswers.Type,
-              budget: newAnswers.Budget,
+                  : newAnswers.category,
+              type: Array.isArray(newAnswers.type)
+                ? randomItem(newAnswers.type)
+                : newAnswers.type,
+              budget: newAnswers.budget,
             }),
           }
         );
@@ -166,15 +137,6 @@ const GiftGuideQuizPage = () => {
     }
   };
 
-  const getImagePath = (category) => {
-    if (category === "Surprise") {
-      const allImagePaths = Object.values(CATEGORY_IMAGES);
-      return randomItem(allImagePaths);
-    }
-    if (CATEGORY_IMAGES[category]) {
-      return CATEGORY_IMAGES[category];
-    }
-  };
   const ResultModal = ({ result, onClose }) => {
     if (!result) return null;
 
@@ -189,7 +151,9 @@ const GiftGuideQuizPage = () => {
             alt={result.name}
             className={styles.resultImage}
           />
-          <p className={styles.productPrice}>${result.price}</p>
+          <p className={styles.productPrice}>
+            ${Number(result.price).toFixed(2)}
+          </p>
           <h3 className={styles.productName}>{result.name}</h3>
           <p className={styles.resultDetails}>
             ({result.department} Gift, Category: {result.category})
@@ -198,8 +162,14 @@ const GiftGuideQuizPage = () => {
             <button onClick={onClose} className={styles.modalButton}>
               Start New Quiz
             </button>
-            <button onClick={onClose} className={styles.modalButton}>
-              Browse Products
+            <button
+              onClick={() => {
+                onClose();
+                navigate(`/product/${result.id}`);
+              }}
+              className={styles.modalButton}
+            >
+              View Product
             </button>
           </div>
         </div>
@@ -226,8 +196,8 @@ const GiftGuideQuizPage = () => {
             Q{currentQuestionData.id}: {currentQuestionData.question}
           </h2>
           <div className={styles.choicesContainer}>
-            {(currentQuestionData.key === "Category"
-              ? answers.Department === "Pets"
+            {(currentQuestionData.key === "category"
+              ? answers.department === "Pets"
                 ? petsCategories
                 : categories
               : currentQuestionData.choices
