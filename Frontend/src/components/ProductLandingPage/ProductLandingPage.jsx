@@ -371,6 +371,14 @@ const ProductLandingPage = () => {
                   </button>
                 </div>
               </div>
+
+              {/* MOVED: Similar Products Section - NOW UNDER ACTION BUTTONS */}
+              {similarProducts.length > 0 && (
+                <SimilarProducts 
+                  similarProducts={similarProducts} 
+                  currentProductId={product.id} 
+                />
+              )}
             </div>
           </div>
 
@@ -511,14 +519,7 @@ const ProductLandingPage = () => {
                 )}
               </div>
             </div>
-
-            {/* Similar Products Section */}
-            {similarProducts.length > 0 && (
-              <SimilarProducts 
-                similarProducts={similarProducts} 
-                currentProductId={product.id} 
-              />
-            )}
+            {/* REMOVED: Similar Products Section from here */}
           </div>
         </div>
       </main>
