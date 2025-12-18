@@ -6,7 +6,7 @@ import styles from "./CollectionPage.module.css";
 const GIFTS_ITEMS = [
   {
     id: 101,
-    name: "Left Collection Trainer",
+    name: "New Balance Trainers",
     description: "Lightweight trainers for everyday workouts.",
     price: 89.99,
     image: "/images/running1.webp", 
@@ -16,7 +16,7 @@ const GIFTS_ITEMS = [
   },
   {
     id: 102,
-    name: "Left Collection Hoodie",
+    name: "Hockey Stick",
     description: "Soft fleece hoodie for cool weather.",
     price: 69.99,
     image: "/images/hockey1.jpg",
@@ -26,7 +26,7 @@ const GIFTS_ITEMS = [
   },
   {
     id: 103,
-    name: "Left Collection Shorts",
+    name: " Oftec Ice Skates ",
     description: "Breathable shorts for running or training.",
     price: 39.99,
     image: "/images/mens-ice-skates-featured.webp",
@@ -36,7 +36,7 @@ const GIFTS_ITEMS = [
   },
   {
     id: 104,
-    name: "Left Collection Cap",
+    name: "Brava Soccer Ball",
     description: "Classic sports cap with adjustable strap.",
     price: 24.99,
     image: "/images/soccer2.webp",
@@ -46,7 +46,7 @@ const GIFTS_ITEMS = [
   },
   {
     id: 105,
-    name: "Left Collection Socks",
+    name: "Mamba Boxing Gloves",
     description: "Cushioned crew socks in a 3-pack.",
     price: 14.99,
     image: "/images/kids-boxing-gloves-featured.webp",
@@ -59,7 +59,7 @@ const GIFTS_ITEMS = [
 const WINTER_ITEMS = [
   {
     id: 201,
-    name: "Right Collection Running Shoe",
+    name: "Winter Ready Football",
     description: "Responsive running shoe for daily mileage.",
     price: 119.99,
     image: "/images/football1.png",
@@ -69,7 +69,7 @@ const WINTER_ITEMS = [
   },
   {
     id: 202,
-    name: "Right Collection Leggings",
+    name: "Winter Reday Golf Balls",
     description: "High-waisted leggings with stretch fit.",
     price: 59.99,
     image: "/images/golf1.png",
@@ -79,7 +79,7 @@ const WINTER_ITEMS = [
   },
   {
     id: 203,
-    name: "Right Collection Sports Bra",
+    name: "Winter Ready Lifting Gloves",
     description: "Medium-support sports bra.",
     price: 39.99,
     image: "/images/weightlifting-mens3.jpg",
@@ -89,7 +89,7 @@ const WINTER_ITEMS = [
   },
   {
     id: 204,
-    name: "Right Collection Jacket",
+    name: "Winter Ready Basketball",
     description: "Lightweight windbreaker for outdoor training.",
     price: 99.99,
     image: "/images/basketball1.png",
@@ -99,7 +99,7 @@ const WINTER_ITEMS = [
   },
   {
     id: 205,
-    name: "Right Collection Duffel",
+    name: "Winter Ready Skateboard",
     description: "Spacious training duffel with multiple pockets.",
     price: 79.99,
     image: "/images/skateboard1.png",
