@@ -63,8 +63,10 @@ public class ProductServiceImpl implements ProductService {
   }
 
   /**
-   * @param answers
-   * @return
+   * Selects a recommended product based on user answers from Gift Guide Quiz
+   * filters by department,category, type,a nd budget
+   * @param answers A Map containing quiz selections
+   * @return The recommended Product object
    */
   @Override
   public Product getRecommendation(Map<String, String> answers) {
