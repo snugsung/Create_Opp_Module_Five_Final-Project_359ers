@@ -3,10 +3,15 @@ import { useState, useEffect, useRef } from "react";
 import styles from "./ProfileMenu.module.css";
 import { getCurrentUser } from "../../services/UserService";
 
-const ProfileMenu = ({ userEmail, onClose, onLogout }) => {
+const ProfileMenu = ({ userEmail, onClose, onLogout, navigate }) => {
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
   const menuRef = useRef(null);
+
+  const handleViewPurchases = () => {
+    navigate("/purchase-history");
+    onClose();
+  };
 
   // Fetch user data when component mounts
   useEffect(() => {
@@ -163,6 +168,9 @@ const ProfileMenu = ({ userEmail, onClose, onLogout }) => {
           {/* Actions */}
           <div className={styles.actions}>
             <button className={styles.editButton}>Edit Profile</button>
+            <button className={styles.purchasesButton} onClick={handleViewPurchases}>
+              View Past Purchases
+            </button>
             <button className={styles.logoutButton} onClick={onLogout}>
               Logout
             </button>

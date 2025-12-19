@@ -1,0 +1,268 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 80vh;
+}
+
+.header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.header h1 {
+  color: #435c9c;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #435c9c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Error State */
+.error {
+  text-align: center;
+  padding: 3rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.error h2 {
+  color: #856404;
+  margin-bottom: 1rem;
+}
+
+.error p {
+  color: #856404;
+}
+
+/* Empty State */
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.empty h2 {
+  color: #435c9c;
+  margin-bottom: 1rem;
+}
+
+.empty p {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+}
+
+/* Purchases List */
+.purchasesList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Purchase Card */
+.purchaseCard {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.purchaseCard:hover {
+  box-shadow: 0 4px 16px rgba(67, 92, 156, 0.15);
+}
+
+/* Purchase Header */
+.purchaseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #435c9c;
+  margin-bottom: 1.5rem;
+}
+
+.purchaseInfo h3 {
+  color: #435c9c;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.itemCount {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.purchaseTotal {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #435c9c;
+}
+
+/* Products Section */
+.productsSection {
+  margin-bottom: 1.5rem;
+}
+
+.productsSection h4 {
+  color: #435c9c;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.productsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.productItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.productImage {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.productDetails {
+  flex: 1;
+}
+
+.productName {
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.productMeta {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.productTotal {
+  font-weight: 700;
+  color: #435c9c;
+  font-size: 1.2rem;
+}
+
+/* Address Section */
+.addressSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e8e8e8;
+}
+
+.addressColumn h4 {
+  color: #435c9c;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.address {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.address p {
+  margin: 0.25rem 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+.contactInfo {
+  color: #666 !important;
+  font-size: 0.9rem !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .purchaseHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .purchaseTotal {
+    font-size: 1.5rem;
+  }
+
+  .addressSection {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .productItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .productImage {
+    width: 100%;
+    height: 150px;
+  }
+
+  .productTotal {
+    align-self: flex-end;
+  }
+}

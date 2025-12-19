@@ -215,6 +215,7 @@ const Header = () => {
           userEmail={userFirstName || userEmail}
           onClose={() => setShowProfileMenu(false)}
           onLogout={handleLogout}
+          navigate={navigate}
         />
       )}
     </>

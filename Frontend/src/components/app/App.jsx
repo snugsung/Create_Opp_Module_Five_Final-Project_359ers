@@ -22,7 +22,8 @@ import ErrorBoundary from "../error/ErrorBoundary";
 import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
 import HolidayDecoration from "../holidayDecoration/HolidayDecoration";
 import ProtectedRoute from "../protected-routes/ProtectedRoute";
-import ErrorPage from "../error/ErrorPage"; 
+import ErrorPage from "../error/ErrorPage";
+import PurchaseHistory from "../purchase-history/PurchaseHistory"; 
 
 function App() {
   return (
@@ -66,6 +67,7 @@ function AppContent() {
                   <Route path="/cart" element={<ProtectedRoute message="Please log in to view your cart."><ViewShoppingCart /></ProtectedRoute>} />
                   <Route path="/wishlist" element={<ProtectedRoute message="Please log in to view your cart."><Wishlist /></ProtectedRoute>} />
                   <Route path="/checkout" element={<ProtectedRoute suppressModal={true}><CheckoutPage /></ProtectedRoute>} />
+                  <Route path="/purchase-history" element={<ProtectedRoute message="Please log in to view your purchase history."><PurchaseHistory /></ProtectedRoute>} />
                   <Route path="/confirmation" element={<ConfirmationPage />} />
                   <Route path="/search" element={<SearchResultsPage />} />
                   <Route

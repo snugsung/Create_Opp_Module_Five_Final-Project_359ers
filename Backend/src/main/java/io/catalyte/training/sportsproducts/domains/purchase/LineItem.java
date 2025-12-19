@@ -85,16 +85,16 @@ public class LineItem {
     if (quantity != lineItem.quantity) {
       return false;
     }
-    if (!Objects.equals(purchase, lineItem.purchase)) {
-      return false;
-    }
-    return Objects.equals(product, lineItem.product);
+    // Compare by product ID, not Product.equals() which ignores id
+    Long thisProductId = (product != null) ? product.getId() : null;
+    Long otherProductId = (lineItem.product != null) ? lineItem.product.getId() : null;
+    return Objects.equals(thisProductId, otherProductId);
   }
 
   @Override
   public int hashCode() {
-    int result = purchase != null ? purchase.hashCode() : 0;
-    result = 31 * result + (product != null ? product.hashCode() : 0);
+    // Use product ID for hash, not Product.hashCode() which ignores id
+    int result = (product != null && product.getId() != null) ? product.getId().hashCode() : 0;
     result = 31 * result + quantity;
     return result;
   }

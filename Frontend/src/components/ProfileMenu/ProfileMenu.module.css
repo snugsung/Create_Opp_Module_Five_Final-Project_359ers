@@ -152,6 +152,23 @@
   box-shadow: 0 5px 15px rgba(67, 92, 156, 0.3);
 }
 
+.purchasesButton {
+  flex: 1;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #6c757d, #8a9199);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.purchasesButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
 .logoutButton {
   flex: 1;
   padding: 0.9rem;
