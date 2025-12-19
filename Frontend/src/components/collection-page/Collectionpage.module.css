@@ -1,0 +1,19 @@
+.page {
+  padding: 16px;
+}
+
+.title {
+  margin: 8px 0 16px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.cardWrapper {
+  display: flex;
+}
