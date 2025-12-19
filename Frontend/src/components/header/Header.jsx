@@ -13,14 +13,11 @@ import {
 } from "../../utils/sessionStorageManager";
 import { useCart } from "../../context/CartContext";
 import { useLoginModal } from "../login-modal/LoginModalContext";
-<<<<<<< HEAD
 import { useWishlist } from "../wishlist/WishlistContext";
-=======
 import "./Header.css";
 import Lottie from "lottie-react";
 import santaHatAnimation from "../../assets/lottie/christmas-hat.json";
 
->>>>>>> origin/88-decor
 
 /**
  * @name Header

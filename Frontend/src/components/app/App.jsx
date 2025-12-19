@@ -56,15 +56,17 @@ function AppContent() {
                   />
 
                   <Route path="/product/:id" element={<ProductLandingPage />} />
-                  <Route path="/cart" element={<ViewShoppingCart />} />
-                  <Route path="/wishlist" element={<Wishlist />} />
-                  <Route path="/checkout" element={<CheckoutPage />} />
+                  <Route path="/cart" element={<ProtectedRoute message="Please log in to view your cart."><ViewShoppingCart /></ProtectedRoute>} />
+                  <Route path="/wishlist" element={<ProtectedRoute message="Please log in to view your cart."><Wishlist /></ProtectedRoute>} />
+                  <Route path="/checkout" element={<ProtectedRoute suppressModal={true}><CheckoutPage /></ProtectedRoute>} />
                   <Route path="/confirmation" element={<ConfirmationPage />} />
                   <Route path="/search" element={<SearchResultsPage />} />
                   <Route
                     path="/departments/:demographic"
                     element={<ProductPage />}
                   />
+                  <Route path="/error/:code" element={<ErrorPage />} />
+                  <Route path="*" element={<ErrorPage code={404} />} />
                 </Routes>
 
                 <ScrollToTopButton />
@@ -75,90 +77,7 @@ function AppContent() {
               <Footer />
             </WishlistProvider>
           </div>
-          <BrowserRouter>
-            <div className={styles.appRoot}>
-              <WishlistProvider>
-                <Header />
-                <main className={styles.mainContent}>
-                  <Routes>
-                    {/* Home page – slideshow + featured product sections */}
-                    <Route
-                      path="/"
-                      element={
-                        <>
-                          <Slideshow />
-                          <NewProducts />
-                          <PopularProducts />
-                        </>
-                      }
-                    />
-
-                    {/* Single product landing page */}
-                    <Route
-                      exact
-                      path="/product/:id"
-                      element={<ProductLandingPage />}
-                    />
-
-                    {/* Shopping cart page */}
-                    <Route
-                      exact
-                      path="/cart"
-                      element={
-                        <ProtectedRoute message="Please log in to view your cart.">
-                          <ViewShoppingCart />
-                        </ProtectedRoute>
-                      }
-                    />
-
-                    {/* Wishlist page */}
-                    <Route
-                      exact
-                      path="/wishlist"
-                      element={
-                        <ProtectedRoute message="Please log in to view your wishlist.">
-                          <Wishlist />
-                        </ProtectedRoute>
-                      }
-                    />
-
-                    {/* Checkout page */}
-                    <Route
-                      exact
-                      path="/checkout"
-                      element={
-                        <ProtectedRoute suppressModal={true}>
-                          <CheckoutPage />
-                        </ProtectedRoute>
-                      }
-                    />
-
-                    {/* Order confirmation page */}
-                    <Route
-                      exact
-                      path="/confirmation"
-                      element={<ConfirmationPage />}
-                    />
-
-                    {/* Search results page */}
-                    <Route path="/search" element={<SearchResultsPage />} />
-
-                    {/* Department product pages */}
-                    <Route
-                      path="/departments/:demographic"
-                      element={<ProductPage />}
-                    />
-
-                    {/* Error Page */}
-                    <Route path="/error/:code" element={<ErrorPage />} />
-                    <Route path="*" element={<ErrorPage code={404} />} />
-
-                  </Routes>
-                </main>
-                <Footer />
-              </WishlistProvider>
-            </div>
-          </BrowserRouter>
+          
         </CartProvider>
       </ErrorBoundary>
     </LoginModalProvider>
