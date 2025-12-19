@@ -34,3 +34,7 @@
   z-index: 3;   
   color: #d4a034;
 }
+
+.navbar-brand:hover .logo-s-letter {
+  color: inherit;
+}
