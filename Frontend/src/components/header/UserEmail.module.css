@@ -1,44 +1,32 @@
-.lightBlue {
-  color: #8CA3D4;
-}
-
 /* src/components/header/UserEmail.module.css */
 
 .userEmailContainer {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
   cursor: pointer;
-  background: rgba(67, 92, 156, 0.08);
-  border: 1px solid transparent;
-  min-width: 120px;
-  justify-content: center;
+  padding: 0.25rem;
 }
 
-.userEmailContainer:hover {
-  background: rgba(67, 92, 156, 0.15);
-  border-color: #8CA3D4;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(67, 92, 156, 0.1);
-}
-
-.userEmail {
-  color: #435C9C;
-  font-weight: 600;
-  font-size: 0.9rem;
+.userEmailText {
+  color: #8CA3D4; /* Changed from #435C9C to match your header style */
+  font-weight: 500;
+  font-size: 0.95rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 120px;
+  transition: color 0.2s ease;
 }
 
-.settingsCog {
+.userEmailText:hover {
+  color: #435C9C;
+}
+
+.cogButton {
   background: none;
   border: none;
-  color: #435C9C;
+  color: #8CA3D4; /* Changed from #435C9C to match your header style */
   cursor: pointer;
   padding: 0.25rem;
   border-radius: 4px;
@@ -46,45 +34,42 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   margin-left: 0.25rem;
 }
 
-.settingsCog:hover {
-  color: #1A2A6C;
-  background: rgba(67, 92, 156, 0.1);
+.cogButton:hover {
+  color: #435C9C;
   transform: rotate(90deg);
 }
 
-.settingsCog i {
-  font-size: 1rem;
-}
-
-/* If you want the cog to be more prominent */
-.settingsCogLarge {
-  padding: 0.4rem;
-  background: #435C9C;
-  color: white;
-  border-radius: 50%;
-}
-
-.settingsCogLarge:hover {
-  background: #1A2A6C;
-  transform: rotate(90deg) scale(1.1);
+.cogButton i {
+  font-size: 1.1rem;
 }
 
 /* For mobile responsiveness */
 @media (max-width: 768px) {
   .userEmailContainer {
-    min-width: auto;
-    padding: 0.4rem 0.5rem;
+    gap: 0.3rem;
   }
   
-  .userEmail {
+  .userEmailText {
     max-width: 80px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
   
-  .settingsCog i {
-    font-size: 0.9rem;
+  .cogButton i {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .userEmailContainer {
+    flex-direction: row; /* Keep in a row */
+    align-items: center;
+  }
+  
+  .userEmailText {
+    max-width: 60px;
   }
 }
