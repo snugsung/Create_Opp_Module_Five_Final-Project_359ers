@@ -13,6 +13,8 @@ const GIFTS_ITEMS = [
     category: "Shoes",
     type: "Trainers",
     department: "Men",
+    primaryColorCode: "Black",
+  secondaryColorCode: "Grey",
   },
   {
     id: 102,
@@ -23,6 +25,8 @@ const GIFTS_ITEMS = [
     category: "Apparel",
     type: "Hoodie",
     department: "Men",
+    primaryColorCode: "red",
+  secondaryColorCode: "light purple",
   },
   {
     id: 103,
@@ -33,6 +37,8 @@ const GIFTS_ITEMS = [
     category: "Apparel",
     type: "Shorts",
     department: "Men",
+    primaryColorCode: "blue",
+  secondaryColorCode: "orange",
   },
   {
     id: 104,
@@ -43,6 +49,8 @@ const GIFTS_ITEMS = [
     category: "Accessories",
     type: "Cap",
     department: "Men",
+    primaryColorCode: "white",
+  secondaryColorCode: "black",
   },
   {
     id: 105,
@@ -53,6 +61,8 @@ const GIFTS_ITEMS = [
     category: "Accessories",
     type: "Socks",
     department: "Men",
+    primaryColorCode: "yellow",
+  secondaryColorCode: "green",
   },
 ];
 
@@ -66,6 +76,8 @@ const WINTER_ITEMS = [
     category: "Shoes",
     type: "Running Shoe",
     department: "Women",
+    primaryColorCode: "light green",
+  secondaryColorCode: "Purple",
   },
   {
     id: 202,
@@ -76,6 +88,8 @@ const WINTER_ITEMS = [
     category: "Apparel",
     type: "Leggings",
     department: "Women",
+    primaryColorCode: "Brown",
+  secondaryColorCode: "Pink",
   },
   {
     id: 203,
@@ -86,6 +100,8 @@ const WINTER_ITEMS = [
     category: "Apparel",
     type: "Sports Bra",
     department: "Women",
+    primaryColorCode: "Violet",
+  secondaryColorCode: "Light yellow",
   },
   {
     id: 204,
@@ -96,6 +112,8 @@ const WINTER_ITEMS = [
     category: "Apparel",
     type: "Jacket",
     department: "Women",
+    primaryColorCode: "Indigo",
+  secondaryColorCode: "Grey",
   },
   {
     id: 205,
@@ -106,6 +124,8 @@ const WINTER_ITEMS = [
     category: "Accessories",
     type: "Duffel Bag",
     department: "Women",
+    primaryColorCode: "Red",
+  secondaryColorCode: "Orange",
   },
 ];
 

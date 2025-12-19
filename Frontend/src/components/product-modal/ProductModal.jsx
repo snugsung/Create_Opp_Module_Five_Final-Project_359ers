@@ -205,13 +205,15 @@ const ProductModal = ({ product, onClose }) => {
               <p className={styles.colorsLabel}>Available in</p>
               <div className={styles.colorRow}>
                 <div className={styles.colorItem}>
-                  <span className={getColorClass(primaryColorValue)} />
+                  <span className={getColorClass(primaryColorValue)} 
+                  style={{ backgroundColor: primaryColorValue }}/>
                   <span className={styles.colorName}>
                     {getColorLabel(primaryColorValue)}
                   </span>
                 </div>
                 <div className={styles.colorItem}>
-                  <span className={getColorClass(secondaryColorValue)} />
+                  <span className={getColorClass(secondaryColorValue)} 
+                  style={{ backgroundColor: secondaryColorValue }}/>
                   <span className={styles.colorName}>
                     {getColorLabel(secondaryColorValue)}
                   </span>
