@@ -7,6 +7,7 @@ import { useWishlist } from "../wishlist/WishlistContext";
 import styles from "./ProductLandingPage.module.css";
 import { useLoginModal } from "../login-modal/LoginModalContext";
 import { redirectToError } from "../../utils/errorRedirect";
+import SimilarProducts from "../SimilarProducts/SimilarProducts";
 
 /**
  * ProductLandingPage Component
@@ -29,6 +30,7 @@ const ProductLandingPage = () => {
   const [selectedColor, setSelectedColor] = useState("#000000");
   const [isFavorite, setIsFavorite] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [similarProducts, setSimilarProducts] = useState([]); // ADDED STATE
 
   // Fetch product data
   useEffect(() => {
@@ -84,6 +86,47 @@ const ProductLandingPage = () => {
       setLoading(false);
     }
   }, [id, navigate]);
+
+  // Fetch similar products
+  useEffect(() => {
+    const fetchSimilarProducts = async () => {
+      if (!product) return;
+      
+      try {
+        // Fetch all products
+        const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
+        
+        if (response.ok) {
+          const allProducts = await response.json();
+          
+          // Filter products by same category, excluding current product
+          const similar = allProducts.filter(p => 
+            p.category === product.category && 
+            p.id !== product.id
+          );
+          
+          // If we have enough products in same category, use them
+          if (similar.length >= 3) {
+            setSimilarProducts(similar.slice(0, 6)); // Get extra for better selection
+          } else {
+            // Fallback: products from same department
+            const departmentSimilar = allProducts.filter(p => 
+              p.department === product.department && 
+              p.id !== product.id
+            );
+            setSimilarProducts(departmentSimilar.slice(0, 6));
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching similar products:", error);
+        setSimilarProducts([]);
+      }
+    };
+
+    if (product) {
+      fetchSimilarProducts();
+    }
+  }, [product]);
 
   // Generate a longer description
   const generateLongDescription = (product) => {
@@ -358,6 +401,14 @@ const ProductLandingPage = () => {
                   </button>
                 </div>
               </div>
+
+              {/* MOVED: Similar Products Section - NOW UNDER ACTION BUTTONS */}
+              {similarProducts.length > 0 && (
+                <SimilarProducts 
+                  similarProducts={similarProducts} 
+                  currentProductId={product.id} 
+                />
+              )}
             </div>
           </div>
 
@@ -486,6 +537,7 @@ const ProductLandingPage = () => {
                 )}
               </div>
             </div>
+            {/* REMOVED: Similar Products Section from here */}
           </div>
         </div>
       </main>
