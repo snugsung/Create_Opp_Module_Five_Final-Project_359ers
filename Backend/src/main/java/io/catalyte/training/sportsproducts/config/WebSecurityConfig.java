@@ -32,7 +32,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .and()
         .authorizeRequests()
         .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-        .antMatchers(HttpMethod.POST, "/login", "/login/google", "/users").permitAll()
+        .antMatchers(HttpMethod.POST, "/login", "/login/google", "/users", "/products/recommendation").permitAll()
         .antMatchers(HttpMethod.GET, "/products/**", "/users/**").permitAll()
         .antMatchers(HttpMethod.PUT, "/users/**").authenticated()
         .antMatchers("/purchases/**").authenticated()

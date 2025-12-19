@@ -16,6 +16,8 @@ import ViewShoppingCart from "../cart/ViewShoppingCart";
 import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
+import GiftGuideBanner from "../gift-guide/GiftGuideBanner";
+import GiftGuideQuizPage from "../gift-guide/GiftGuideQuizPage";
 import ErrorBoundary from "../error/ErrorBoundary";
 import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
 import HolidayDecoration from "../holidayDecoration/HolidayDecoration";
@@ -38,9 +40,12 @@ function AppContent() {
     <LoginModalProvider>
       <ErrorBoundary>
         <CartProvider>
-          <div className={styles.appRoot}>
-            <WishlistProvider>
-              <Header />
+       
+          <BrowserRouter>
+            <div className={styles.appRoot}>
+              <WishlistProvider>
+                <Header />
+         
 
               <main className={styles.mainContent}>
                 <Routes>
@@ -77,7 +82,7 @@ function AppContent() {
               <Footer />
             </WishlistProvider>
           </div>
-          
+          </BrowserRouter>
         </CartProvider>
       </ErrorBoundary>
     </LoginModalProvider>

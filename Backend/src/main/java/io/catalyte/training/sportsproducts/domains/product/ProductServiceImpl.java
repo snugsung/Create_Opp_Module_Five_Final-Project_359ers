@@ -3,6 +3,8 @@ package io.catalyte.training.sportsproducts.domains.product;
 import io.catalyte.training.sportsproducts.exceptions.ResourceNotFound;
 import io.catalyte.training.sportsproducts.exceptions.ServerError;
 import java.util.List;
+import java.util.Map;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +60,56 @@ public class ProductServiceImpl implements ProductService {
       logger.error(e.getMessage());
       throw new ServerError(e.getMessage());
     }
+  }
+
+  /**
+   * Selects a recommended product based on user answers from Gift Guide Quiz
+   * filters by department,category, type,a nd budget
+   * @param answers A Map containing quiz selections
+   * @return The recommended Product object
+   */
+  @Override
+  public Product getRecommendation(Map<String, String> answers) {
+    String category = answers.get("category");
+    String budget = answers.get("budget");
+    String department = answers.get("department");
+    String type = answers.get("type");
+
+    List<Product> allProducts = productRepository.findAll();
+
+    Long recommendedId = allProducts.stream()
+            .filter(p -> p.getCategory().equalsIgnoreCase(category))
+            .filter(p-> p.getDepartment().equalsIgnoreCase(department))
+            .filter(p-> type == null || type.isEmpty() || p.getType().equalsIgnoreCase(type))
+            .filter(p -> {
+              double price = p.getPrice().doubleValue();
+
+              switch (budget.toLowerCase()) {
+                case "low":
+                  return price < 25.00;
+                case "medium":
+                  return price >= 25.00 && price < 50.00;
+                case "high":
+                  return price >= 50.00 && price < 100.00;
+                case "premium":
+                  return price >= 100.00;
+                default:
+                  return true;
+              }
+            })
+            .map(Product::getId)
+            .findAny()
+            .orElse(null);
+
+    if (recommendedId == null) {
+        recommendedId = allProducts.stream()
+                .filter(p -> p.getCategory().equalsIgnoreCase(category))
+                .filter(p-> p.getDepartment().equalsIgnoreCase(answers.get("department")))
+                .map(Product::getId)
+                .findFirst()
+                .orElse(allProducts.isEmpty() ? null : allProducts.get(0).getId());
+    }
+    return getProductById(recommendedId);
   }
 
   @Override
