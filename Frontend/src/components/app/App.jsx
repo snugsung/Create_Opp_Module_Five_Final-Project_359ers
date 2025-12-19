@@ -1,5 +1,6 @@
 import styles from "./App.module.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+
 import ProductPage from "../product-page/ProductPage";
 import CheckoutPage from "../checkout-page/CheckoutPage";
 import ConfirmationPage from "../confirmation-page/ConfirmationPage";
@@ -15,93 +16,75 @@ import ViewShoppingCart from "../cart/ViewShoppingCart";
 import { WishlistProvider } from "../wishlist/WishlistContext";
 import Wishlist from "../wishlist/Wishlist";
 import { LoginModalProvider } from "../login-modal/LoginModalContext";
+import GiftGuideBanner from "../gift-guide/GiftGuideBanner";
+import GiftGuideQuizPage from "../gift-guide/GiftGuideQuizPage";
 import ErrorBoundary from "../error/ErrorBoundary";
+import ScrollToTopButton from "../scrollToTopButton/ScrollToTopButton";
+import HolidayDecoration from "../holidayDecoration/HolidayDecoration";
 import ProtectedRoute from "../protected-routes/ProtectedRoute";
+import ErrorPage from "../error/ErrorPage"; 
 
 function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+function AppContent() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
   return (
     <LoginModalProvider>
       <ErrorBoundary>
         <CartProvider>
-          <BrowserRouter>
+       
+         
             <div className={styles.appRoot}>
               <WishlistProvider>
                 <Header />
-                <main className={styles.mainContent}>
-                  <Routes>
-                    {/* Home page – slideshow + featured product sections */}
-                    <Route
-                      path="/"
-                      element={
-                        <>
-                          <Slideshow />
-                          <NewProducts />
-                          <PopularProducts />
-                        </>
-                      }
-                    />
+         
 
-                    {/* Single product landing page */}
-                    <Route
-                      exact
-                      path="/product/:id"
-                      element={<ProductLandingPage />}
-                    />
+              <main className={styles.mainContent}>
+                <Routes>
+                  <Route
+                    path="/"
+                    element={
+                      <>
+                        <Slideshow />
+                        <GiftGuideBanner />
+                        <NewProducts />
+                        <PopularProducts />
+                      </>
+                    }
+                  />
 
-                    {/* Shopping cart page */}
-                    <Route
-                      exact
-                      path="/cart"
-                      element={
-                        <ProtectedRoute message="Please log in to view your cart.">
-                          <ViewShoppingCart />
-                        </ProtectedRoute>
-                      }
-                    />
+                  <Route path="/gift-guide-quiz" element={<GiftGuideQuizPage />} />
+                  <Route path="/product/:id" element={<ProductLandingPage />} />
+                  <Route path="/cart" element={<ProtectedRoute message="Please log in to view your cart."><ViewShoppingCart /></ProtectedRoute>} />
+                  <Route path="/wishlist" element={<ProtectedRoute message="Please log in to view your cart."><Wishlist /></ProtectedRoute>} />
+                  <Route path="/checkout" element={<ProtectedRoute suppressModal={true}><CheckoutPage /></ProtectedRoute>} />
+                  <Route path="/confirmation" element={<ConfirmationPage />} />
+                  <Route path="/search" element={<SearchResultsPage />} />
+                  <Route
+                    path="/departments/:demographic"
+                    element={<ProductPage />}
+                  />
+                  <Route path="/error/:code" element={<ErrorPage />} />
+                  <Route path="*" element={<ErrorPage code={404} />} />
+                </Routes>
 
-                    {/* Wishlist page */}
-                    <Route
-                      exact
-                      path="/wishlist"
-                      element={
-                        <ProtectedRoute message="Please log in to view your wishlist.">
-                          <Wishlist />
-                        </ProtectedRoute>
-                      }
-                    />
+                <ScrollToTopButton />
 
-                    {/* Checkout page */}
-                    <Route
-                      exact
-                      path="/checkout"
-                      element={
-                        <ProtectedRoute suppressModal={true}>
-                          <CheckoutPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                {!isHomePage && <HolidayDecoration />}
+              </main>
 
-                    {/* Order confirmation page */}
-                    <Route
-                      exact
-                      path="/confirmation"
-                      element={<ConfirmationPage />}
-                    />
-
-                    {/* Search results page */}
-                    <Route path="/search" element={<SearchResultsPage />} />
-
-                    {/* Department product pages */}
-                    <Route
-                      path="/departments/:demographic"
-                      element={<ProductPage />}
-                    />
-                  </Routes>
-                </main>
-                <Footer />
-              </WishlistProvider>
-            </div>
-          </BrowserRouter>
+              <Footer />
+            </WishlistProvider>
+          </div>
+          
         </CartProvider>
       </ErrorBoundary>
     </LoginModalProvider>

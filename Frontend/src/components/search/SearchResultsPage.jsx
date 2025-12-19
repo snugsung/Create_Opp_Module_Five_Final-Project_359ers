@@ -1,9 +1,9 @@
-// src/components/search-results/SearchResultsPage.jsx
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
+import { redirectToError } from "../../utils/errorRedirect";
 import styles from "../product-page/ProductPage.module.css";
 import FiltersSidebar from "../filters/FiltersSidebar";
 
@@ -15,16 +15,16 @@ const MIN_SEARCH_LENGTH = 3;
  * @name SearchResultsPage
  * @description Fetches all products, filters by search term,
  *              and displays matching products with pagination.
- * @return component
+ * @return JSX component
  */
 const SearchResultsPage = () => {
+  const navigate = useNavigate();
   const { search } = useLocation();
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const rawTerm = params.get("term") || "";
   const searchTerm = rawTerm.trim();
 
   const [products, setProducts] = useState([]);
-  const [apiError, setApiError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
   // Categories selected in the sidebar (sports + pets)
@@ -49,11 +49,20 @@ const SearchResultsPage = () => {
     HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET")
       .then((response) => {
         if (response.ok) return response.json();
-        throw new Error(Constants.API_ERROR);
+
+        // Non-OK HTTP response -> redirect to /error/:code
+        redirectToError(navigate, response);
+        return null;
       })
-      .then(setProducts)
-      .catch(() => setApiError(true));
-  }, [searchTerm, tooShortTerm]);
+      .then((data) => {
+        // If we redirected, data will be null
+        if (data) setProducts(data);
+      })
+      .catch((err) => {
+        // Network failure / fetch rejection -> redirect to /error/503
+        redirectToError(navigate, err);
+      });
+  }, [searchTerm, tooShortTerm, navigate]);
 
   const normalizedTerm = searchTerm.toLowerCase();
 
@@ -137,8 +146,7 @@ const SearchResultsPage = () => {
     }
   };
 
-  const noMatches =
-    !apiError && !tooShortTerm && searchTerm && totalElements === 0;
+  const noMatches = !tooShortTerm && searchTerm && totalElements === 0;
 
   const handleFilters = (categories) => {
     setSelectedCategories(categories);
@@ -154,8 +162,6 @@ const SearchResultsPage = () => {
       />
 
       <div className={styles.content}>
-        {apiError && <p className={styles.errMsg}>{Constants.API_ERROR}</p>}
-
         {/* Minimum character requirement message for manual URL navigation  */}
         {tooShortTerm && (
           <p className="ms-5 mt-3 text-muted">
@@ -184,9 +190,7 @@ const SearchResultsPage = () => {
                 className={styles.NoResultsImg}
               />
               <strong>Nothing found for &quot;{searchTerm}&quot;.</strong>
-              <strong className={styles.AccentColor}>
-                Give it another shot!
-              </strong>
+              <strong className={styles.AccentColor}>Give it another shot!</strong>
             </div>
           </div>
         )}

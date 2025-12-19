@@ -1,4 +1,11 @@
-import { createContext, useContext, useReducer, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useReducer,
+  useEffect,
+  useMemo,
+  useState
+} from "react";
 import { useLoginModal } from "../login-modal/LoginModalContext";
 import { getSessionTokenContent } from "../../utils/sessionStorageManager";
 
@@ -10,7 +17,7 @@ export function WishlistProvider({ children }) {
   const [state, dispatch] = useReducer(wishlistReducer, initialState);
   const { showLogin } = useLoginModal();
 
-  // Track the current user so we can persist wishlist per user
+  // Track the current user for persisting wishlist per user
   const [userKey, setUserKey] = useState(null);
 
   const getUserKeyFromToken = () => {
@@ -61,24 +68,32 @@ export function WishlistProvider({ children }) {
 
     try {
       localStorage.setItem(storageKey, JSON.stringify(state.items));
-    } catch {
-    }
+    } catch {}
   }, [state.items, storageKey]);
 
+  // Adds a product to the wishlist
   const addToWishlist = (product) => {
     const isLoggedIn = !!sessionStorage.getItem("token");
     if (!isLoggedIn) {
       showLogin("Please log in to continue.");
-      return;
+      return "login_required";
     }
 
-    dispatch({
-      type: "add",
-      product: {
-        ...product,
-        productId: product.productId ?? product.id,
-      },
-    });
+    const normalizedProduct = {
+      ...product,
+      productId: product.productId ?? product.id
+    };
+
+    const alreadyInWishlist = state.items.some(
+      (i) => i.productId === normalizedProduct.productId
+    );
+
+    if (alreadyInWishlist) {
+      return "duplicate";
+    }
+
+    dispatch({ type: "add", product: normalizedProduct });
+    return "added";
   };
 
   const removeFromWishlist = (id) => {
@@ -93,7 +108,12 @@ export function WishlistProvider({ children }) {
   return (
     <WishlistContext.Provider value={state}>
       <WishlistDispatchContext.Provider
-        value={{ addToWishlist, removeFromWishlist, clearWishlist, loadWishlistForUser }}
+        value={{
+          addToWishlist,
+          removeFromWishlist,
+          clearWishlist,
+          loadWishlistForUser
+        }}
       >
         {children}
       </WishlistDispatchContext.Provider>
@@ -104,7 +124,7 @@ export function WishlistProvider({ children }) {
 export function useWishlist() {
   return {
     wishlist: useContext(WishlistContext),
-    ...useContext(WishlistDispatchContext),
+    ...useContext(WishlistDispatchContext)
   };
 }
 
@@ -122,7 +142,7 @@ const wishlistReducer = (state, action) => {
     case "remove":
       return {
         ...state,
-        items: state.items.filter((i) => i.id !== action.id),
+        items: state.items.filter((i) => i.id !== action.id)
       };
 
     case "clear":

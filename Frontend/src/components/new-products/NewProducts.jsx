@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ProductCard from "../product-card/ProductCard";
 import * as Constants from "../../utils/constants";
 import HttpHelper from "../../utils/HttpHelper";
+import { redirectToError } from "../../utils/errorRedirect";
 import styles from "./NewProducts.module.css";
+import Lottie from "lottie-react";
+import snowAnimation from "../../assets/lottie/let-it-snow.json";
 
 const NewProducts = () => {
   // Component state
   const [products, setProducts] = useState([]);
-  const [apiError, setApiError] = useState(false);
+
+  const navigate = useNavigate();
 
   // Data fetching on mount
   useEffect(() => {
@@ -15,8 +20,10 @@ const NewProducts = () => {
       try {
         const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
 
+        // Redirect to error page if API response is not OK
         if (!response.ok) {
-          throw new Error(Constants.API_ERROR);
+          redirectToError(navigate, response);
+          return;
         }
 
         const allProducts = await response.json();
@@ -55,18 +62,13 @@ const NewProducts = () => {
 
         setProducts(topProducts);
       } catch (error) {
-        console.error("Error fetching new products:", error);
-        setApiError(true);
+        // Redirect to error page for network failures (backend down)
+        redirectToError(navigate, error);
       }
     };
 
     fetchNewProducts();
-  }, []);
-
-  // Error display
-  if (apiError) {
-    return <div className={styles.error}>{Constants.API_ERROR}</div>;
-  }
+  }, [navigate]);
 
   // Hide section if no products
   if (products.length === 0) {
@@ -76,6 +78,10 @@ const NewProducts = () => {
   // Render UI
   return (
     <section className={styles.section}>
+      <div className={styles.snowLayer}>
+        <Lottie animationData={snowAnimation} />
+      </div>
+
       <div className={styles.header}>
         <h2 className={styles.title}>New Products</h2>
       </div>

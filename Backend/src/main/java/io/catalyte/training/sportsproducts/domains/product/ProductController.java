@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = PRODUCTS_PATH)
+@CrossOrigin(origins = "http//localhost:5173", allowedHeaders = "*", methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.OPTIONS})
 public class ProductController {
 
   Logger logger = LogManager.getLogger(ProductController.class);
@@ -60,5 +61,14 @@ public class ProductController {
     logger.info("Request received for createProduct: " + product);
 
     return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
+  }
+
+  @PostMapping("/recommendation")
+  @CrossOrigin(origins = "http://localhost:5173", allowedHeaders = "*", methods = {RequestMethod.POST, RequestMethod.GET})
+  public ResponseEntity<Product> getRecommendation(@RequestBody java.util.Map<String, String> answers) {
+    logger.info("Quiz recommendation request received: " + answers);
+
+    Product recommendedProduct = productService.getRecommendation(answers);
+    return new ResponseEntity<>(recommendedProduct, HttpStatus.OK);
   }
 }

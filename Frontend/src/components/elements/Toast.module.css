@@ -11,16 +11,19 @@
   z-index: 9999;
 }
 
-
 .card-inline {
   bottom: 70px;
   right: 30px;
 }
 
-
 .modal-inline {
   bottom: 60px;
- 
+}
+
+.page-fixed {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
 }
 
 @keyframes fade {
