@@ -41,7 +41,7 @@ function AppContent() {
       <ErrorBoundary>
         <CartProvider>
        
-          <BrowserRouter>
+         
             <div className={styles.appRoot}>
               <WishlistProvider>
                 <Header />
@@ -54,12 +54,14 @@ function AppContent() {
                     element={
                       <>
                         <Slideshow />
+                        <GiftGuideBanner />
                         <NewProducts />
                         <PopularProducts />
                       </>
                     }
                   />
 
+                  <Route path="/gift-guide-quiz" element={<GiftGuideQuizPage />} />
                   <Route path="/product/:id" element={<ProductLandingPage />} />
                   <Route path="/cart" element={<ProtectedRoute message="Please log in to view your cart."><ViewShoppingCart /></ProtectedRoute>} />
                   <Route path="/wishlist" element={<ProtectedRoute message="Please log in to view your cart."><Wishlist /></ProtectedRoute>} />
@@ -82,7 +84,7 @@ function AppContent() {
               <Footer />
             </WishlistProvider>
           </div>
-          </BrowserRouter>
+          
         </CartProvider>
       </ErrorBoundary>
     </LoginModalProvider>
