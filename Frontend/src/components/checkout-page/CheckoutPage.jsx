@@ -231,38 +231,36 @@ const CheckoutPage = () => {
 
     try {
       const productData = cartItems.map((item) => ({
-        id: item.productId ?? item.id,
+        product: {
+          id: item.productId ?? item.id,
+        },
         quantity: item.quantity,
       }));
 
       const deliveryAddress = {
         firstName: deliveryData.firstName.trim(),
         lastName: deliveryData.lastName.trim(),
-        street: deliveryData.street.trim(),
-        street2: deliveryData.street2?.trim() || "",
-        city: deliveryData.city.trim(),
-        state: deliveryData.state,
-        zip: deliveryData.zip.trim(),
+        deliveryStreet: deliveryData.street.trim(),
+        deliveryStreet2: deliveryData.street2?.trim() || "",
+        deliveryCity: deliveryData.city.trim(),
+        deliveryState: deliveryData.state,
+        deliveryZip: parseInt(deliveryData.zip.trim(), 10),
       };
 
       const billingAddress = {};
 
       if (checked) {
-        billingAddress.firstName = deliveryAddress.firstName;
-        billingAddress.lastName = deliveryAddress.lastName;
-        billingAddress.street = deliveryAddress.street;
-        billingAddress.street2 = deliveryAddress.street2;
-        billingAddress.city = deliveryAddress.city;
-        billingAddress.state = deliveryAddress.state;
-        billingAddress.zip = deliveryAddress.zip;
+        billingAddress.billingStreet = deliveryAddress.deliveryStreet;
+        billingAddress.billingStreet2 = deliveryAddress.deliveryStreet2;
+        billingAddress.billingCity = deliveryAddress.deliveryCity;
+        billingAddress.billingState = deliveryAddress.deliveryState;
+        billingAddress.billingZip = deliveryAddress.deliveryZip;
       } else {
-        billingAddress.firstName = (billingData.billingFirstName || "").trim();
-        billingAddress.lastName = (billingData.billingLastName || "").trim();
-        billingAddress.street = (billingData.billingStreet || "").trim();
-        billingAddress.street2 = (billingData.billingStreet2 || "").trim();
-        billingAddress.city = (billingData.billingCity || "").trim();
-        billingAddress.state = billingData.billingState;
-        billingAddress.zip = (billingData.billingZip || "").trim();
+        billingAddress.billingStreet = (billingData.billingStreet || "").trim();
+        billingAddress.billingStreet2 = (billingData.billingStreet2 || "").trim();
+        billingAddress.billingCity = (billingData.billingCity || "").trim();
+        billingAddress.billingState = billingData.billingState;
+        billingAddress.billingZip = parseInt((billingData.billingZip || "0"), 10);
       }
 
       // Still recorded/sent to backend even if not shown in UI
