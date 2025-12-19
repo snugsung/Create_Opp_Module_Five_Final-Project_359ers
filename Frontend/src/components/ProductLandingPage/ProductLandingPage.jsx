@@ -91,27 +91,27 @@ const ProductLandingPage = () => {
   useEffect(() => {
     const fetchSimilarProducts = async () => {
       if (!product) return;
-      
+
       try {
         // Fetch all products
         const response = await HttpHelper(Constants.PRODUCTS_ENDPOINT, "GET");
-        
+
         if (response.ok) {
           const allProducts = await response.json();
-          
+
           // Filter products by same category, excluding current product
-          const similar = allProducts.filter(p => 
-            p.category === product.category && 
+          const similar = allProducts.filter(p =>
+            p.category === product.category &&
             p.id !== product.id
           );
-          
+
           // If we have enough products in same category, use them
           if (similar.length >= 3) {
             setSimilarProducts(similar.slice(0, 6)); // Get extra for better selection
           } else {
             // Fallback: products from same department
-            const departmentSimilar = allProducts.filter(p => 
-              p.department === product.department && 
+            const departmentSimilar = allProducts.filter(p =>
+              p.department === product.department &&
               p.id !== product.id
             );
             setSimilarProducts(departmentSimilar.slice(0, 6));
@@ -132,9 +132,8 @@ const ProductLandingPage = () => {
   const generateLongDescription = (product) => {
     if (!product) return "";
 
-    return `Experience premium performance with our ${
-      product.name
-    }. Engineered for ${product.department?.toLowerCase()} athletes who demand excellence, this ${product.category?.toLowerCase()} ${product.type?.toLowerCase()} combines cutting-edge technology with superior craftsmanship. Featuring advanced materials that provide exceptional durability, flexibility, and comfort for all your activities. Whether you're training for competition or enjoying recreational sports, this product delivers outstanding performance and style. Precision-engineered and rigorously tested for reliability, it's the perfect choice for athletes at every level looking to elevate their game. The attention to detail in design ensures optimal fit and function, making it a standout addition to any sports enthusiast's collection.`;
+    return `Experience premium performance with our ${product.name
+      }. Engineered for ${product.department?.toLowerCase()} athletes who demand excellence, this ${product.category?.toLowerCase()} ${product.type?.toLowerCase()} combines cutting-edge technology with superior craftsmanship. Featuring advanced materials that provide exceptional durability, flexibility, and comfort for all your activities. Whether you're training for competition or enjoying recreational sports, this product delivers outstanding performance and style. Precision-engineered and rigorously tested for reliability, it's the perfect choice for athletes at every level looking to elevate their game. The attention to detail in design ensures optimal fit and function, making it a standout addition to any sports enthusiast's collection.`;
   };
 
   // Color label helper
@@ -178,17 +177,17 @@ const ProductLandingPage = () => {
   // Color options
   const colorOptions = product
     ? [
-        {
-          code: product.primaryColorCode || "#000000",
-          name: getColorLabel(product.primaryColorCode),
-          label: "Primary",
-        },
-        {
-          code: product.secondaryColorCode || "#ffffff",
-          name: getColorLabel(product.secondaryColorCode),
-          label: "Secondary",
-        },
-      ].filter((color) => color.code && color.code !== "#ffffff")
+      {
+        code: product.primaryColorCode || "#000000",
+        name: getColorLabel(product.primaryColorCode),
+        label: "Primary",
+      },
+      {
+        code: product.secondaryColorCode || "#ffffff",
+        name: getColorLabel(product.secondaryColorCode),
+        label: "Secondary",
+      },
+    ].filter((color) => color.code && color.code !== "#ffffff")
     : [];
 
   const handleAddToCart = () => {
@@ -318,9 +317,8 @@ const ProductLandingPage = () => {
                       {colorOptions.map((color, index) => (
                         <button
                           key={index}
-                          className={`${styles.colorSelectorButton} ${
-                            selectedColor === color.code ? styles.selected : ""
-                          }`}
+                          className={`${styles.colorSelectorButton} ${selectedColor === color.code ? styles.selected : ""
+                            }`}
                           onClick={() => setSelectedColor(color.code)}
                           style={{ backgroundColor: color.code }}
                           title={`${color.label}: ${color.name}`}
@@ -355,9 +353,8 @@ const ProductLandingPage = () => {
 
                 <div className={styles.secondaryActions}>
                   <button
-                    className={`${styles.wishlistButton} ${
-                      isWishlisted ? styles.active : ""
-                    }`}
+                    className={`${styles.wishlistButton} ${isWishlisted ? styles.active : ""
+                      }`}
                     onClick={(e) => handleWishlistClick(product, e)}
                   >
                     <span className={styles.buttonIcon}>
@@ -366,9 +363,8 @@ const ProductLandingPage = () => {
                     {isWishlisted ? "Saved" : "Wishlist"}
                   </button>
                   <button
-                    className={`${styles.favoriteButton} ${
-                      isFavorite ? styles.active : ""
-                    }`}
+                    className={`${styles.favoriteButton} ${isFavorite ? styles.active : ""
+                      }`}
                     onClick={toggleFavorite}
                   >
                     <span className={styles.buttonIcon}>
@@ -385,9 +381,9 @@ const ProductLandingPage = () => {
 
               {/* MOVED: Similar Products Section - NOW UNDER ACTION BUTTONS */}
               {similarProducts.length > 0 && (
-                <SimilarProducts 
-                  similarProducts={similarProducts} 
-                  currentProductId={product.id} 
+                <SimilarProducts
+                  similarProducts={similarProducts}
+                  currentProductId={product.id}
                 />
               )}
             </div>
@@ -441,9 +437,8 @@ const ProductLandingPage = () => {
                   {colorOptions.map((color, index) => (
                     <div
                       key={index}
-                      className={`${styles.colorOptionCard} ${
-                        selectedColor === color.code ? styles.active : ""
-                      }`}
+                      className={`${styles.colorOptionCard} ${selectedColor === color.code ? styles.active : ""
+                        }`}
                       onClick={() => setSelectedColor(color.code)}
                     >
                       <div

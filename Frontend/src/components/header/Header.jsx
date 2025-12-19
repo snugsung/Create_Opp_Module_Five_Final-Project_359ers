@@ -1,3 +1,4 @@
+// src/components/header/Header.jsx
 import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { DEPARTMENTS } from "../../utils/constants";
@@ -7,6 +8,7 @@ import WishlistIcon from "./WishlistIcon";
 import CartIcon from "./CartIcon";
 import LoginIcon from "./LoginIcon";
 import LoginModal from "../login-modal/LoginModal";
+import ProfileMenu from "../ProfileMenu/ProfileMenu";
 import {
   getSessionTokenContent,
   clearSessionToken
@@ -39,6 +41,7 @@ const Header = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState(null);
   const [userFirstName, setUserFirstName] = useState(null);
+  const [showProfileMenu, setShowProfileMenu] = useState(false); // ADD THIS STATE
 
   // Check for existing token on component mount
   useEffect(() => {
@@ -84,6 +87,7 @@ const Header = () => {
     setIsLoggedIn(false);
     setUserEmail(null);
     setUserFirstName(null);
+    setShowProfileMenu(false); // Close profile menu on logout
 
     // If user logs out while on a protected page, kick them back home immediately
     redirectIfOnProtectedPage();
@@ -122,6 +126,10 @@ const Header = () => {
     if (!tokenContent) {
       navigate("/", { replace: true });
     }
+  };
+
+  const handleProfileClick = () => {
+    setShowProfileMenu(true);
   };
 
   return (
@@ -168,11 +176,15 @@ const Header = () => {
           {/* Icons + search bar grouped together */}
           <div className="d-flex align-items-center ms-auto me-3 headerRight">
             <div className="d-flex align-items-center gap-3 headerIconGroup">
-              <UserEmail
-                className="p-1"
-                isLoggedIn={isLoggedIn}
-                userEmail={userFirstName || userEmail}
-              />
+              {/* Update UserEmail to include click handler */}
+              <div onClick={handleProfileClick} style={{ cursor: 'pointer' }}>
+                <UserEmail
+                  className="p-1"
+                  isLoggedIn={isLoggedIn}
+                  userEmail={userFirstName || userEmail}
+                  onProfileClick={handleProfileClick}
+                />
+              </div>
               <SearchIcon />
               <WishlistIcon onClick={handleWishlistClick} />
               <CartIcon cartCount={cartCount} onClick={handleCartClick} />
@@ -194,6 +206,16 @@ const Header = () => {
           onClose={handleCloseLoginModal}
           onLoginSuccess={handleLoginSuccess}
           message={loginModalMsg}
+        />
+      )}
+
+      {/* ADD ProfileMenu component */}
+      {showProfileMenu && (
+        <ProfileMenu
+          userEmail={userFirstName || userEmail}
+          onClose={() => setShowProfileMenu(false)}
+          onLogout={handleLogout}
+          navigate={navigate}
         />
       )}
     </>

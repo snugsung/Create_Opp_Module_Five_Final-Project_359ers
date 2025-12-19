@@ -1,5 +1,6 @@
 package io.catalyte.training.sportsproducts.domains.purchase;
 
+import java.util.HashSet;
 import java.util.Set;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -27,6 +28,7 @@ public class Purchase {
   private CreditCard creditCard;
 
   public Purchase() {
+    products = new HashSet<>();
     billingAddress = new BillingAddress();
     deliveryAddress = new DeliveryAddress();
     creditCard = new CreditCard();

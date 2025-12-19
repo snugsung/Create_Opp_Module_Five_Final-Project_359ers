@@ -43,6 +43,21 @@ public class PurchaseServiceImpl implements PurchaseService {
   }
 
   /**
+   * Retrieves all purchases for a specific email address
+   *
+   * @param email - the billing email to search for
+   * @return list of purchases matching the email
+   */
+  public List<Purchase> findPurchasesByEmail(String email) {
+    try {
+      return purchaseRepository.findByBillingAddressEmail(email);
+    } catch (DataAccessException e) {
+      logger.error(e.getMessage());
+      throw new ServerError(e.getMessage());
+    }
+  }
+
+  /**
    * Persists a purchase to the database
    *
    * @param newPurchase - the purchase to persist
